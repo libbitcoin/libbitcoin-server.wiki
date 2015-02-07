@@ -1,1 +1,1 @@
-[Settings](settings)
+[Settings](Configuration Settings)
