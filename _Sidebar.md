@@ -1,7 +1,7 @@
 ### BX Menu
 * **[Home](Home)**
-* **[Build BX](Build)**
-* **[Download BX](Download)**
+* **[Build Server](Build)**
+* **[Download Server](Download)**
 * **General Information**
   * [Background](Background)
   * [Command Line](Command-Line)
