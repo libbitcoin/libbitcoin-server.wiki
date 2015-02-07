@@ -8,7 +8,7 @@
   * [Configuration Settings](Configuration-Settings)
   * [Hosts Cache](Hosts-Cache)
   * [Log Files](Log-Files)
-  * [Recommended Hardware](Recommended Hardware)
+  * [Hardware](Recommended Hardware)
 * **Tutorials**
   * [How to Configure](How-to-Configure)
   * [How to Initialize](How-to-Initialize)
