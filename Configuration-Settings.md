@@ -1,7 +1,3 @@
-#### Command Line
-
-Libbitcoin Server uses source code generation and Boost's [program_options](http://www.boost.org/doc/libs/1_49_0/doc/html/program_options/overview.html) library to bind command line parameters to strongly-typed internal settings.
-
 #### Configuration Settings
 
 Libbitcoin Server uses Boost's [program_options](http://www.boost.org/doc/libs/1_49_0/doc/html/program_options/overview.html) library to bind configuration settings to strongly-typed application level properties.
