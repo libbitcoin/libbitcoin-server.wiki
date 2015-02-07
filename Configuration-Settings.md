@@ -66,10 +66,8 @@ The path to the configuration settings file is specified by the `--config` comma
 
 The Windows directory is hidden by default. If the file is not found default values are loaded. If the file is contains invalid settings an error is returned via STDERR. If any setting is not specified its default is loaded.
 
-The BX `settings` command shows the current value of all configuration settings.
+The `$ bitcoin_server --settings` command option the definition for all configuration settings.
 
 #### Environment Variables
 
-BX uses Boost's [program_options](http://www.boost.org/doc/libs/1_49_0/doc/html/program_options/overview.html) library to bind environment variables. All BX environment variables are prefixed with `BX_`. Currently environment variables are bound explicitly (i.e. bindings are not generated from metadata).
-
-`BX_CONFIG` is the only bound environment variable. BX uses a Boost feature to tie the environment variable and the command line option of the same identity (i.e. `--config`). Command line options have precedence if both set.
+Libbitcoin Server uses Boost's [program_options](http://www.boost.org/doc/libs/1_49_0/doc/html/program_options/overview.html) library to bind environment variables. All environment variables are prefixed with `BS_`. `BS_CONFIG` is the only bound environment variable.
