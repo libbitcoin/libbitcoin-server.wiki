@@ -1,2 +1,2 @@
-[Command Line](Command-Line)
-[Configuration Settings](Configuration-Settings)
+* [Command Line](Command-Line)
+* [Configuration Settings](Configuration-Settings)
