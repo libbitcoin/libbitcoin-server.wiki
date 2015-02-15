@@ -1,7 +1,7 @@
 ### BX Menu
 * **[Home](Home)**
 * **[Build Server](Build-Server)**
-* **[Download Server](Download-Server)**
+* **[Download Server](Download-Libbitcoin-Server)**
 * **General Information**
   * [Background](Background)
   * [Command Line](Command-Line)
