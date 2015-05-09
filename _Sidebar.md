@@ -1,4 +1,4 @@
-### BX Menu
+### BS Menu
 * **[Home](Home)**
 * **[Build Server](Build-Libbitcoin-Server)**
 * **[Download Server](Download-Libbitcoin-Server)**
