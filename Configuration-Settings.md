@@ -54,11 +54,11 @@ tx_publish = tcp://*:9094
 # The server name, must be unique if specified.
 # unique_name = 
 ```
-The path to the configuration settings file is specified by the `--config` command line option, the `BX_CONFIG` environment variable, or by default as follows:
+The path to the configuration settings file is specified by the `--config` command line option, the `BS_CONFIG` environment variable, or by default as follows:
 
-* Linux/OSX (prefix): `<prefix>/etc/libbitcoin/bx.cfg`
-* Linux/OSX (default): `/usr/local/etc/libbitcoin/bx.cfg`
-* Windows: `%ProgramData%\libbitcoin\bx.cfg`
+* Linux/OSX (prefix): `<prefix>/etc/libbitcoin/bs.cfg`
+* Linux/OSX (default): `/usr/local/etc/libbitcoin/bs.cfg`
+* Windows: `%ProgramData%\libbitcoin\bs.cfg`
 
 The Windows directory is hidden by default. If the file is not found default values are loaded. If the file is contains invalid settings an error is returned via STDERR. If any setting is not specified its default is loaded.
 
