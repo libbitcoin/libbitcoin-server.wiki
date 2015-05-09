@@ -1,6 +1,6 @@
 CurveZMQ is used for client/server authentication. [bx](https://github.com/libbitcoin/libbitcoin-explorer) can be used to generate certificates.
 
-## Server certificate creation
+### Server certificate creation
 
 On Linux/Mac OS X, issue the following commands:
 
@@ -21,7 +21,7 @@ cert_file = /path/to/certificates/server.private
 
 Publish `server.public`.
 
-## Limiting access
+### Limiting access
 
 If you wish to allow authorised clients only, create a directory to store their public certificates:
 
