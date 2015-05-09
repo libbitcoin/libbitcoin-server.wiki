@@ -62,7 +62,7 @@ The path to the configuration settings file is specified by the `--config` comma
 
 The Windows directory is hidden by default. If the file is not found default values are loaded. If the file is contains invalid settings an error is returned via STDERR. If any setting is not specified its default is loaded.
 
-The `$ bitcoin_server --settings` command option the definition for all configuration settings.
+The `$ bs --settings` command option the definition for all configuration settings.
 
 #### Environment Variables
 
