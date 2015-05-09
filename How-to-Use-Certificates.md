@@ -5,10 +5,10 @@ CurveZMQ is used for client/server authentication. [bx cert-new](https://github.
 On Linux/Mac OS X, issue the following commands:
 
 ``` sh
-mkdir -p /path/to/certificates
-cd /path/to/certificates
-bx cert-new server.private
-bx cert-public server.private server.public
+$ mkdir -p /path/to/certificates
+$ cd /path/to/certificates
+$ bx cert-new server.private
+$ bx cert-public server.private server.public
 ```
 
 To use it, edit the configuration file (default is `/usr/local/etc/libbitcoin/bs.cfg`):
@@ -26,7 +26,7 @@ Publish `server.public`.
 If you wish to allow authorised clients only, create a directory to store their public certificates:
 
 ``` sh
-mkdir -p /path/to/certificates/clients
+$ mkdir -p /path/to/certificates/clients
 ```
 
 Then enable them in the configuration file:
