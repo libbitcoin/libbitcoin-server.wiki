@@ -11,7 +11,7 @@ bx cert-new server.private
 bx cert-public server.private server.public
 ```
 
-To use it, edit the configuration file:
+To use it, edit the configuration file (default is `/usr/local/etc/libbitcoin/bs.cfg`):
 
 ``` ini
 [identity]
