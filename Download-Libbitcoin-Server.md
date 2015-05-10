@@ -33,7 +33,7 @@ bs-windows-x64-consensus-mainnet.exe v2.0.0
 ```
 
 ### Using BX to Calculate Hashes
-With a previously-verified version of BX you can validate both the integrity of the download using the following commands.
+With a previously-verified version of [BX](https://github.com/libbitcoin/libbitcoin-explorer/wiki) you can validate both the integrity of the download using the following commands.
 ```sh
 $ bx base16-encode < bs-linux-x64-mainnet | bx sha256
 fd9009a43762229c7e16065a5a0a04529d59090cc37ac61bcdada357a5e638e1
