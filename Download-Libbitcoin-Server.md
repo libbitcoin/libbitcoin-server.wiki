@@ -28,7 +28,15 @@ bs-osx-x64-mainnet v2.0.0
 bs-windows-x64-consensus-mainnet.exe v2.0.0
 24ef44e579c4ada7c491e4fb706435fd9502834a09783daaac93ebb6a216e7e3
 -----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1
 
+iQEcBAEBAgAGBQJVT+r2AAoJEDzYwH8LXOFO0E8H/2Ez6LAkw22poxKsV0WcHipa
+/MBjj6mmecy/3yKjspt9hvo/2DRd33nmKenA+iONf8YKtVLTgQQm6F5QQg3OEgsf
+71082/7bnSEqpPKIsJRkRfcpMG4jIUaYjt5Z6y87Q4VY9wyaIvMZMzAf495x2l0d
+rjgwflKKIMI7s+YqA2qtQu/Bsh/KJ+e+WukT+uIC+6t162WiDZAxWYqGEgx1lGtP
+qt5ZCse/XYNO59IYb/GPSCIeYtMPNHlGOZg7q60nUtr3LbjGwul+j1eUnvJ5qZbx
+ceogvQStubRTop7W+KDM6tQyZiQRBlCvLUeCP+9H0JtsF/TT1aftrSc9s1uuFvc=
+=B0jT
 -----END PGP SIGNATURE-----
 ```
 
