@@ -1,7 +1,7 @@
 ### BS Menu
 * **[Home](Home)**
 * **[Build Server](Build-Libbitcoin-Server)**
-* **[Download Server](Download-Libbitcoin-Server)**
+* **[Download Server](Download-BS)**
 * **General Information**
   * [Background](Background)
   * [Command Line](Command-Line)
