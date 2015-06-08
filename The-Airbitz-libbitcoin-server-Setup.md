@@ -1,5 +1,7 @@
 Airbitz runs a number of libbitcoin-server instances, and these are the instructions we use internally when setting up our boxes. We are maintaining them here on the libbitcoin-server wiki so others can take advantage of them.
 
+These instructions assume an Ubuntu 14.04 server OS.
+
 # Prepare the machine
 
 ## Create a user
