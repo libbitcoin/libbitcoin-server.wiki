@@ -9,12 +9,12 @@ Be patient and wait for the initialization to complete. Afterwards, perform the 
 % ls blockchain
 
 The following should be visible: 
-1. blocks_lookup
-1. blocks_rows
-1. db-lock
-1. history_lookup
-1. history_rows
-1. spends
-1. stealth_index
-1. stealth_rows
-1. txs
+    1. blocks_lookup
+    1. blocks_rows
+    1. db-lock
+    1. history_lookup
+    1. history_rows
+    1. spends
+    1. stealth_index
+    1. stealth_rows
+    1. txs
