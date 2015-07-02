@@ -4,7 +4,7 @@ Assuming bitcoin-server (bs) is built properly and your shell path for bs is set
 
     % bs --initchain
 
-Be patient and wait for the initialization to complete. Afterwards, perform the following to obtain feedback that provisioning has completed.
+Be patient and wait for the initialization to complete. Afterwards, perform the following to obtain feedback that the file provisioning has completed.
 
     % ls blockchain
 
