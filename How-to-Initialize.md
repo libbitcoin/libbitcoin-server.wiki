@@ -10,6 +10,8 @@ Be patient and wait for the initialization to complete. Afterwards, perform the 
 
 The following should be visible:
  
+    ./
+    ../
     blocks_lookup
     blocks_rows
     db-lock
