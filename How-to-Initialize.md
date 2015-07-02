@@ -10,11 +10,11 @@ Be patient and wait for the initialization to complete. Afterwards, perform the 
 
 The following should be visible: 
 1. blocks_lookup
-2. blocks_rows
-3. db-lock
-4. history_lookup
-5. history_rows
-6. spends
-7. stealth_index
-8. stealth_rows
-9. txs
+1. blocks_rows
+1. db-lock
+1. history_lookup
+1. history_rows
+1. spends
+1. stealth_index
+1. stealth_rows
+1. txs
