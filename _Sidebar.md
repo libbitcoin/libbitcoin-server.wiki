@@ -1,6 +1,6 @@
 ### BS Menu
 * **[Home](Home)**
-* **[Build Server](Build-Bitcoin-Server)**
+* **[Build Server](Build-BS)**
 * **[Download Server](Download-BS)**
 * **General Information**
   * [Background](Background)
