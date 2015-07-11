@@ -89,18 +89,6 @@ sudo start bs
 ```
 # Useful tidbits
 
-The initial sync is quite unstable. The best approach is to rsync a blockchain from an existing instance. Otherwise, it might be useful to restart the server every few minutes:
-
-```sh
-touch keep-going
-while [ -f keep-going ]; do ( bs & sleep 600; killall -SIGINT bs; sleep 60; killall -9 bs ); done
-# Or these two in separate terminals:
-while [ -f keep-going ]; do bs; sleep 60; done
-while [ -f keep-going ]; do ( sleep 1200; killall -SIGINT bs; sleep 45; killall -9 bs ); done
-```
-
-This will cause the server to gracefully restart itself every 10 minutes. To shut things down manually, delete the file `keep-going` and then hit `Ctrl-C`.
-
 To prevent incoming connections, do:
 
 ```sh
