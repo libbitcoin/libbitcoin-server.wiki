@@ -6,4 +6,4 @@ Libbitcoin Server is a major upgrade of the [Obelisk](https://wiki.unsystem.net/
 
 If you encounter problems or have suggestions please use the [issues board](https://github.com/libbitcoin/libbitcoin-server/issues).
 
-**[Download Here](Download-Libbitcoin-Server)**
+**[Download Here](Download-BS)**
