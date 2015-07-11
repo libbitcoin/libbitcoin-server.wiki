@@ -68,7 +68,9 @@ error_file = error.log
 # Write service requests to the log, impacts performance, defaults to false.
 log_requests = false
 ```
-The path to the configuration settings file is specified by the `--config` command line option, the `BS_CONFIG` environment variable, or by default as follows:
+The [--version](Command-Line) command line option displays the current version number of the server and dependent libraries.
+
+The path to the configuration settings file is specified by the [CONFIG](Command-Line) command line argument, the `BS_CONFIG` environment variable, or by default as follows:
 
 * Linux/OSX (prefix): `<prefix>/etc/libbitcoin/bs.cfg`
 * Linux/OSX (default): `/usr/local/etc/libbitcoin/bs.cfg`
