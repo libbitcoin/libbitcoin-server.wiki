@@ -60,7 +60,7 @@ Now you can log into the server using `ssh <convenient name>`, and SSH will use 
 
 ```sh
 # Link taken from https://github.com/libbitcoin/libbitcoin-server/wiki/Download-BS
-wget https://github.com/libbitcoin/libbitcoin-server/releases/download/v2.0.0/bs-linux-x64-mainnet
+wget https://github.com/libbitcoin/libbitcoin-server/releases/download/v2.1.0/bs-linux-x64-mainnet
 chmod +x bs-linux-x64-mainnet
 sudo install -D bs-linux-x64-mainnet /usr/local/bin/bs
 ```
@@ -73,14 +73,20 @@ There are several config files listed below which need to be set up on the box f
 * `/etc/init/bs.conf`
 * `/etc/logrotate.d/bs`
 
-Once these are in place, the server can be started for the first time with:
-
+Optional for encryption, can be done on PC and results copied:
 ```sh
-bx cert-new server.private # Optional for encryption, can be done on PC and results copied
-bs --initchain blockchain
-sudo start bs
+bx cert-new server.private
 ```
 
+Next initialize the blockchain:
+```sh
+bs --initchain
+```
+
+The server can then be started for the first time with:
+```sh
+sudo start bs
+```
 # Useful tidbits
 
 The initial sync is quite unstable. The best approach is to rsync a blockchain from an existing instance. Otherwise, it might be useful to restart the server every few minutes:
@@ -106,25 +112,25 @@ sudo iptables -A INPUT -p tcp -i eth0 --dport 9091 -j REJECT
 ## `/home/bitcon/bs.cfg`
 
 ```
-[general]
+[node]
 blockchain_path = blockchain
 history_height = 0
 hosts_file = hosts
-listener_enabled = true
-out_connections = 8
-publisher_enabled = false
+listen_port = 8333
+outbound_connections = 8
 tx_pool_capacity = 2000
+
+[server]
+query_endpoint = tcp://*:9091
+heartbeat_endpoint = tcp://*:9092
+block_publish_endpoint = tcp://*:9093
+tx_publish_endpoint = tcp://*:9094
+publisher_enabled = false
 
 [logging]
 debug_file = debug.log
 error_file = error.log
 log_requests = false
-
-[endpoints]
-service = tcp://*:9091
-heartbeat = tcp://*:9092
-block_publish = tcp://*:9093
-tx_publish = tcp://*:9094
 
 [identity]
 # Optional for encryption:
@@ -146,7 +152,7 @@ chdir /home/bitcoin
 respawn
 
 script
-    su bitcoin -c "bs --config bs.cfg > console.log"
+    su bitcoin -c "bs bs.cfg > console.log"
 end script
 
 pre-stop script
