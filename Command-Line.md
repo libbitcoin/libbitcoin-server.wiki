@@ -18,3 +18,5 @@ Arguments (positional):
 
 CONFIG               The path to the configuration settings file.    
 ```
+
+See also [Configuration Settings](Configuration-Settings).
