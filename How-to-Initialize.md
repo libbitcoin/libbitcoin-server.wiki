@@ -1,22 +1,20 @@
-Assuming bitcoin-server (bs) is built properly and your shell path for bs is set properly, change to a directory you want the blockchain to reside within. Execute the following command once to initialize the blockchain directory structure. 
+Execute the following command initialize the blockchain directory structure.
 
-    % bs --initchain
+```sh
+$ bs --initchain
+```
+The following files will be created in the `blockchain` directory.
+* blocks_lookup
+* blocks_rows
+* history_lookup
+* history_rows
+* spends
+* stealth_index
+* stealth_rows
+* txs
 
-Be patient and wait for the initialization to complete. Afterwards, perform the following to obtain feedback that the file provisioning has completed.
+The file `db-lock` will also appear in the directory after server startup.
 
-    % ls blockchain
+Use the `node.blockchain_path ` [configuration setting](Configuration-Settings) to specify the blockchain location.
 
-The following should be visible:
- 
-    ./
-    ../
-    blocks_lookup
-    blocks_rows
-    history_lookup
-    history_rows
-    spends
-    stealth_index
-    stealth_rows
-    txs
-
-The "db-lock" file will appear in the directory after the bs server starts building/populating the local copy of the blockchain.
+The `--initchain` command will fail if the `blockchain` directory already exists.
