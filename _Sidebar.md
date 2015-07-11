@@ -14,4 +14,4 @@
   * [How to Initialize](How-to-Initialize)
   * [How to Start and Stop](How-to-Start-and-Stop)
   * [How to Use Certificates](How-to-Use-Certificates)
-  * [Airbitz Server Configuration](Airbitz-Server-Configuration)
+  * [Airbitz Server Config](Airbitz-Server-Configuration)
