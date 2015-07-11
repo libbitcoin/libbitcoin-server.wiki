@@ -1,4 +1,4 @@
-Libbitcoin Server uses Boost's [program_options](http://www.boost.org/doc/libs/1_49_0/doc/html/program_options/overview.html) library to bind command line parameters to strongly-typed internal settings.
+Libbitcoin Server uses Boost's [program_options](http://www.boost.org/doc/libs/1_55_0/doc/html/program_options/overview.html) library to bind command line parameters to strongly-typed internal settings.
 ```sh
 $ bs --help
 ```
