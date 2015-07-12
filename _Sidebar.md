@@ -3,7 +3,7 @@
 * **[Build Server](Build-BS)**
 * **[Download Server](Download-BS)**
 * **General Information**
-  * [Background](Background)
+  * [Design Overview](Design-Overview)
   * [Command Line](Command-Line)
   * [Configuration Settings](Configuration-Settings)
   * [Hardware](Hardware)
