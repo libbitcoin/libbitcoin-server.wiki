@@ -6,18 +6,18 @@ Bitcoin Server is a major upgrade of the [Obelisk](https://wiki.unsystem.net/en/
 
 **Example**
 ```sh
-c:\bs
-Using config file: "c:\ProgramData\libbitcoin\bs.cfg"
+$ bs
+Using config file: "/usr/local/etc/libbitcoin/bs.cfg"
 Press CTRL-C to stop server.
 INFO [worker]: worker ready
-INFO [database]: Mapping: "s:\blockchain\blocks_lookup"
-INFO [database]: Mapping: "s:\blockchain\blocks_rows"
-INFO [database]: Mapping: "s:\blockchain\spends"
-INFO [database]: Mapping: "s:\blockchain\txs"
-INFO [database]: Mapping: "s:\blockchain\history_lookup"
-INFO [database]: Mapping: "s:\blockchain\history_rows"
-INFO [database]: Mapping: "s:\blockchain\stealth_index"
-INFO [database]: Mapping: "s:\blockchain\stealth_rows"
+INFO [database]: Mapping: "/blockchain/blocks_lookup"
+INFO [database]: Mapping: "/blockchain/blocks_rows"
+INFO [database]: Mapping: "/blockchain/spends"
+INFO [database]: Mapping: "/blockchain/txs"
+INFO [database]: Mapping: "/blockchain/history_lookup"
+INFO [database]: Mapping: "/blockchain/history_rows"
+INFO [database]: Mapping: "/blockchain/stealth_index"
+INFO [database]: Mapping: "/blockchain/stealth_rows"
 06:31:07.201970 FATAL [node] ================= Startup =================
 06:31:07.213970 ERROR [node] ================= Startup =================
 06:31:07.224971 INFO [node] ================= Startup =================
