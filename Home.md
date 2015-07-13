@@ -7,6 +7,8 @@ Bitcoin Server is a major upgrade of the [Obelisk](https://wiki.unsystem.net/en/
 **Example**
 ```sh
 $ bs
+```
+```
 Using config file: "/usr/local/etc/libbitcoin/bs.cfg"
 Press CTRL-C to stop server.
 INFO [worker]: worker ready
