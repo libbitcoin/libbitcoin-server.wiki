@@ -18,3 +18,5 @@ The file `db-lock` may also appear in the directory after server startup.
 Use the `node.blockchain_path ` [configuration setting](Configuration-Settings) to specify the blockchain location.
 
 The `--initchain` command will fail if the `blockchain` directory already exists.
+
+To replace the blockchain either delete the directory or move the configured location.
