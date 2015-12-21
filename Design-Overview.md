@@ -11,7 +11,7 @@ Security for the API is provided by [CurveZMQ](http://curvezmq.org) which in tur
 Bitcoin Server is built on [libbitcoin-blockchain](https://github.com/libbitcoin/libbitcoin-blockchain), a highly performant custom [memory-mapped file](https://en.wikipedia.org/wiki/Memory-mapped_file) database.
 
 #### Bitcoin Consensus
-Bitcoin Server can be built using either the [libbitcoin](https://github.com/libbitcoin/libbitcoin) or the [libbitcoin-consensus](https://github.com/libbitcoin/libbitcoin-consensus) implementation of Bitcoin Consensus algorithm.
+Bitcoin Server can be built using either the [libbitcoin](https://github.com/libbitcoin/libbitcoin) or the [libbitcoin-consensus](https://github.com/libbitcoin/libbitcoin-consensus) implementation of Bitcoin Consensus rules.
 
 #### libsecp256k1 (vs. OpenSSL)
 It was a design goal to eliminate the dependence on OpenSSL. The native libbitcoin consensus implementation uses [libsecp256k1](https://github.com/bitcoin/secp256k1) as does [libbitcoin-consensus](https://github.com/libbitcoin/libbitcoin-consensus).
