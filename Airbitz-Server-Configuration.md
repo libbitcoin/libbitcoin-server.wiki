@@ -100,31 +100,31 @@ sudo iptables -A INPUT -p tcp -i eth0 --dport 9091 -j REJECT
 ## `/home/bitcon/bs.cfg`
 
 ```
-[node]
-blockchain_path = blockchain
-history_height = 0
-hosts_file = hosts
-listen_port = 8333
+[network]
+inbound_port = 8333
 outbound_connections = 8
-tx_pool_capacity = 2000
+debug_file = debug.log
+error_file = error.log
+hosts_file = hosts.cache
+
+[blockchain]
+database_path = blockchain
+history_start_height = 0
+
+[node]
+transaction_pool_capacity = 2000
+# Our Satoshi node:
+peer = bitcoin-sol.airbitz.co:8334
 
 [server]
 query_endpoint = tcp://*:9091
 heartbeat_endpoint = tcp://*:9092
 block_publish_endpoint = tcp://*:9093
-tx_publish_endpoint = tcp://*:9094
+transaction_publish_endpoint = tcp://*:9094
 publisher_enabled = false
-
-[logging]
-debug_file = debug.log
-error_file = error.log
 log_requests = false
-
-[identity]
 # Optional for encryption:
-cert_file = server.private
-# Our Satoshi node:
-peer = bitcoin-sol.airbitz.co:8334
+certificate_file = server.private
 ```
 
 ## `/etc/init/bs.conf`
