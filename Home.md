@@ -25,9 +25,9 @@ INFO [database]: Mapping: "/blockchain/stealth_rows"
 06:31:07.224971 INFO [node] ================= Startup =================
 06:31:07.236972 INFO [session] Set start height (364855)
 Server started.
-06:31:07.925011 INFO [protocol] Connected to peer [88.103.255.166:8333] on slot [2] (1 total)
-06:31:17.958585 INFO [protocol] Connected to peer [58.96.171.129:8333] on slot [0] (2 total)
-06:31:22.770860 INFO [protocol] Connected to peer [82.69.121.229:8333] on slot [1] (3 total)
+06:31:07.925011 INFO [protocol] Connected to peer [88.103.255.166:8333] (1 total)
+06:31:17.958585 INFO [protocol] Connected to peer [58.96.171.129:8333] (2 total)
+06:31:22.770860 INFO [protocol] Connected to peer [82.69.121.229:8333] (3 total)
 06:34:35.383877 INFO [poller] Block #364856 00000000000000001589e050ee0ffeefbf8b37780378fdd8af346e0a8bdec7aa
 06:34:35.882906 INFO [poller] Block #364857 0000000000000000153080d858e282eb4deaee5147e4bf1644711d1dca8a7f8d
 06:37:58.961521 INFO [poller] Block #364858 000000000000000008f22ea4b13b2e6d6c0a957f76edaff62de69e64dade09a5
@@ -38,8 +38,6 @@ Server started.
 07:45:45.081090 INFO [poller] Block #364863 00000000000000000e7bf292d46e24b8ec9fdc8c096672a76506077edf6e1417
 07:48:52.000781 INFO [poller] Block #364864 0000000000000000078a32b267012a7d0b7aba50cdea76adecba28b1864e2489
 07:51:24.524505 INFO [poller] Block #364865 000000000000000004af6f65907e8ff5a5d24d22775afd025cba3b78a89a1656
-07:57:45.564299 INFO [network] Channel failure [88.103.255.166:8333] unable to reach remote host (boost code 121)
-07:57:45.722308 INFO [protocol] Connected to peer [199.192.78.194:8333] on slot [2] (3 total)
 07:58:22.055386 INFO [poller] Block #364866 0000000000000000082767768320cfdc92b04a8d605e95db3303d26c0a887f6d
 08:11:32.129576 INFO [poller] Block #364867 000000000000000003051b58e27c0377bea22bc571a483fa60c7e8d8f8ff4010
 08:35:22.331379 INFO [poller] Block #364868 000000000000000006909680acefb7ae751b9e6ccf007362dd6738331ad5b1b8
