@@ -24,7 +24,7 @@ INFO [database]: Mapping: "/blockchain/stealth_rows"
 06:31:07.213970 ERROR [node] ================= Startup =================
 06:31:07.224971 INFO [node] ================= Startup =================
 06:31:07.236972 INFO [session] Set start height (364855)
-Server started.
+Server started, press CTRL-C to stop.
 06:31:07.925011 INFO [protocol] Connected to peer [88.103.255.166:8333] (1 total)
 06:31:17.958585 INFO [protocol] Connected to peer [58.96.171.129:8333] (2 total)
 06:31:22.770860 INFO [protocol] Connected to peer [82.69.121.229:8333] (3 total)
