@@ -1,5 +1,4 @@
 #### Configuration Settings
-
 BS uses Boost's [program_options](http://www.boost.org/doc/libs/1_49_0/doc/html/program_options/overview.html) library to bind configuration settings to strongly-typed application level properties.
 
 The implementation supports a two level hierarchy of settings using "sections" to group settings, similar to an `.ini` file:
@@ -150,5 +149,22 @@ The Windows directory is hidden by default. If the file is not found default val
 The `$ bs --settings` command option the definition for all configuration settings.
 
 #### Environment Variables
-
 BS uses Boost's [program_options](http://www.boost.org/doc/libs/1_49_0/doc/html/program_options/overview.html) library to bind environment variables. All environment variables are prefixed with `BS_`. `BS_CONFIG` is the only bound environment variable.
+
+#### Default Settings
+The default configuration settings are embedded in the build, making the configuration file optional. The default settings are optimized for initial block synchronization. It is important that several settings be manually adjusted after sync is complete.
+```ini
+# Libbitcoin Server configuration file
+
+[network]
+inbound_connection_limit = 8
+outbound_connections = 8
+relay_transactions = true
+
+[blockchain]
+block_pool_capacity = 20
+
+[server]
+publisher_enabled = true
+queries_enabled = true
+```
