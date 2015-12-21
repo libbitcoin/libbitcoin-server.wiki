@@ -13,7 +13,7 @@ The following files will be created in the `blockchain` directory.
 * stealth_rows
 * txs
 
-The file `db-lock` will also appear in the directory after server startup.
+The file `db-lock` may also appear in the directory after server startup.
 
 Use the `node.blockchain_path ` [configuration setting](Configuration-Settings) to specify the blockchain location.
 
