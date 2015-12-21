@@ -9,34 +9,28 @@ The implementation supports a two level hierarchy of settings using "sections" t
 [network]
 # The number of threads in the network threadpool, defaults to 4.
 threads = 4
-# The magic number for message headers, defaults to 3652501241 (use 118034699 for testnet).
-identifier = 3652501241
-# The port for incoming connections, defaults to 8333 (use 18333 for testnet).
+# The port for incoming connections, defaults to 8333 (18333 for testnet).
 inbound_port = 8333
-# The target number of total network connections, defaults to 16.
-connection_limit = 16
-# The target number of outgoing network connections, defaults to 8.
-outbound_connections = 8
-# The retry limit for manual connection establishment, defaults to 0 (forever).
-manual_retry_limit = 0
+# The maximum number of incoming network connections, defaults to 0.
+inbound_connection_limit = 0
+# The maximum number of outgoing network connections, defaults to 1.
+outbound_connections = 1
 # The time limit for connection establishment, defaults to 5.
 connect_timeout_seconds = 5
-# The time limit to complete the connection handshake, defaults to 30.
-channel_handshake_seconds = 30
-# The time between blocks that initiates a request, defaults to 5.
-channel_revival_minutes = 5
+# The time limit to complete the connection handshake, defaults to 15.
+channel_handshake_seconds = 15
+# The time between blocks that initiates a request, defaults to 1.
+channel_poll_seconds = 1
 # The time between ping messages, defaults to 5.
 channel_heartbeat_minutes = 5
-# The inactivity time limit for any connection, defaults to 30.
-channel_inactivity_minutes = 30
-# The maximum age limit for an outbound connection, defaults to 90.
-channel_expiration_minutes = 90
-# The maximum time limit for obtaining seed addresses, defaults to 30.
-channel_germination_seconds = 30
+# The inactivity time limit for any connection, defaults to 10.
+channel_inactivity_minutes = 10
+# The maximum age limit for an outbound connection, defaults to 1440.
+channel_expiration_minutes = 1440
+# Request that peers relay transactions, defaults to false.
+relay_transactions = false
 # The maximum number of peer hosts in the pool, defaults to 1000.
 host_pool_capacity = 1000
-# Request that peers relay transactions, defaults to true.
-relay_transactions = true
 # The peer hosts cache file path, defaults to 'hosts.cache'.
 hosts_file = hosts.cache
 # The debug log file path, defaults to 'debug.log'.
@@ -45,8 +39,6 @@ debug_file = debug.log
 error_file = error.log
 # The advertised public address of this node, defaults to none.
 self = 0.0.0.0:0
-# IP address to disallow as a peer, multiple entries allowed.
-blacklist = 127.0.0.1
 # A seed node for initializing the host pool, multiple entries allowed, defaults shown.
 seed = seed.bitnodes.io:8333
 seed = seed.bitcoinstats.com:8333
@@ -55,19 +47,18 @@ seed = dnsseed.bluematt.me:8333
 seed = seed.bitcoin.jonasschnelli.ch:8333
 seed = dnsseed.bitcoin.dashjr.org:8333
 # Testnet seed nodes.
+#seed = testnet-seed.alexykot.me:18333
 #seed = testnet-seed.bitcoin.petertodd.org:18333
-#seed = testnet-seed.bitcoin.schildbach.de:18333
 #seed = testnet-seed.bluematt.me:18333
+#seed = testnet-seed.bitcoin.schildbach.de:18333
 
 [blockchain]
 # The number of threads in the blockchain threadpool, defaults to 6.
 threads = 6
-# The maximum number of orphan blocks in the pool, defaults to 50.
-block_pool_capacity = 50
+# The maximum number of orphan blocks in the pool, defaults to 1.
+block_pool_capacity = 1
 # The history index start height, defaults to 0.
 history_start_height = 0
-# Use testnet rules for determination of work required, defaults to false (use true for testnet).
-use_testnet_rules = false
 # The blockchain database directory, defaults to 'blockchain'.
 database_path = blockchain
 # A hash:height checkpoint, multiple entries allowed, defaults shown.
@@ -92,21 +83,29 @@ checkpoint = 00000000000000004d9b4ef50f0f9d686fd69db2e03af35a100370c64632a983:29
 checkpoint = 000000000000000017a4b176294583519076f06cd2b5e4ef139dada8d44838d8:330791
 checkpoint = 000000000000000017522241d7afd686bb2315930fc1121861c9abf52e8c37f1:337459
 checkpoint = 0000000000000000086672a8c97ad666f89cf04736951791150015419810d586:368991
+checkpoint = 0000000000000000006166e421051bd1ccc2bf3b80ebd2ed20c71a2eecc10633:389500
 # Testnet checkpoints.
-#checkpoint = 000000000933ea01ad0ee984209779baaec3ced90fa3f408719526f8d77f4943:0
+#checkpoint = 000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f:0
 #checkpoint = 00000000009e2958c15ff9290d571bf9459e93b19765c6801ddeccadbb160a1e:100000
 #checkpoint = 0000000000287bffd321963ef05feab753ebe274e1d78b2fd4e2bfe9ad3aa6f2:200000
 #checkpoint = 000000000000226f7618566e70a2b5e020e29579b46743f05348427239bf41a1:300000
 #checkpoint = 000000000598cbbb1e79057b79eef828c495d4fc31050e6b179c57d07d00367c:400000
 #checkpoint = 000000000001a7c0aaa2630fbb2c0e476aafffc60f82177375b2aaa22209f606:500000
+#checkpoint = 000000000000624f06c69d3a9fe8d25e0a9030569128d63ad1b704bbb3059a16:600000
 
 [node]
 # The number of threads in the node threadpool, defaults to 4.
 threads = 4
+# The minimum block bytes per minute during initial block download, defaults to 1000000.
+minimum_bytes_per_minute = 1000000
 # The maximum number of transactions in the pool, defaults to 2000.
 transaction_pool_capacity = 2000
+# Enforce consistency between the pool and the blockchain, defaults to false.
+transaction_pool_consistency = false
 # Persistent host:port to augment discovered hosts, multiple entries allowed.
 # peer = obelisk.airbitz.co:8333
+# IP address to disallow as a peer, multiple entries allowed.
+# blacklist = 127.0.0.1
 
 [server]
 # The query service endpoint, defaults to 'tcp://*:9091'.
@@ -117,14 +116,14 @@ heartbeat_endpoint = tcp://*:9092
 block_publish_endpoint = tcp://*:9093
 # The transaction publishing service endpoint, defaults to 'tcp://*:9094'.
 transaction_publish_endpoint = tcp://*:9094
-# Enable the block and transaction publishing endpoints, defaults to true.
-publisher_enabled = true
-# Enable the query and heartbeat endpoints, defaults to true.
-queries_enabled = true
+# Enable the block and transaction publishing endpoints, defaults to false.
+publisher_enabled = false
+# Enable the query and heartbeat endpoints, defaults to false.
+queries_enabled = false
 # Write service requests to the log, defaults to false.
 log_requests = false
-# The query polling interval in seconds, defaults to 1.
-polling_interval_seconds = 1
+# The query polling interval in milliseconds, defaults to 1000.
+polling_interval_milliseconds = 1000
 # The heartbeat interval in seconds, defaults to 5.
 heartbeat_interval_seconds = 5
 # The subscription expiration time, defaults to 10 minutes.
