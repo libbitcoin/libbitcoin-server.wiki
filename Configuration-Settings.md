@@ -152,7 +152,7 @@ The `$ bs --settings` command option the definition for all configuration settin
 BS uses Boost's [program_options](http://www.boost.org/doc/libs/1_49_0/doc/html/program_options/overview.html) library to bind environment variables. All environment variables are prefixed with `BS_`. `BS_CONFIG` is the only bound environment variable.
 
 #### Default Settings
-The default configuration settings are embedded in the build, making the configuration file optional. The default settings are optimized for initial block synchronization. It is important that several settings be manually adjusted after sync is complete.
+The default configuration settings are embedded in the build, making the configuration file optional. The default settings are optimized for initial block synchronization. It is important that several settings be manually adjusted after sync is complete. The following are typical recommendations.
 ```ini
 # Libbitcoin Server configuration file
 
