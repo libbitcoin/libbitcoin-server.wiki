@@ -14,7 +14,8 @@ Bitcoin Server is built on [libbitcoin-blockchain](https://github.com/libbitcoin
 Bitcoin Server can be built using either the [libbitcoin](https://github.com/libbitcoin/libbitcoin) or the [libbitcoin-consensus](https://github.com/libbitcoin/libbitcoin-consensus) implementation of Bitcoin Consensus rules.
 
 #### libsecp256k1 (vs. OpenSSL)
-It was a design goal to eliminate the dependence on OpenSSL. The native libbitcoin consensus implementation uses [libsecp256k1](https://github.com/bitcoin/secp256k1) as does [libbitcoin-consensus](https://github.com/libbitcoin/libbitcoin-consensus).
+The native libbitcoin consensus implementation uses [libsecp256k1](https://github.com/bitcoin/secp256k1) as does [libbitcoin-consensus](https://github.com/libbitcoin/libbitcoin-consensus).
+
 #### Configurable
 Bitcoin Server is highly configurable. A single configuration file controls most behaviors and scale factors, including the number of threads used by various services.
 
