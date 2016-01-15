@@ -1,4 +1,4 @@
-# Version 2.2.0
+# Version 2.3.0
 
 ### WARNING
 These binaries are provided for your convenience. We cannot and do not guarantee that they will not lose your money or compromise your privacy. You are free to inspect the source code and build it yourself. **By downloading a binary copy of BS you accept all responsibility for its use and behavior.**
@@ -8,49 +8,35 @@ Each download is a single executable file.
 
 | OS | File | Bytes |
 |----|------|-------|
-|![linux](https://github.com/libbitcoin/libbitcoin-server/wiki/linux.png) | [`bs-linux-x64-consensus-mainnet`](https://github.com/libbitcoin/libbitcoin-server/releases/download/v2.2.0/bs-linux-x64-consensus-mainnet) | `2,741,024` |
-|![osx](https://github.com/libbitcoin/libbitcoin-server/wiki/osx.png) | [`bs-osx-x64-consensus-mainnet`](https://github.com/libbitcoin/libbitcoin-server/releases/download/v2.2.0/bs-osx-x64-consensus-mainnet) | `4,119,244` |
-|![windows](https://github.com/libbitcoin/libbitcoin-server/wiki/windows.png) | [`bs-windows-x64-consensus-mainnet.exe`](https://github.com/libbitcoin/libbitcoin-server/releases/download/v2.2.0/bs-windows-x64-consensus-mainnet.exe) | `3,538,432` |
+|![linux](https://github.com/libbitcoin/libbitcoin-server/wiki/linux.png) | [`bs-linux-x64-consensus-mainnet`](https://github.com/libbitcoin/libbitcoin-server/releases/download/v2.3.0/bs-linux-x64-consensus-mainnet) | `2,781,992` |
+|![osx](https://github.com/libbitcoin/libbitcoin-server/wiki/osx.png) | [`bs-osx-x64-consensus-mainnet`](https://github.com/libbitcoin/libbitcoin-server/releases/download/v2.3.0/bs-osx-x64-consensus-mainnet) | `4,168,024` |
+|![windows](https://github.com/libbitcoin/libbitcoin-server/wiki/windows.png) | [`bs-windows-x64-consensus-mainnet.exe`](https://github.com/libbitcoin/libbitcoin-server/releases/download/v2.3.0/bs-windows-x64-consensus-mainnet.exe) | `3,560,448` |
 
 ### Integrity Validation
 Validate the integrity of the download by calculating a SHA-256 hash of the file and comparing the result to that in the signed message below. If you do not have a previously verified version of BX you can use any local or online [hash computer](http://onlinemd5.com) to calculate the hash values.
 
 ```
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+bs-linux-x64-consensus-mainnet
+c45d67aab815256cdc7444e883130e09f3ced7c4e9014f564b7bf1dcfbfb3758
 
-bs-linux-x64-consensus-mainnet v2.2.0
-54f3de14914dfb62413957491b3bb1e14ba87de75f123ce614b0c53a453c22bf
+bs-osx-x64-consensus-mainnet
+5d13c4d9ffdf1865e834f2cbf876e94d40f92b11862bdf8fd9a7f4504c657bb1
 
-bs-osx-x64-consensus-mainnet v2.2.0
-2b17a33f9ef8a2b98c7e74b7c014857a4993982e9392eb4b86c61fcc35f1666e
-
-bs-windows-x64-consensus-mainnet.exe v2.2.0
-88942ed30f627787105bd46d1287198413f340b1ba4d14f894f283fec996a123
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
-
-iQEcBAEBAgAGBQJWd/NnAAoJEDzYwH8LXOFO/dEH/08DvvnshzYrBk1oUNS3CJ3w
-yOBhkvqeyS4hre6KUj0QGF/74LaRk6AGAGIQ2HYNHxKk5oq7a7a79wGd4uKTsdxQ
-tAlOGjG5BHaY91S70ounWZLYIaUapdhCr6QyXvJGHEJR83EVHp5OhICNqXccXxhA
-syrumaZVn39/KVe+Xya5L7uYYEXzjb4vxzThLO1wX42ON0XrDddOZgsSbNsvPBAg
-QgFc/RYkGW6Zw0be2XVY741lKMWP6S+5B1ljA094mp3kDOJehJxfxM5lg+jEJ3DF
-7p3kvUY7cU5AFbbOhsT4MlwnjNT5yIyA8moyovsH7ql8QcYfIJJH/iG0bicnhUA=
-=H40p
------END PGP SIGNATURE-----
+bs-windows-x64-consensus-mainnet.exe
+183186725572126db70f6afa4e84b4e5f33c66075ee5cb104410ccae91bb30aa
 ```
 
 ### Using BX to Calculate Hashes
 With a previously-verified version of [BX](https://github.com/libbitcoin/libbitcoin-explorer/wiki) you can validate both the integrity of the download using the following commands.
 ```sh
 $ bx base16-encode < bs-linux-x64-consensus-mainnet | bx sha256
-54f3de14914dfb62413957491b3bb1e14ba87de75f123ce614b0c53a453c22bf
+c45d67aab815256cdc7444e883130e09f3ced7c4e9014f564b7bf1dcfbfb3758
 
 $ bx base16-encode < bs-osx-x64-consensus-mainnet | bx sha256
-2b17a33f9ef8a2b98c7e74b7c014857a4993982e9392eb4b86c61fcc35f1666e
+5d13c4d9ffdf1865e834f2cbf876e94d40f92b11862bdf8fd9a7f4504c657bb1
 
 $ bx base16-encode < bs-windows-x64-consensus-mainnet.exe | bx sha256
-88942ed30f627787105bd46d1287198413f340b1ba4d14f894f283fec996a123
+183186725572126db70f6afa4e84b4e5f33c66075ee5cb104410ccae91bb30aa
 ```
 
 ### Origin Validation
@@ -86,8 +72,8 @@ $ bs --version
 ```
 Version Information:
 
-libbitcoin-server:     2.2.0
-libbitcoin-node:       2.2.0
-libbitcoin-blockchain: 2.2.0
-libbitcoin [mainnet]:  2.10.0
+libbitcoin-server:     2.3.0
+libbitcoin-node:       2.3.0
+libbitcoin-blockchain: 2.3.0
+libbitcoin [mainnet]:  2.10.1
 ```
