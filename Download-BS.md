@@ -16,14 +16,29 @@ Each download is a single executable file.
 Validate the integrity of the download by calculating a SHA-256 hash of the file and comparing the result to that in the signed message below. If you do not have a previously verified version of BX you can use any local or online [hash computer](http://onlinemd5.com) to calculate the hash values.
 
 ```
-bs-linux-x64-consensus-mainnet
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+$ bx base16-encode < bs-linux-x64-consensus-mainnet | bx sha256
 c45d67aab815256cdc7444e883130e09f3ced7c4e9014f564b7bf1dcfbfb3758
 
-bs-osx-x64-consensus-mainnet
+$ bx base16-encode < bs-osx-x64-consensus-mainnet | bx sha256
 5d13c4d9ffdf1865e834f2cbf876e94d40f92b11862bdf8fd9a7f4504c657bb1
 
-bs-windows-x64-consensus-mainnet.exe
+$ bx base16-encode < bs-windows-x64-consensus-mainnet.exe | bx sha256
 183186725572126db70f6afa4e84b4e5f33c66075ee5cb104410ccae91bb30aa
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1
+
+iQEcBAEBCAAGBQJWmXEUAAoJEDzYwH8LXOFOh/IH/0zif0m9IP2840KXSs503hl7
+PqlfLSqDBTTTfHNDUNMrna9ib2ohLxSyeWnyW90wrcRdT22WZnHzKWpv1PMh1Ru3
+4+sTSsu+iGMrRIH4bMvHwz7xjXSlENvGtBJXUhF8e39Ed5OwvJigcSvlNr+RTQYq
+EAdt2/6TEc4/aqwXzCPQUCLYY2TFd75/Q+xXIJ/Ubo+b4nvhfUnEaLGNK62xTKWN
+gUNtJ0dfeOTeUrPWAb89btpHI3KQN3/BC30lCsrGjSiuhUIey7nPU9jsHR4rfkDj
+7Wh0MkTTBNw4mfabBVRHcA/2A5LNRoa8WYP+eh5zWOrU1yR/sUtZw4+s6L9URAY=
+=Ucl9
+-----END PGP SIGNATURE-----
 ```
 
 ### Using BX to Calculate Hashes
