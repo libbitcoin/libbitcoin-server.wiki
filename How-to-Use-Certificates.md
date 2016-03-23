@@ -19,7 +19,7 @@ To use it, edit the configuration file (default is `/usr/local/etc/libbitcoin/bs
 cert_file = /path/to/certificates/server.private
 ```
 
-Publish `server.public`.
+Publish `server.public` to potential clients. The public certificate can be used to verify the identity of the server and to secure communications with the server.
 
 ### Limiting access
 
