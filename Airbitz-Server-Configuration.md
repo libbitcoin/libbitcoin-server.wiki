@@ -67,7 +67,7 @@ sudo install -D bs-linux-x64-mainnet /usr/local/bin/bs
 
 ## First boot
 
-There are several config files listed below which need to be set up on the box for fully automatic unattended operation.
+There are several config files listed below which need to be set up on the box for fully automatic unattended operation (contents below).
 
 * `/home/bitcoin/bs.cfg`
 * `/etc/init/bs.conf`
