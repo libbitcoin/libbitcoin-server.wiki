@@ -60,9 +60,9 @@ Now you can log into the server using `ssh <convenient name>`, and SSH will use 
 
 ```sh
 # Link taken from https://github.com/libbitcoin/libbitcoin-server/wiki/Download-BS
-wget https://github.com/libbitcoin/libbitcoin-server/releases/download/v2.1.0/bs-linux-x64-mainnet
-chmod +x bs-linux-x64-mainnet
-sudo install -D bs-linux-x64-mainnet /usr/local/bin/bs
+wget https://github.com/libbitcoin/libbitcoin-server/releases/download/v2.4.0/bs-linux-x64-consensus-mainnet
+chmod +x bs-linux-x64-consensus-mainnet
+sudo install -D bs-linux-x64-consensus-mainnet /usr/local/bin/bs
 ```
 
 ## First boot
