@@ -97,7 +97,7 @@ sudo iptables -A INPUT -p tcp -i eth0 --dport 9091 -j REJECT
 
 # Config files
 
-## `/home/bitcon/bs.cfg`
+## `/home/bitcoin/bs.cfg`
 
 ```
 [network]
