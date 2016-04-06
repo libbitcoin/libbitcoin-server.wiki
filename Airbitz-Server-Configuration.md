@@ -160,3 +160,29 @@ end script
     endscript
 }
 ```
+
+# Systemd machines
+
+The latest versions of Ubuntu now use systemd instead of Upstart. For systems like these, the following unit file will start the server:
+
+```
+# /etc/systemd/system/bs.service
+
+[Unit]
+Description=libbitcoin server
+After=network.target
+
+[Service]
+Type=simple
+User=bitcoin
+WorkingDirectory=/home/bitcoin
+Restart=always
+ExecStart=/usr/local/bin/bs bs.cfg
+
+[Install]
+WantedBy=multi-user.target
+```
+
+This file can be started by running `sudo systemctl start bs`, and can be set to auto-start when the server boots by running `sudo systemctl enable bs`.
+
+The server's output can be viewed by running `sudo journalctl -u bs -o cat -f`. Adding the `bitcoin` user to the `systemd-journal` group will avoid the need for `sudo`.
