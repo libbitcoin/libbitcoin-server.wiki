@@ -1,4 +1,4 @@
-[CurveZMQ](http://curvezmq.org/) is used for client/server authentication. [bx cert-new](https://github.com/libbitcoin/libbitcoin-explorer/wiki/bx-cert-new) can be used to generate certificates.
+[CurveZMQ](http://curvezmq.org/) is used for client/server authentication. The [bx cert-new](https://github.com/libbitcoin/libbitcoin-explorer/wiki/bx-cert-new) command can be used to generate certificates.
 
 ### Server certificate creation
 
