@@ -24,7 +24,7 @@ Publish the value of `public-key` from the server certificate file.
 public-key = "rq:rM>}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7"
 ```
 
-If the `public-key` value contains a `#` character you should discard the key and generate another. Clients (including Bitcoin Explorer) may be unable to configure the value in a settings file if this character is present.
+If the `public-key` value contains a `#` character you should discard the key and generate another. Clients (including Bitcoin Explorer) may be [unable to configure](https://github.com/libbitcoin/libbitcoin/issues/386) the value in a settings file if this character is present.
 
 The server's public key is used to verify the identity of the server and to secure communications with the server. If a client does not use the public key it will be denied access to the query and heartbeat endpoints. The block and transaction publish endpoints are not protected by transport security. [Bitcoin Explorer](https://github.com/libbitcoin/libbitcoin-explorer/wiki/Configuration-Settings) accepts a server public key as a configuration setting.
 
