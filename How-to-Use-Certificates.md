@@ -14,9 +14,9 @@ $ bx cert-public server.private server.public
 To use it, edit the configuration file (default is `/usr/local/etc/libbitcoin/bs.cfg`):
 
 ``` ini
-[identity]
+[server]
 # The path to the ZPL-encoded server private certificate file.
-cert_file = /path/to/certificates/server.private
+certificate_file = /path/to/certificates/server.private
 ```
 
 Publish `server.public` to potential clients. The public certificate can be used to verify the identity of the server and to secure communications with the server.
@@ -32,7 +32,7 @@ $ mkdir -p /path/to/certificates/clients
 Then enable them in the configuration file:
 
 ``` ini
-[identity]
+[server]
 # The directory for ZPL-encoded client public certificate files, allows anonymous clients if not set.
-client_certs_path = /path/to/certificates/clients
+client_certificates_path = /path/to/certificates/clients
 ```
