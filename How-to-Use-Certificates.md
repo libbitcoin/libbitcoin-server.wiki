@@ -46,7 +46,7 @@ client_certificates_path = /path/to/certificates/clients
 
 With this path configured all clients must use a private certificate that corresponds to a public certificate in the directory (in addition to the server's public key). [Bitcoin Explorer](https://github.com/libbitcoin/libbitcoin-explorer/wiki/Configuration-Settings) accepts a client private certificate path as a configuration setting.
 
-Client certificates are used to restrict access to the server. A client certificate is not required in order to encrypt traffic. For that a server certificate is sufficient.
+Client certificates are used to restrict access to the server. A client certificate is not required in order to encrypt traffic. For that a server certificate alone is sufficient.
 
 ### Dual Use
 
