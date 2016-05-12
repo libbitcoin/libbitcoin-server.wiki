@@ -30,7 +30,7 @@ The server's public key is used to verify the identity of the server and to secu
 
 ### Limiting access
 
-To allow only authorised clients create a directory to store their public certificates.
+To allow only authorised clients the server must first be configured with a certificate as described above. Then create a directory to store authorized client public certificates.
 
 ``` sh
 $ mkdir -p /path/to/certificates/clients
@@ -45,3 +45,7 @@ client_certificates_path = /path/to/certificates/clients
 ```
 
 With this path configured all clients must use a private certificate that corresponds to a public certificate in the directory. [Bitcoin Explorer](https://github.com/libbitcoin/libbitcoin-explorer/wiki/Configuration-Settings) accepts a client private certificate path as a configuration setting.
+
+### Dual Use
+
+A single server [cannot currently](https://github.com/libbitcoin/libbitcoin-server/issues/176) be configured for both secured and unsecured connections.
