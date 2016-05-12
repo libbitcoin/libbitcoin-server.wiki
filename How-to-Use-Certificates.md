@@ -44,7 +44,7 @@ Then configure its use.
 client_certificates_path = /path/to/certificates/clients
 ```
 
-With this path configured all clients must use a private certificate that corresponds to a public certificate in the directory. [Bitcoin Explorer](https://github.com/libbitcoin/libbitcoin-explorer/wiki/Configuration-Settings) accepts a client private certificate path as a configuration setting.
+With this path configured all clients must use a private certificate that corresponds to a public certificate in the directory (in addition to the server's public key). [Bitcoin Explorer](https://github.com/libbitcoin/libbitcoin-explorer/wiki/Configuration-Settings) accepts a client private certificate path as a configuration setting.
 
 ### Dual Use
 
