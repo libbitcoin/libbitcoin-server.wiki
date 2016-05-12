@@ -24,7 +24,7 @@ Publish the value of `public-key` from the server certificate file.
 public-key = "rq:rM>}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7"
 ```
 
-The server's public key is used to verify the identity of the server and to secure communications with the server. If a client does not use the public key it will be denied access to the query and heartbeat endpoints. The block and transaction publish endpoints are not protected by transport security. Bitcoin Explorer accepts a server public key as a configuration setting.
+The server's public key is used to verify the identity of the server and to secure communications with the server. If a client does not use the public key it will be denied access to the query and heartbeat endpoints. The block and transaction publish endpoints are not protected by transport security. [Bitcoin Explorer](https://github.com/libbitcoin/libbitcoin-explorer/wiki/Configuration-Settings) accepts a server public key as a configuration setting.
 
 ### Limiting access
 
@@ -42,4 +42,4 @@ Then configure its use.
 client_certificates_path = /path/to/certificates/clients
 ```
 
-With this path configured all clients must use a private certificate that corresponds to a public certificate in the directory. Bitcoin Explorer accepts a client private certificate path as a configuration setting.
+With this path configured all clients must use a private certificate that corresponds to a public certificate in the directory. [Bitcoin Explorer](https://github.com/libbitcoin/libbitcoin-explorer/wiki/Configuration-Settings) accepts a client private certificate path as a configuration setting.
