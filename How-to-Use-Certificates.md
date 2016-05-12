@@ -8,7 +8,6 @@ On Linux/OSX, issue the following commands:
 $ mkdir -p /path/to/certificates
 $ cd /path/to/certificates
 $ bx cert-new server.private
-$ bx cert-public server.private server.public
 ```
 
 To use it, edit the configuration file (default is `/usr/local/etc/libbitcoin/bs.cfg`):
@@ -19,20 +18,28 @@ To use it, edit the configuration file (default is `/usr/local/etc/libbitcoin/bs
 certificate_file = /path/to/certificates/server.private
 ```
 
-Publish `server.public` to potential clients. The public certificate can be used to verify the identity of the server and to secure communications with the server.
+Publish the value of `public-key` from the server certificate file.
+
+```ini
+public-key = "rq:rM>}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7"
+```
+
+The server's public key is used to verify the identity of the server and to secure communications with the server. If a client does not use the public key it will be denied access to the query and heartbeat endpoints. The block and transaction publish endpoints are not protected by transport security. Bitcoin Explorer accepts a server public key as a configuration setting.
 
 ### Limiting access
 
-If you wish to allow authorised clients only, create a directory to store their public certificates:
+To allow only authorised clients create a directory to store their public certificates.
 
 ``` sh
 $ mkdir -p /path/to/certificates/clients
 ```
 
-Then enable them in the configuration file:
+Then configure its use.
 
 ``` ini
 [server]
 # The directory for ZPL-encoded client public certificate files, allows anonymous clients if not set.
 client_certificates_path = /path/to/certificates/clients
 ```
+
+With this path configured all clients must use a private certificate that corresponds to a public certificate in the directory. Bitcoin Explorer accepts a client private certificate path as a configuration setting.
