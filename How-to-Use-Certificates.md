@@ -2,7 +2,7 @@
 
 ### Server certificate creation
 
-On Linux/Mac OS X, issue the following commands:
+On Linux/OSX, issue the following commands:
 
 ``` sh
 $ mkdir -p /path/to/certificates
