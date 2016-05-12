@@ -9,6 +9,17 @@ $ mkdir -p /path/to/certificates
 $ cd /path/to/certificates
 $ bx cert-new server.private
 ```
+```sh
+$ cat server.private
+#   ****  Generated on 2015-02-16 01:23:56 by CZMQ  ****
+#   ZeroMQ CURVE **Secret** Certificate
+#   DO NOT PROVIDE THIS FILE TO OTHER USERS nor change its permissions.
+
+metadata
+curve
+    public-key = "rq:rM>}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7"
+    secret-key = "JTKVSB%%)wK0E.X)V>+}o?pNmC{O&4W4b!Ni{Lh6"
+```
 
 To use it, edit the configuration file (default is `/usr/local/etc/libbitcoin/bs.cfg`):
 
