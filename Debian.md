@@ -5,9 +5,9 @@ These are packages for the upcoming version 3 master branch (not yet released) t
 #### Ubuntu Xenial (16.04)
 
 Add the official libbitcoin repository to your sources:
-```sh
+```
 $ sudo su
-> echo "deb http://libbitcoin.org/ubuntu xenial main" >> /etc/apt/sources.list
+# echo "deb http://libbitcoin.org/ubuntu xenial main" >> /etc/apt/sources.list
 ```
 Download and add the public key to the APT keyring:
 ```sh
@@ -27,9 +27,9 @@ Add the extra package apt-transport-https:
 $ sudo apt-get install apt-transport-https
 ```
 Add the official libbitcoin repository to your sources:
-```sh
+```
 $ sudo su
-> echo "deb http://libbitcoin.org/public jessie main" >> /etc/apt/sources.list
+# echo "deb http://libbitcoin.org/public jessie main" >> /etc/apt/sources.list
 ```
 Download and add the public key to the APT keyring:
 ```sh
