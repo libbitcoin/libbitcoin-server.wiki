@@ -2,7 +2,7 @@
 * **[Home](Home)**
 * **[Build Server](Build-BS)**
 * **[Download Server](Download-BS)**
-* **[Debian/Ubuntu Packages](Debian/Ubuntu-Packages)**
+* **[Debian/Ubuntu Packages](Debian-Packages)**
 * **General Information**
   * [Design Overview](Design-Overview)
   * [Command Line](Command-Line)
