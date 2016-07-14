@@ -1,6 +1,4 @@
-### Debian/Ubuntu packages
-
-These are packages for the upcoming version 3 master branch (not yet released) that contain new features such as the dynamic runtime testnet or other nets feature. It's not yet ready for production.
+These are preliminary packages for the libbitcon/version2 branch.
 
 #### Ubuntu Xenial (16.04)
 
