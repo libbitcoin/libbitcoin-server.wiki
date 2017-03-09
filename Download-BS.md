@@ -17,7 +17,7 @@ Validate the integrity of the download by calculating a SHA-256 hash of the file
 
 ```
 -----BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+Hash: SHA256
 
 # Bitcoin Server v3.0.0
 
@@ -33,13 +33,13 @@ ac0a6d97be4bff65ff14edf58d2188fbe144d1b530c10114f6e735667221e151
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2.0.22 (GNU/Linux)
 
-iQEcBAEBAgAGBQJYwQK7AAoJEDzYwH8LXOFONrEH/1k7uYJz2mq1olS5W3FYfL45
-hAc1p/BYhqCsz6/72M2xTVjf2p63YxcmkmubeSxpCVeNojMy5EunfiWQ1glc8Jgh
-9RSE5D3hRYu6/L9hYP9+gu8OAsUiACpq4DW6RijLw4GZdUCB3gWtSscAs9BzzSdz
-WuBE3wJWTRZ7m3uSN6vrfHVdf/SbxYrTClI4hiRX8n6bvsYFxaIQmgjqiJsiQD19
-8i+4hpEkBcEeT3QO0FU+ujeI68As9HJYbDiYXAoB3o/oUvFrvkVkWk7c2381waxL
-3PQg2uwMQAhLUjXp0yyjyry2jQ5mbGn/m36Oqi/9tHoXCt3cTS98Y8kA93uavu8=
-=Cop/
+iQEcBAEBCAAGBQJYwRcaAAoJEDzYwH8LXOFOg1UH/1YyKHKgiSJeZbRFJU2pXw4S
+RyZACh3odR+GyMHZj3v127OmM4STsuXJ6GFptPSVV3qPvC9ENmdd6RP5L4Qpma2j
+NIl/3z392ZGsCO06/bV5pX0tM1ikz4eipCOu/8CoUenx9gi2Qa2vFuWmNdnyh8Ex
+CqpZOOGPes6mPW3nD4XyO0367cgjNtURMEhrjp9JHGSN2UNr7zq/t1zJgeRC0W40
++QFzjskSbpxwVyqlZ5m8pkA2qGjCrr/sJsRCQSkcB17LTaevz6zxgGhDiHZXgOhx
+IMszyg021VioWCBhTJ6ddNd3HDKhy44b0ZGukYi73E8FLHlQUPfOjinuvUhtWn0=
+=hYfT
 -----END PGP SIGNATURE-----
 ```
 
