@@ -61,6 +61,3 @@ tJ/XzF/74qCF2pEDedGGEr6dwYGMgeZNLapclCbfTnHJhYWzDuwMfR/1X4nwRCCM
 =xE34
 -----END PGP PUBLIC KEY BLOCK-----
 ```
-
-### Testnet vs. Mainnet
-The distinction between testnet and mainnet is entirely [configuration](https://github.com/libbitcoin/libbitcoin-server/wiki/Configuration-Settings) based.
