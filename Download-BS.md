@@ -42,17 +42,7 @@ FetNn/x9C/DhAMdTPgRsInu/fV6/xhDX2b5/uDK2AlDXCM62XhNANTOWXqAm6ko=
 ```
 
 ### Using BX to Calculate Hashes
-With a previously-verified version of [BX](https://github.com/libbitcoin/libbitcoin-explorer/wiki) you can validate both the integrity of the download using the following commands.
-```sh
-$ bx base16-encode < bs-linux-x64-consensus-mainnet | bx sha256
-dc23aaf0941b62e79a13b7fbd996555eccd5471fe7316a7ad69f9e403fdedafc
-
-$ bx base16-encode < bs-osx-x64-consensus-mainnet | bx sha256
-34c5a8f07c27e07372673a6455b6045ab8d956fc5278b1299290e45f3141ff33
-
-$ bx base16-encode < bs-windows-x64-consensus-mainnet.exe | bx sha256
-6fa682af5ed33dcfe31f71aedffefaf1574eed42f10102be224934d1bf472f8a
-```
+With a previously-verified version of [BX](https://github.com/libbitcoin/libbitcoin-explorer/wiki) the integrity of the download can be verified using the commands shown above in the signature block.
 
 ### Origin Validation
 Validate the origin of the download by verifying the [PGP signature](http://en.wikipedia.org/wiki/Pretty_Good_Privacy) on the message containing the hashes (above). The message was signed by [evoskuil](https://twitter.com/evoskuil), which can be verified using the following public key. See also the [MIT Public Key Server](https://pgp.mit.edu/pks/lookup?op=get&search=0x3CD8C07F0B5CE14E):
