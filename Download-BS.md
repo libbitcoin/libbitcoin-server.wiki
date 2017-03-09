@@ -80,15 +80,4 @@ tJ/XzF/74qCF2pEDedGGEr6dwYGMgeZNLapclCbfTnHJhYWzDuwMfR/1X4nwRCCM
 ```
 
 ### Testnet vs. Mainnet
-BS depends on the [libbitcoin](https://github.com/libbitcoin/libbitcoin) toolkit, which currently requires recompilation for use with [testnet](https://en.bitcoin.it/wiki/Testnet). BS also provides [configuration settings](https://github.com/libbitcoin/libbitcoin-server/wiki/Configuration-Settings) that pertain to testnet. Each build can self-identify as testnet vs. mainnet using the `--version` option.
-```sh
-$ bs --version
-```
-```
-Version Information:
-
-libbitcoin-server:     2.4.0
-libbitcoin-node:       2.4.0
-libbitcoin-blockchain: 2.4.0
-libbitcoin [mainnet]:  2.11.0
-```
+The distinction between testnet and mainnet is entirely configuration based.
