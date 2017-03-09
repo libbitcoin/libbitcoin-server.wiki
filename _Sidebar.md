@@ -14,4 +14,3 @@
 * **Tutorials**
   * [How to Initialize](How-to-Initialize)
   * [How to Start and Stop](How-to-Start-and-Stop)
-  * [How to Use Certificates](How-to-Use-Certificates)
