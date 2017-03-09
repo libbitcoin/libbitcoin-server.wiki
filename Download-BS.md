@@ -17,7 +17,7 @@ Validate the integrity of the download by calculating a SHA-256 hash of the file
 
 ```
 -----BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA256
+Hash: SHA1
 
 # Bitcoin Server v3.0.0
 
@@ -31,9 +31,15 @@ $ bx base16-encode < bs-windows-x64.exe | bx sha256
 ac0a6d97be4bff65ff14edf58d2188fbe144d1b530c10114f6e735667221e151
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
+Version: GnuPG v2.0.22 (GNU/Linux)
 
-TODO
+iQEcBAEBAgAGBQJYwQK7AAoJEDzYwH8LXOFONrEH/1k7uYJz2mq1olS5W3FYfL45
+hAc1p/BYhqCsz6/72M2xTVjf2p63YxcmkmubeSxpCVeNojMy5EunfiWQ1glc8Jgh
+9RSE5D3hRYu6/L9hYP9+gu8OAsUiACpq4DW6RijLw4GZdUCB3gWtSscAs9BzzSdz
+WuBE3wJWTRZ7m3uSN6vrfHVdf/SbxYrTClI4hiRX8n6bvsYFxaIQmgjqiJsiQD19
+8i+4hpEkBcEeT3QO0FU+ujeI68As9HJYbDiYXAoB3o/oUvFrvkVkWk7c2381waxL
+3PQg2uwMQAhLUjXp0yyjyry2jQ5mbGn/m36Oqi/9tHoXCt3cTS98Y8kA93uavu8=
+=Cop/
 -----END PGP SIGNATURE-----
 ```
 
