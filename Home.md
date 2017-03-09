@@ -2,52 +2,43 @@
 
 ### About Bitcoin Server
 
-Bitcoin Server is a major upgrade of the [Obelisk](https://wiki.unsystem.net/en/index.php/Obelisk) full peer-to-peer node and blockchain query server.
+Bitcoin Server is a Bitcoin full node and query server. It is identical to [Bitcoin Node](https://github.com/libbitcoin/libbitcoin-node) apart from the addition of address indexing and a client-server API based on [ZeroMQ](http://zeromq.org/).
 
 **Example**
 ```sh
 $ bs
 ```
 ```
-Using config file: "/usr/local/etc/libbitcoin/bs.cfg"
-Press CTRL-C to stop server.
-INFO [worker]: worker ready
-INFO [database]: Mapping: "/blockchain/blocks_lookup"
-INFO [database]: Mapping: "/blockchain/blocks_rows"
-INFO [database]: Mapping: "/blockchain/spends"
-INFO [database]: Mapping: "/blockchain/txs"
-INFO [database]: Mapping: "/blockchain/history_lookup"
-INFO [database]: Mapping: "/blockchain/history_rows"
-INFO [database]: Mapping: "/blockchain/stealth_index"
-INFO [database]: Mapping: "/blockchain/stealth_rows"
-06:31:07.201970 FATAL [node] ================= Startup =================
-06:31:07.213970 ERROR [node] ================= Startup =================
-06:31:07.224971 INFO [node] ================= Startup =================
-06:31:07.236972 INFO [session] Set start height (364855)
-Server started, press CTRL-C to stop.
-06:31:07.925011 INFO [protocol] Connected to peer [88.103.255.166:8333] (1 total)
-06:31:17.958585 INFO [protocol] Connected to peer [58.96.171.129:8333] (2 total)
-06:31:22.770860 INFO [protocol] Connected to peer [82.69.121.229:8333] (3 total)
-06:34:35.383877 INFO [poller] Block #364856 00000000000000001589e050ee0ffeefbf8b37780378fdd8af346e0a8bdec7aa
-06:34:35.882906 INFO [poller] Block #364857 0000000000000000153080d858e282eb4deaee5147e4bf1644711d1dca8a7f8d
-06:37:58.961521 INFO [poller] Block #364858 000000000000000008f22ea4b13b2e6d6c0a957f76edaff62de69e64dade09a5
-06:45:17.251590 INFO [poller] Block #364859 000000000000000014555cf76ab1d82e9a3d529adf3559cc8ea5ce343b9a3d65
-07:05:44.277772 INFO [poller] Block #364860 000000000000000010985bd204ca899fc8725d8e32896c76d41518ad6281d943
-07:17:37.688576 INFO [poller] Block #364861 00000000000000000f62b25f4915ad89ef627cfedac15b133aa6f4f1457bd89c
-07:45:43.767015 INFO [poller] Block #364862 00000000000000001542a48d1b2fce804be1c59d65c9d151da14b0fdbac9943a
-07:45:45.081090 INFO [poller] Block #364863 00000000000000000e7bf292d46e24b8ec9fdc8c096672a76506077edf6e1417
-07:48:52.000781 INFO [poller] Block #364864 0000000000000000078a32b267012a7d0b7aba50cdea76adecba28b1864e2489
-07:51:24.524505 INFO [poller] Block #364865 000000000000000004af6f65907e8ff5a5d24d22775afd025cba3b78a89a1656
-07:58:22.055386 INFO [poller] Block #364866 0000000000000000082767768320cfdc92b04a8d605e95db3303d26c0a887f6d
-08:11:32.129576 INFO [poller] Block #364867 000000000000000003051b58e27c0377bea22bc571a483fa60c7e8d8f8ff4010
-08:35:22.331379 INFO [poller] Block #364868 000000000000000006909680acefb7ae751b9e6ccf007362dd6738331ad5b1b8
-08:46:59.954280 INFO [poller] Block #364869 00000000000000000761ddfcabc066e809336659bb34ae9663df8e9fa86c500a
-09:05:59.489458 INFO [poller] Block #364870 00000000000000000e5e6c456630aa7e00c783bea5b56f79c570e101bb6db4df
-09:15:34.042321 INFO [poller] Block #364871 0000000000000000132c018cd5294fdd2a0a85732a7ab7ab9fffdd9279c07266
-09:23:11.005458 INFO [poller] Block #364872 0000000000000000142d68039747b70bc5eca0113fc349d396679630b421bb40
-09:30:55.710037 INFO [poller] Block #364873 00000000000000000a3b280dc91f6d9efee96d56af12a18b5702d6203e3332ab
-09:34:13.029323 INFO [poller] Block #364874 000000000000000005c026fcd0b5eab2abab70d367f78f5e64d4dc565ebba394
-10:07:04.751099 INFO [poller] Block #364875 00000000000000000226556b8e3a5a7336f28155a40a507ead0918230b8d29b5
+04:15:32.222545 INFO [server] ================= startup 03/08/17 20:15:32 ==================
+04:15:32.224009 WARNING [server] ================= startup 03/08/17 20:15:32 ==================
+04:15:32.224009 ERROR [server] ================= startup 03/08/17 20:15:32 ==================
+04:15:32.239812 FATAL [server] ================= startup 03/08/17 20:15:32 ==================
+04:15:32.255410 INFO [server] Using config file: "bs.cfg"
+04:15:32.255410 INFO [server] Please wait while the server is starting...
+04:15:32.321948 INFO [network] Starting manual session.
+04:15:32.323923 INFO [server] Seeding is complete.
+04:15:32.339683 INFO [node] Node start height is (430806).
+04:15:32.339683 INFO [network] Starting inbound session on port (8333).
+04:15:32.339683 INFO [network] Starting outbound session.
+04:15:32.386530 INFO [server] Bound secure query service to tcp://*:9081
+04:15:32.402155 INFO [server] Connected secure query worker to inproc://secure_query
+04:15:32.424348 INFO [server] Connected secure notification worker to inproc://secure_notify
+04:15:32.440000 INFO [server] Bound public query service to tcp://*:9091
+04:15:32.455623 INFO [server] Connected public query worker to inproc://public_query
+04:15:32.471250 INFO [server] Connected public notification worker to inproc://public_notify
+04:15:32.486873 INFO [server] Bound secure heartbeat service to tcp://*:9082
+04:15:32.486873 INFO [server] Bound public heartbeat service to tcp://*:9092
+04:15:32.521662 INFO [server] Bound secure block service to tcp://*:9083
+04:15:32.540320 INFO [server] Bound public block service to tcp://*:9093
+04:15:32.555944 INFO [server] Bound secure transaction service to tcp://*:9084
+04:15:32.571570 INFO [server] Bound public transaction service to tcp://*:9094
+04:15:32.571570 INFO [server] Server is started.
+04:15:33.523913 INFO [blockchain] Block [430807] 2570 txs 4673 ins    0 wms  456 vms   98 vµs   32 rµs    6 cµs   32 pµs   16 aµs   11 sµs   57 dµs 0.000000
+04:15:34.519618 INFO [blockchain] Block [430808] 2177 txs 4018 ins    0 wms  344 vms   86 vµs   26 rµs    6 cµs   26 pµs   17 aµs   12 sµs   38 dµs 0.000000
+04:15:35.572365 INFO [blockchain] Block [430809] 1665 txs 5119 ins    0 wms  394 vms   77 vµs   17 rµs    4 cµs   23 pµs   11 aµs   22 sµs   24 dµs 0.000000
+04:15:36.494041 INFO [blockchain] Block [430810] 1824 txs 4728 ins    0 wms  375 vms   79 vµs   18 rµs    4 cµs   24 pµs   13 aµs   20 sµs   25 dµs 0.000000
+04:15:37.673376 INFO [blockchain] Block [430811] 2829 txs 4404 ins    0 wms  388 vms   88 vµs   26 rµs    7 cµs   27 pµs   15 aµs   12 sµs   26 dµs 0.000000
+04:15:38.792796 INFO [blockchain] Block [430812]  952 txs 4594 ins    0 wms  314 vms   68 vµs   17 rµs    3 cµs   21 pµs   13 aµs   14 sµs   31 dµs 0.000000
 ...
 ```
 If you encounter problems or have suggestions please use the [issues board](https://github.com/libbitcoin/libbitcoin-server/issues).
