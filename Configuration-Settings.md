@@ -5,61 +5,115 @@ The implementation supports a two level hierarchy of settings using "sections" t
 ```ini
 # Libbitcoin Server configuration file
 
-[network]
-# The number of threads in the network threadpool, defaults to 4.
-threads = 4
-# The port for incoming connections, defaults to 8333 (18333 for testnet).
-inbound_port = 8333
-# The maximum number of incoming network connections, defaults to 0.
-inbound_connection_limit = 0
-# The maximum number of outgoing network connections, defaults to 1.
-outbound_connections = 1
-# The time limit for connection establishment, defaults to 5.
-connect_timeout_seconds = 5
-# The time limit to complete the connection handshake, defaults to 15.
-channel_handshake_seconds = 15
-# The time between blocks that initiates a request, defaults to 1.
-channel_poll_seconds = 1
-# The time between ping messages, defaults to 5.
-channel_heartbeat_minutes = 5
-# The inactivity time limit for any connection, defaults to 10.
-channel_inactivity_minutes = 10
-# The maximum age limit for an outbound connection, defaults to 1440.
-channel_expiration_minutes = 1440
-# Request that peers relay transactions, defaults to false.
-relay_transactions = false
-# The maximum number of peer hosts in the pool, defaults to 1000.
-host_pool_capacity = 1000
-# The peer hosts cache file path, defaults to 'hosts.cache'.
-hosts_file = hosts.cache
+[log]
 # The debug log file path, defaults to 'debug.log'.
 debug_file = debug.log
 # The error log file path, defaults to 'error.log'.
 error_file = error.log
+# The log archive directory, defaults to 'archive'.
+archive_directory = archive
+# The size at which a log is archived, defaults to 0 (disabled).
+rotation_size = 0
+# The minimum free space required in the archive directory, defaults to 0.
+minimum_free_space = 0
+# The maximum combined size of archived logs, defaults to 0 (maximum).
+maximum_archive_size = 0
+# The maximum number of logs to archive, defaults to 0 (maximum).
+maximum_archive_files = 0
+# The address of the statistics collection server, defaults to none.
+statistics_server = 0.0.0.0:0
+# Enable verbose logging, defaults to false.
+verbose = false
+
+[network]
+# The minimum number of threads in the network threadpool, defaults to 0 (physical cores).
+threads = 0
+# The maximum network protocol version, defaults to 70013.
+protocol_maximum = 70013
+# The minimum network protocol version, defaults to 31402.
+protocol_minimum = 31402
+# The services exposed by network connections, defaults to 1 (full node).
+services = 1
+# The magic number for message headers, defaults to 3652501241 (use 118034699 for testnet).
+identifier = 3652501241
+# Validate the checksum of network messages, defaults to false.
+validate_checksum = false
+# The port for incoming connections, defaults to 8333 (use 18333 for testnet).
+inbound_port = 8333
+# The target number of incoming network connections, defaults to 8.
+inbound_connections = 8
+# The target number of outgoing network connections, defaults to 8.
+outbound_connections = 8
+# The attempt limit for manual connection establishment, defaults to 0 (forever).
+manual_attempt_limit = 0
+# The number of concurrent attempts to establish one connection, defaults to 5.
+connect_batch_size = 5
+# The time limit for connection establishment, defaults to 5.
+connect_timeout_seconds = 5
+# The time limit to complete the connection handshake, defaults to 30.
+channel_handshake_seconds = 30
+# The time between ping messages, defaults to 5.
+channel_heartbeat_minutes = 5
+# The inactivity time limit for any connection, defaults to 30.
+channel_inactivity_minutes = 30
+# The age limit for any connection, defaults to 1440.
+channel_expiration_minutes = 1440
+# The time limit for obtaining seed addresses, defaults to 30.
+channel_germination_seconds = 30
+# The maximum number of peer hosts in the pool, defaults to 1000.
+host_pool_capacity = 1000
+# The peer hosts cache file path, defaults to 'hosts.cache'.
+hosts_file = hosts.cache
 # The advertised public address of this node, defaults to none.
 self = 0.0.0.0:0
+# IP address to disallow as a peer, multiple entries allowed.
+#blacklist = 127.0.0.1
+# A persistent peer node, multiple entries allowed.
+#peer = mainnet.libbitcoin.net:8333
+#peer = testnet.libbitcoin.net:8333
 # A seed node for initializing the host pool, multiple entries allowed, defaults shown.
-seed = seed.bitnodes.io:8333
-seed = seed.bitcoinstats.com:8333
 seed = seed.bitcoin.sipa.be:8333
 seed = dnsseed.bluematt.me:8333
-seed = seed.bitcoin.jonasschnelli.ch:8333
 seed = dnsseed.bitcoin.dashjr.org:8333
+seed = seed.bitcoinstats.com:8333
+seed = seed.bitcoin.jonasschnelli.ch:8333
+seed = seed.voskuil.org:8333
 # Testnet seed nodes.
-#seed = testnet-seed.alexykot.me:18333
-#seed = testnet-seed.bitcoin.petertodd.org:18333
+#seed = testnet-seed.bitcoin.jonasschnelli.ch:18333
+#seed = seed.tbtc.petertodd.org:18333
 #seed = testnet-seed.bluematt.me:18333
 #seed = testnet-seed.bitcoin.schildbach.de:18333
+#seed = testnet-seed.voskuil.org:18333
+
+[database]
+# The blockchain database directory, defaults to 'blockchain'.
+directory = blockchain
+# Flush each write to disk, defaults to true.
+flush_writes = true
+# Full database files increase by this percentage, defaults to 50.
+file_growth_rate = 50
+# Block hash table size, defaults to 650000.
+block_table_buckets = 650000
+# Transaction hash table size, defaults to 110000000.
+transaction_table_buckets = 110000000
+# Spend hash table size, defaults to 250000000.
+spend_table_buckets = 250000000
+# History hash table size, defaults to 107000000.
+history_table_buckets = 107000000
+# The maximum number of entries in the unspent outputs cache, defaults to 0.
+cache_capacity = 0
 
 [blockchain]
-# The number of threads in the blockchain threadpool, defaults to 6.
-threads = 6
-# The maximum number of orphan blocks in the pool, defaults to 1.
-block_pool_capacity = 1
-# The history index start height, defaults to 0.
-history_start_height = 0
-# The blockchain database directory, defaults to 'blockchain'.
-database_path = blockchain
+# The number of cores dedicated to block validation, defaults to 0 (physical cores).
+cores = 0
+# Use high thread priority for block validation, defaults to false.
+priority = false
+# Use libconsensus for script validation if integrated, defaults to false.
+use_libconsensus = false
+# The maximum reorganization depth, defaults to 256 (0 for unlimited).
+reorganization_limit = 256
+# The block version for block creation and transaction pool validation, defaults to 4.
+block_version = 4
 # A hash:height checkpoint, multiple entries allowed, defaults shown.
 checkpoint = 000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f:0
 checkpoint = 0000000069e244f73d78e8fd29ba2fd2ed618bd6fa2ee92559f542fdb26e7c1d:11111
@@ -79,12 +133,8 @@ checkpoint = 00000000000001c108384350f74090433e7fcf79a606b8e797f065b130575932:22
 checkpoint = 000000000000003887df1f29024b06fc2200b55f8af8f35453d7be294df2d214:250000
 checkpoint = 0000000000000001ae8c72a0b0c301f67e3afca10e819efa9041e458e9bd7e40:279000
 checkpoint = 00000000000000004d9b4ef50f0f9d686fd69db2e03af35a100370c64632a983:295000
-checkpoint = 000000000000000017a4b176294583519076f06cd2b5e4ef139dada8d44838d8:330791
-checkpoint = 000000000000000017522241d7afd686bb2315930fc1121861c9abf52e8c37f1:337459
-checkpoint = 0000000000000000086672a8c97ad666f89cf04736951791150015419810d586:368991
-checkpoint = 0000000000000000006166e421051bd1ccc2bf3b80ebd2ed20c71a2eecc10633:389500
 # Testnet checkpoints.
-#checkpoint = 000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f:0
+#checkpoint = 000000000933ea01ad0ee984209779baaec3ced90fa3f408719526f8d77f4943:0
 #checkpoint = 00000000009e2958c15ff9290d571bf9459e93b19765c6801ddeccadbb160a1e:100000
 #checkpoint = 0000000000287bffd321963ef05feab753ebe274e1d78b2fd4e2bfe9ad3aa6f2:200000
 #checkpoint = 000000000000226f7618566e70a2b5e020e29579b46743f05348427239bf41a1:300000
@@ -92,49 +142,71 @@ checkpoint = 0000000000000000006166e421051bd1ccc2bf3b80ebd2ed20c71a2eecc10633:38
 #checkpoint = 000000000001a7c0aaa2630fbb2c0e476aafffc60f82177375b2aaa22209f606:500000
 #checkpoint = 000000000000624f06c69d3a9fe8d25e0a9030569128d63ad1b704bbb3059a16:600000
 
+[fork]
+# Allow minimum difficulty blocks, defaults to false (use true for testnet).
+easy_blocks = false
+# Add pay-to-script-hash processing, defaults to true (soft fork).
+bip16 = true
+# Disallow collision of unspent transaction hashes, defaults to true (hard fork).
+bip30 = true
+# Coinbase input must include block height, defaults to true (soft fork).
+bip34 = true
+# Require strict signature encoding, defaults to true (soft fork).
+bip66 = true
+# Add check locktime verify op code, defaults to true (soft fork).
+bip65 = true
+# Assume bip34, bip65, and bip66 activation if enabled, defaults to true (hard fork).
+bip90 = true
+
 [node]
-# The number of threads in the node threadpool, defaults to 4.
-threads = 4
-# The minimum block bytes per minute during initial block download, defaults to 1000000.
-minimum_bytes_per_minute = 1000000
-# The maximum number of transactions in the pool, defaults to 2000.
-transaction_pool_capacity = 2000
-# Enforce consistency between the pool and the blockchain, defaults to false.
-transaction_pool_consistency = false
-# Persistent host:port to augment discovered hosts, multiple entries allowed.
-# peer = obelisk.airbitz.co:8333
-# IP address to disallow as a peer, multiple entries allowed.
-# blacklist = 127.0.0.1
+# The time period for block polling after initial block download, defaults to 1 (0 disables).
+block_poll_seconds = 1
+# The minimum fee per byte required for transaction acceptance, defaults to 1.
+minimum_byte_fee_satoshis = 1
+# Request that peers relay transactions, defaults to true.
+relay_transactions = true
+# Request transactions on each channel start, defaults to true.
+refresh_transactions = true
 
 [server]
-# The query service endpoint, defaults to 'tcp://*:9091'.
-query_endpoint = tcp://*:9091
-# The heartbeat service endpoint, defaults to 'tcp://*:9092'.
-heartbeat_endpoint = tcp://*:9092
-# The block publishing service endpoint, defaults to 'tcp://*:9093'.
-block_publish_endpoint = tcp://*:9093
-# The transaction publishing service endpoint, defaults to 'tcp://*:9094'.
-transaction_publish_endpoint = tcp://*:9094
-# Enable the block and transaction publishing endpoints, defaults to false.
-publisher_enabled = false
-# Enable the query and heartbeat endpoints, defaults to false.
-queries_enabled = false
-# Write service requests to the log, defaults to false.
-log_requests = false
-# The query polling interval in milliseconds, defaults to 1000.
-polling_interval_milliseconds = 1000
-# The heartbeat interval in seconds, defaults to 5.
-heartbeat_interval_seconds = 5
-# The subscription expiration time, defaults to 10 minutes.
+# The lower limit of address and spend indexing, defaults to 0.
+index_start_height = 0
+# Disable public endpoints, defaults to false.
+secure_only = false
+# The number of query worker threads per endpoint, defaults to 1 (0 disables service).
+query_workers = 1
+# The maximum number of subscriptions, defaults to 0 (disabled).
+subscription_limit = 0
+# The subscription expiration time, defaults to 10.
 subscription_expiration_minutes = 10
-# The maximum number of subscriptions, defaults to 100000000.
-subscription_limit = 100000000
-# The path to the ZPL-encoded server private certificate file.
-# certificate_file =
-# The directory for ZPL-encoded client public certificate files, allows anonymous clients if not set.
-# client_certificates_path =
-# Allowed client IP address, all clients allowed if none set, multiple entries allowed.
-# whitelist = 127.0.0.1
+# The heartbeat interval, defaults to 5 (0 disables service).
+heartbeat_interval_seconds = 5
+# Enable the block publishing service, defaults to true.
+block_service_enabled = true
+# Enable the transaction publishing service, defaults to true.
+transaction_service_enabled = true
+# The public query endpoint, defaults to 'tcp://*:9091'.
+public_query_endpoint = tcp://*:9091
+# The public heartbeat endpoint, defaults to 'tcp://*:9092'.
+public_heartbeat_endpoint = tcp://*:9092
+# The public block publishing endpoint, defaults to 'tcp://*:9093'.
+public_block_endpoint = tcp://*:9093
+# The public transaction publishing endpoint, defaults to 'tcp://*:9094'.
+public_transaction_endpoint = tcp://*:9094
+# The secure query endpoint, defaults to 'tcp://*:9081'.
+secure_query_endpoint = tcp://*:9081
+# The secure heartbeat endpoint, defaults to 'tcp://*:9082'.
+secure_heartbeat_endpoint = tcp://*:9082
+# The secure block publishing endpoint, defaults to 'tcp://*:9083'.
+secure_block_endpoint = tcp://*:9083
+# The secure transaction publishing endpoint, defaults to 'tcp://*:9084'.
+secure_transaction_endpoint = tcp://*:9084
+# The Z85-encoded private key of the server, enables secure endpoints.
+#server_private_key =
+# Allowed Z85-encoded public key of the client, multiple entries allowed.
+#client_public_key =
+# Allowed client IP address, multiple entries allowed.
+#client_address = 127.0.0.1
 ```
 The [--version](Command-Line) command line option displays the current version number of the server and dependent libraries.
 
@@ -150,21 +222,4 @@ The `$ bs --settings` command option the definition for all configuration settin
 
 #### Environment Variables
 BS uses Boost's [program_options](http://www.boost.org/doc/libs/1_49_0/doc/html/program_options/overview.html) library to bind environment variables. All environment variables are prefixed with `BS_`. `BS_CONFIG` is the only bound environment variable.
-
-#### Default Settings
-The default configuration settings are embedded in the build, making the configuration file optional. The default settings are optimized for initial block synchronization. It is important that several settings be manually adjusted after sync is complete. The following are typical recommendations.
-```ini
-# Libbitcoin Server configuration file
-
-[network]
-inbound_connection_limit = 8
-outbound_connections = 8
-relay_transactions = true
-
-[blockchain]
-block_pool_capacity = 20
-
-[server]
-publisher_enabled = true
-queries_enabled = true
 ```
