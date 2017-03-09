@@ -1,4 +1,4 @@
-These are preliminary packages for the libbitcoin/version2 branch.
+**These are preliminary packages for the libbitcoin/version2 branch.**
 
 #### Ubuntu Xenial (16.04)
 
