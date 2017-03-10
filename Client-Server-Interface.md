@@ -1,0 +1,71 @@
+#### address.fetch_history [v2]
+This query returns bitcoin payment address history for confirmed and unconfirmed transactions. The query is obsoleted in v3 due to the elimination of history indexing of unconfirmed transactions. In v3 `address.subscribe2` should be used for information on unconfirmed transactions and `blockchain.fetch_history2` should be used to query the blockchain for confirmed address history.
+
+#### address.renew [v2]
+This query renews a v2 address subscription. The query is obsoleted in v3 in favor of `address.subscribe2`. The primary obstacle to using `address.renew` is the race condition between subscription expiration and renewal.
+
+#### address.subscribe [v2]
+This query subscribes to receive notifications of confirmed and unconfirmed transactions that pertain to a given payment address hash. The query is obsoleted in v3 in favor of `address.subscribe2`. The primary obstacle to using `address.subscribe` is the race condition between subscription expiration and renewal.
+
+#### address.subscribe2 [v3]
+This query subscribes to receive notifications of confirmed and unconfirmed transactions that pertain to a given prefix. The prefix is a bit field representing either a stealth payment (0 to 32 bits) or payment address (0 to 160 bits). A prefix of 32 bits or less may match both stealth payments and payment addresses. A single subscription may cause the same transaction to be sent multiple times, including upon acceptance as unconfirmed and as confirmed. The query performs subscription renewal when it encounters a subscription for the same client and address hash.
+
+```
+// request
+[ prefix_bits:1 ]
+[ prefix:...]
+
+// response
+[ code:4 ]
+```
+```
+// notification (success)
+[ code:4 ]
+[ sequence:2 ]
+[ height:4 ]
+[ block_hash:32 ]
+[ transaction:... ]
+
+// notification (error)
+[ code:4 ]
+```
+
+#### address.unsubscribe2 [v3]
+This query removes an existing subscription. This call is not required as the subscription will eventually be purged if not renewed. The response to this call is always `error::success`. If a subscription existed a final notification will be sent with the error code `error::service_stopped`.
+
+```
+// request
+[ prefix_bits:1 ]
+[ prefix:...]
+
+// response
+[ code:4 ]
+```
+```
+// notification (error)
+[ code:4 ]
+```
+    ATTACH(address, unsubscribe2, node_);                       // new
+
+    ////ATTACH(blockchain, fetch_stealth, node_);               // obsoleted
+    ////ATTACH(blockchain, fetch_history, node_);               // obsoleted
+    ATTACH(blockchain, fetch_block_header, node_);              // original
+    ATTACH(blockchain, fetch_block_height, node_);              // original
+    ATTACH(blockchain, fetch_block_transaction_hashes, node_);  // original
+    ATTACH(blockchain, fetch_last_height, node_);               // original
+    ATTACH(blockchain, fetch_transaction, node_);               // original
+    ATTACH(blockchain, fetch_transaction_index, node_);         // original
+    ATTACH(blockchain, fetch_spend, node_);                     // original
+    ATTACH(blockchain, fetch_history2, node_);                  // new
+    ATTACH(blockchain, fetch_stealth2, node_);                  // new
+    ATTACH(blockchain, fetch_stealth_transaction, node_);       // new
+    ATTACH(blockchain, broadcast, node_);                       // new
+    ATTACH(blockchain, validate, node_);                        // new
+
+    ////ATTACH(transaction_pool, validate, node_);              // obsoleted
+    ATTACH(transaction_pool, fetch_transaction, node_);         // enhanced
+    ATTACH(transaction_pool, broadcast, node_);                 // new
+    ATTACH(transaction_pool, validate2, node_);                 // new
+
+    ////ATTACH(protocol, broadcast_transaction, node_);         // obsoleted
+    ATTACH(protocol, total_connections, node_);                 // original
