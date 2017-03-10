@@ -45,8 +45,6 @@ This query removes an existing subscription. This call is not required as the su
 // notification (error)
 [ code:4 ]
 ```
-    ATTACH(address, unsubscribe2, node_);                       // new
-
     ////ATTACH(blockchain, fetch_stealth, node_);               // obsoleted
     ////ATTACH(blockchain, fetch_history, node_);               // obsoleted
     ATTACH(blockchain, fetch_block_header, node_);              // original
