@@ -45,6 +45,9 @@ This query removes an existing subscription. This call is not required as the su
 // notification (error)
 [ code:4 ]
 ```
+
+### TODO
+```
     ////ATTACH(blockchain, fetch_stealth, node_);               // obsoleted
     ////ATTACH(blockchain, fetch_history, node_);               // obsoleted
     ATTACH(blockchain, fetch_block_header, node_);              // original
@@ -67,3 +70,4 @@ This query removes an existing subscription. This call is not required as the su
 
     ////ATTACH(protocol, broadcast_transaction, node_);         // obsoleted
     ATTACH(protocol, total_connections, node_);                 // original
+```
