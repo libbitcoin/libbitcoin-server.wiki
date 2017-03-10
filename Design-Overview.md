@@ -1,5 +1,5 @@
 #### Proactor Pattern
-Bitcoin Node utilizes the [proactor pattern](https://en.wikipedia.org/wiki/Proactor_pattern) of asynchronous operation. The pattern allows for a high degree of asynchrony while minimizing thread consumption and eliminating the need to explicitly write threading code. [Boost ASIO](http://www.boost.org/doc/libs/1_58_0/doc/html/boost_asio/overview/core/async.html) provides the optimized cross platform proactor framework.
+Bitcoin Node is built on the [libbitcoin-network](https://github.com/libbitcoin/libbitcoin-network) library, which employs on the [proactor pattern](https://en.wikipedia.org/wiki/Proactor_pattern) of asynchronous operation. The pattern allows for a high degree of asynchrony while minimizing thread consumption and eliminating the need to explicitly write threading code. [Boost ASIO](http://www.boost.org/doc/libs/1_58_0/doc/html/boost_asio/overview/core/async.html) provides the optimized cross platform proactor framework.
 
 #### Zero Message Queue API
 Bitcoin Server builds on Bitcoin Node by adding a blockchain query and notification API based on [ZeroMQ](http://zeromq.org). The API is conceptually similar to [bitcoind's JSON-RPC API](https://en.bitcoin.it/wiki/API_reference_(JSON-RPC)) and [Electrum's Stratum API](http://docs.electrum.org/en/latest/protocol.html).
@@ -13,11 +13,11 @@ Bitcoin Server is built on [libbitcoin-blockchain](https://github.com/libbitcoin
 #### Bitcoin Consensus
 Bitcoin Server can be built using either the [libbitcoin](https://github.com/libbitcoin/libbitcoin) or the [libbitcoin-consensus](https://github.com/libbitcoin/libbitcoin-consensus) implementation of Bitcoin Consensus rules.
 
-#### libsecp256k1 (vs. OpenSSL)
+#### Bitcoin Curve
 The native libbitcoin consensus implementation uses [libsecp256k1](https://github.com/bitcoin/secp256k1) as does [libbitcoin-consensus](https://github.com/libbitcoin/libbitcoin-consensus).
 
 #### Configurable
-Bitcoin Server is highly configurable. A single configuration file controls most behaviors and scale factors, including the number of threads used by various services.
+Bitcoin Server is highly configurable. A single configuration file controls most behaviors and scale factors, such as the number of threads used by various services.
 
 #### Single File Objective
 Bitcoin Server was designed for trivial deployment as a single file executable program on all major platforms. This simplifies deployment and maintenance of the application in production environments.
