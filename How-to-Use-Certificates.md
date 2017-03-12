@@ -26,7 +26,7 @@ To use it, edit the configuration file (default is /usr/local/etc/libbitcoin/bs.
 ```
 [server]
 # The Z85-encoded private key of the server, enables secure endpoints.
-server_private_key = wEONZ(AUxds)TbD7B*H(O+i1GUluf3ku$ZZpfWVn
+server_private_key = JTKVSB%%)wK0E.X)V>+}o?pNmC{O&4W4b!Ni{Lh6
 ```
 
 Publish the value of public-key from the server certificate file.
@@ -34,7 +34,7 @@ Publish the value of public-key from the server certificate file.
 ```
 [server]
 # Allowed Z85-encoded public key of the client, multiple entries allowed.
-client_public_key = Ui/>tTD*r5LZ=VH:YGxda5^kq?7ia^!{XD<HdbSa
+client_public_key = rq:rM>}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7
 ```
 
 If the public-key value contains a # character you should discard the key and generate another. Clients (including Bitcoin Explorer) may be unable to configure the value in a settings file if this character is present.
@@ -53,9 +53,9 @@ Then configure its use similar to above, but add additional entries as needed.
 ```
 [server]
 # Allowed Z85-encoded public key of the client, multiple entries allowed.
-client_public_key = Ui/>tTD*r5LZ=VH:YGxda5^kq?7ia^!{XD<HdbSa
+client_public_key = rq:rM>}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7
 # sample second public key
-#client_public_key = Ui/>tTD*r5LZ=VH:YGxda5^kq?7ia^!{XD<HdbSa
+#client_public_key = rq:rM>}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7
 # Allowed client IP address, multiple entries allowed.
 client_address = 127.0.0.1
 # sample second client address
