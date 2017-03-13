@@ -1,4 +1,5 @@
 ### mainnet1
+Hosted by [thecodefactory](https://github.com/thecodefactory).
 ```
 ip address:          50.244.13.28
 dns address:         mainnet1.libbitcoin.net
@@ -12,6 +13,7 @@ bitcoin p2p port:    8333
 ```
 
 ### mainnet2
+Hosted by [thecodefactory](https://github.com/thecodefactory).
 ```
 ip address:          50.244.13.27
 dns address:         mainnet2.libbitcoin.net
@@ -25,6 +27,7 @@ bitcoin p2p port:    8333
 ```
 
 ### mainnet3
+Hosted by [bitprim](https://github.com/bitprim).
 ```
 ip address:          149.56.243.169
 dns address:         mainnet3.libbitcoin.net
