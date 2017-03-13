@@ -23,7 +23,7 @@
 
 | IP Address     | Port  | Service        | URL                      |
 |----------------|-------|----------------|--------------------------|
-| 149.56.243.169 |  8333 | P2P Mainnet    | mainnet2.libbitcoin.com  |
-| 149.56.243.169 |  9091 | Server Mainnet | mainnet2.libbitcoin.com  |
-| 149.56.243.187 | 18333 | P2P Testnet    | testnet2.libbitcoin.com  |
-| 149.56.243.187 | 19091 | Server Testnet | testnet2.libbitcoin.com  |
+| 149.56.243.169 |  8333 | P2P Mainnet    | mainnet3.libbitcoin.com  |
+| 149.56.243.169 |  9091 | Server Mainnet | mainnet3.libbitcoin.com  |
+| 149.56.243.187 | 18333 | P2P Testnet    | testnet3.libbitcoin.com  |
+| 149.56.243.187 | 19091 | Server Testnet | testnet3.libbitcoin.com  |
