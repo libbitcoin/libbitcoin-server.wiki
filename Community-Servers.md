@@ -15,7 +15,7 @@ bitcoin p2p port:    8333
 ### mainnet2
 Hosted by [thecodefactory](https://github.com/thecodefactory).
 ```
-ip address:          50.244.13.27
+ip address:          50.244.13.28
 dns address:         mainnet2.libbitcoin.net
 tor address:         55k4e2eaeucf3omt.onion
 public key:          }[YQ:ks:iKd0F1!ycPgj:4CVzfV-=jsF}x&%ff=/
@@ -38,4 +38,46 @@ heartbeat ports:     9092/9082
 block publish ports: 9093/9083
 tx publish ports:    9094/9084
 bitcoin p2p port:    8333
+```
+
+### testnet1
+Hosted by [thecodefactory](https://github.com/thecodefactory).
+```
+ip address:          50.244.13.27
+dns address:         testnet1.libbitcoin.net
+tor address:         rmrai2ifbed2bf55.onion
+public key:          )nNv4Ji=CU:}@<LOu-<QvB)b-PIh%PX[)?mH>XAl
+query ports:         19091/19081
+heartbeat ports:     19092/19082
+block publish ports: 19093/19083
+tx publish ports:    19094/19084
+bitcoin p2p port:    18333
+```
+
+### testnet2
+Hosted by [thecodefactory](https://github.com/thecodefactory).
+```
+ip address:          50.244.13.27
+dns address:         testnet2.libbitcoin.net
+tor address:         4zubdzxdpxrss5rv.onion
+public key:          M>dfC.16SBU&O9hA@rUWP:k]>DF=xTJ73Iw}HE0g
+query ports:         19091/19081
+heartbeat ports:     19092/19082
+block publish ports: 19093/19083
+tx publish ports:    19094/19084
+bitcoin p2p port:    18333
+```
+
+### testnet3
+Hosted by [bitprim](https://github.com/bitprim).
+```
+ip address:          149.56.243.187
+dns address:         testnet3.libbitcoin.net
+tor address:         N/A
+public key:          ZW4K2g{E>*a@n>NqZ<VeI^2ANqw.7Ub<?>UgSiNq
+query ports:         19091/19081
+heartbeat ports:     19092/19082
+block publish ports: 19093/19083
+tx publish ports:    19094/19084
+bitcoin p2p port:    18333
 ```
