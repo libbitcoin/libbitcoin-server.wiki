@@ -37,8 +37,6 @@ Publish the value of public-key from the server certificate file.
 client_public_key = rq:rM>}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7
 ```
 
-If the public-key value contains a # character you should discard the key and generate another. Clients (including Bitcoin Explorer) may be unable to configure the value in a settings file if this character is present.
-
 The server's public key is used to verify the identity of the server and to secure communications with the server. The block and transaction publish endpoints are not protected by transport security. Bitcoin Explorer accepts a server public key as a configuration setting.
 
 # Limiting access
@@ -64,4 +62,4 @@ client_address = 127.0.0.1
 
 With this path configured all clients must use a private certificate that corresponds to a public certificate in the directory (in addition to the server's public key). Bitcoin Explorer accepts a client private certificate path as a configuration setting.
 
-Client certificates are used to restrict access to the server. A client certificate is not required in order to encrypt traffic. For that a server certificate alone is sufficient. Then configure its use.
+Client certificates are used to restrict access to the server. A client certificate is not required in order to encrypt traffic.
