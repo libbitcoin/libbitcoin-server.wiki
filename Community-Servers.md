@@ -20,7 +20,7 @@ bitcoin p2p port:    8333
 ### mainnet2
 Hosted by [thecodefactory](https://github.com/thecodefactory).
 ```
-ip address:          50.244.13.28
+ip address:          50.244.13.27
 dns address:         mainnet2.libbitcoin.net
 tor address:         55k4e2eaeucf3omt.onion
 public key:          }[YQ:ks:iKd0F1!ycPgj:4CVzfV-=jsF}x&%ff=/
@@ -48,7 +48,7 @@ bitcoin p2p port:    8333
 ### testnet1
 Hosted by [thecodefactory](https://github.com/thecodefactory).
 ```
-ip address:          50.244.13.27
+ip address:          50.244.13.28
 dns address:         testnet1.libbitcoin.net
 tor address:         rmrai2ifbed2bf55.onion
 public key:          )nNv4Ji=CU:}@<LOu-<QvB)b-PIh%PX[)?mH>XAl
