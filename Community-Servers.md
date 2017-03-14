@@ -3,7 +3,6 @@ Libbitcoin community servers are provided for private posting. Running your own 
 ### Privacy
 The community servers may be used to post a transaction (or a block) to the network privately (i.e. using Tor). **Posting data to your own server (even if using Tor) can result in loss of privacy.** Each item posted to a public server should utilize an independent Tor channel. Otherwise the items posted on the same channel may be correlated to each other by the server. Public servers may also be used for private query, however this is unnecessary if you maintain your own server.
 
-### P2P Network
 The P2P protocol is a public network of public information. It is [unsafe to access via Tor](http://ieeexplore.ieee.org/document/7163022/), nor should it be used to query for transaction information ([including via Bloom Filters](https://eprint.iacr.org/2014/763.pdf)) or to post transactions (or blocks) if privacy is desired. Additionally, encrypting P2P connections does not anonymize either queried or posted information.
 
 ### mainnet1
