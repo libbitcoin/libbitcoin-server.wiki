@@ -3,20 +3,17 @@ BS uses Boost's [program_options](http://www.boost.org/doc/libs/1_55_0/doc/html/
 $ bs --help
 ```
 ```
-Usage: bs [-hisv] [CONFIG]                                               
+Usage: bs [-hisv] [--config value]
 
-Info: Runs a full bitcoin node in the global peer-to-peer network.       
+Info: Runs a full bitcoin node in the global peer-to-peer network.
 
 Options (named):
 
--h [--help]          Get list of options for this command.               
--i [--initchain]     Initialize database in the configured directory.    
--s [--settings]      Display the loaded configuration settings.          
--v [--version]       Get version information.                            
-
-Arguments (positional):
-
-CONFIG               The path to the configuration settings file.    
+-c [--config]        Specify path to a configuration settings file.
+-h [--help]          Display command line options.
+-i [--initchain]     Initialize blockchain in the configured directory.
+-s [--settings]      Display all configuration settings.
+-v [--version]       Display version information. 
 ```
 
 See also [Configuration Settings](Configuration-Settings).
