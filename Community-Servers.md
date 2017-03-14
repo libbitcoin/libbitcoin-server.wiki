@@ -2,7 +2,7 @@ Libbitcoin community servers are provided for private posting. Running your own 
 
 # mainnet
 
-### mainnet1
+### [mainnet1](https://bitnodes.21.co/nodes/50.244.13.28-8333/)
 Hosted by [thecodefactory](https://github.com/thecodefactory).
 ```
 ip address:          50.244.13.28
@@ -16,7 +16,7 @@ tx publish ports:    9094/9084
 bitcoin p2p port:    8333
 ```
 
-### mainnet2
+### [mainnet2](https://bitnodes.21.co/nodes/50.244.13.27-8333/)
 Hosted by [thecodefactory](https://github.com/thecodefactory).
 ```
 ip address:          50.244.13.27
