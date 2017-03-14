@@ -1,4 +1,4 @@
-Libbitcoin messages conform to a [uniform message structure](Message-Structure) implemented using [ZeroMQ](http://zeromq.org). The payload of each message is byte aligned as described below.
+Libbitcoin messages conform to a [uniform message structure](Message-Structure) implemented using [ZeroMQ](http://zeromq.org). The payload of each message is byte-aligned as described below.
 
 #### address.fetch_history [v2]
 This query returns bitcoin payment address history for confirmed and unconfirmed transactions. The query is obsoleted in v3 due to the elimination of history indexing of unconfirmed transactions. In v3 `address.subscribe2` should be used for information on unconfirmed transactions and `blockchain.fetch_history2` should be used to query the blockchain for confirmed address history.
