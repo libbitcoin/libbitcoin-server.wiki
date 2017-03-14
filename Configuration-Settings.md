@@ -222,4 +222,3 @@ The `$ bs --settings` command option the definition for all configuration settin
 
 #### Environment Variables
 BS uses Boost's [program_options](http://www.boost.org/doc/libs/1_49_0/doc/html/program_options/overview.html) library to bind environment variables. All environment variables are prefixed with `BS_`. `BS_CONFIG` is the only bound environment variable.
-```
