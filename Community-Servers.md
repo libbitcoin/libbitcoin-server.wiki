@@ -88,3 +88,21 @@ block publish ports: 19093/19083
 tx publish ports:    19094/19084
 bitcoin p2p port:    18333
 ```
+
+### Server Status
+The current server status may be verified using the following set of commands. Note that the `fetch-height` PUBLIC_KEY argument is not supported in bx version3 as this feature was added post-version3 release, so the value must be entered in the configuration file.
+```
+bx fetch-height tcp://mainnet1.libbitcoin.net:9091
+bx fetch-height tcp://mainnet2.libbitcoin.net:9091
+bx fetch-height tcp://mainnet3.libbitcoin.net:9091
+bx fetch-height tcp://mainnet1.libbitcoin.net:9081 ">cV9Jor@9*QD3jXGA1f-XCTP9IBopFm.rY@<944E"
+bx fetch-height tcp://mainnet2.libbitcoin.net:9081 "}[YQ:ks:iKd0F1!ycPgj:4CVzfV-=jsF}x&%ff=/"
+bx fetch-height tcp://mainnet3.libbitcoin.net:9081 "f!qCf4(YHm3rp/J15Q+!l>{jz>>eUkW9}6&pc0tB"
+
+bx fetch-height tcp://testnet1.libbitcoin.net:19091
+bx fetch-height tcp://testnet2.libbitcoin.net:19091
+bx fetch-height tcp://testnet3.libbitcoin.net:19091
+bx fetch-height tcp://testnet1.libbitcoin.net:19081 ")nNv4Ji=CU:}@<LOu-<QvB)b-PIh%PX[)?mH>XAl"
+bx fetch-height tcp://testnet2.libbitcoin.net:19081 "M>dfC.16SBU&O9hA@rUWP:k]>DF=xTJ73Iw}HE0g"
+bx fetch-height tcp://testnet3.libbitcoin.net:19081 "ZW4K2g{E>*a@n>NqZ<VeI^2ANqw.7Ub<?>UgSiNq"
+```
