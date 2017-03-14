@@ -219,7 +219,6 @@ secure_transaction_endpoint = tcp://*:9084
 # Allowed client IP address, multiple entries allowed.
 #client_address = 127.0.0.1
 ```
-### Command Line Options
-The [--version](Command-Line) command line option displays the current version number of the server and dependent libraries.
+### Exporting Settings
 
-The `$ bs --settings` command option the definition for all configuration settings.
+The `--settings` [command line](Command-Line) option emits the *definitions* for all configuration settings.
