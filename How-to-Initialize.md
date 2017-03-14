@@ -3,6 +3,8 @@ Execute the following command initialize the blockchain directory structure.
 ```sh
 $ bs --initchain
 ```
+The chain initializes with a genesis block for the chain indicated by the `network.identifier` configuration setting, but is currently limited to Bitcoin mainnet and Bitcoin testnet.
+
 The following files will be created in the `blockchain` directory.
 * block_index
 * block_table
