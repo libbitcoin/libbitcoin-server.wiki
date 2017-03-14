@@ -5,7 +5,7 @@ $ bs --help
 ```
 Usage: bs [-hisv] [--config value]
 
-Info: Runs a full bitcoin node in the global peer-to-peer network.
+Info: Runs a full bitcoin node and query server in the global network.
 
 Options (named):
 
