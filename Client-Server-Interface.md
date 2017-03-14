@@ -42,7 +42,7 @@ NOTIFICATION
 ```
 
 #### address.unsubscribe2 [v3]
-This query removes an existing subscription. This call is not required as the subscription will eventually be purged if not renewed. The response to this call is always `error::success`. If a subscription existed a final notification will be sent with the error code `error::service_stopped`.
+This query removes an existing subscription. This call is not required as the subscription will eventually be purged if not renewed. The response to this call is always `error::success`. If a subscription existed this will cause a final notification to be sent with the error code `error::service_stopped`.
 
 ```
 // request
