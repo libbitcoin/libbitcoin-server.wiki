@@ -1,9 +1,6 @@
 Libbitcoin community servers are provided for private posting. Running your own server is otherwise preferred. However feel free to use the community servers for development, test or even in production. The hosts provide no assurance regarding the stability or privacy of these free services.
 
-### Privacy
-The community servers may be used to post a transaction (or a block) to the network privately (i.e. using Tor). **Posting data to your own server (even if using Tor) can result in loss of privacy.** Each item posted to a public server should utilize an independent Tor channel. Otherwise the items posted on the same channel may be correlated to each other by the server. Public servers may also be used for private query, however this is unnecessary if you maintain your own server.
-
-The bitcoin peer-to-peer (P2P) protocol is a public network of public information. It is [unsafe to access via Tor](http://ieeexplore.ieee.org/document/7163022/). It should also not be used to query for wallet transaction information, [including via Bloom Filters](https://eprint.iacr.org/2014/763.pdf), or to post transactions (or blocks) if privacy is desired. Additionally, encrypting P2P connections does not anonymize either queried or posted information.
+# mainnet
 
 ### mainnet1
 Hosted by [thecodefactory](https://github.com/thecodefactory).
@@ -47,6 +44,8 @@ tx publish ports:    9094/9084
 bitcoin p2p port:    8333
 ```
 
+# testnet
+
 ### testnet1
 Hosted by [thecodefactory](https://github.com/thecodefactory).
 ```
@@ -89,7 +88,7 @@ tx publish ports:    19094/19084
 bitcoin p2p port:    18333
 ```
 
-### Server Status
+# Server Status
 The current server status may be verified using the following set of commands. Note that the `fetch-height` PUBLIC_KEY argument is not supported in bx version3 as this feature was added post-version3 release, so the value must be entered in the configuration file.
 ```
 bx fetch-height tcp://mainnet1.libbitcoin.net:9091
@@ -106,3 +105,8 @@ bx fetch-height tcp://testnet1.libbitcoin.net:19081 ")nNv4Ji=CU:}@<LOu-<QvB)b-PI
 bx fetch-height tcp://testnet2.libbitcoin.net:19081 "M>dfC.16SBU&O9hA@rUWP:k]>DF=xTJ73Iw}HE0g"
 bx fetch-height tcp://testnet3.libbitcoin.net:19081 "ZW4K2g{E>*a@n>NqZ<VeI^2ANqw.7Ub<?>UgSiNq"
 ```
+
+# Privacy
+The community servers may be used to post a transaction (or a block) to the network privately (i.e. using Tor). **Posting data to your own server (even if using Tor) can result in loss of privacy.** Each item posted to a public server should utilize an independent Tor channel. Otherwise the items posted on the same channel may be correlated to each other by the server. Public servers may also be used for private query, however this is unnecessary if you maintain your own server.
+
+The bitcoin peer-to-peer (P2P) protocol is a public network of public information. It is [unsafe to access via Tor](http://ieeexplore.ieee.org/document/7163022/). It should also not be used to query for wallet transaction information, [including via Bloom Filters](https://eprint.iacr.org/2014/763.pdf), or to post transactions (or blocks) if privacy is desired. Additionally, encrypting P2P connections does not anonymize either queried or posted information.
