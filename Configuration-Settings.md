@@ -170,6 +170,7 @@ bip65 = true
 bip90 = true
 
 [node]
+# The time period for block polling after initial block download, defaults to 1 (0 disables).
 block_poll_seconds = 1
 # The minimum fee per byte required for transaction acceptance, defaults to 1.
 minimum_byte_fee_satoshis = 1
