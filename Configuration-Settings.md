@@ -11,7 +11,7 @@ BS uses Boost's [program_options](http://www.boost.org/doc/libs/1_49_0/doc/html/
 
 ### Default Configuration Settings
 
-For convenience, the [bs.cfg](https://github.com/libbitcoin/libbitcoin-explorer/blob/version3/data/bs.cfg) file is populated with all default settings values. A copy of the file is shown below:
+For convenience, the [bs.cfg](https://github.com/libbitcoin/libbitcoin-server/blob/version3/data/bs.cfg) file is populated with all default settings values. A copy of the file is shown below:
 
 ```ini
 # Libbitcoin Server configuration file
