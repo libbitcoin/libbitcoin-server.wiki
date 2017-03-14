@@ -1,7 +1,18 @@
-#### Configuration Settings
-BS uses Boost's [program_options](http://www.boost.org/doc/libs/1_49_0/doc/html/program_options/overview.html) library to bind configuration settings to strongly-typed application level properties.
+### Specifying a Configuration File
+The path to the configuration settings file is specified by the `--config` command line option, the `BS_CONFIG` environment variable, or by default as follows:
 
-The implementation supports a two level hierarchy of settings using "sections" to group settings, similar to an `.ini` file:
+* Linux/OSX (prefix): `<prefix>/etc/libbitcoin/bs.cfg`
+* Linux/OSX (default): `/usr/local/etc/libbitcoin/bs.cfg`
+* Windows: `%ProgramData%\libbitcoin\bs.cfg`
+
+The Windows directory is hidden by default. If the specified file is not found default values are loaded. If the file contains invalid settings an error is returned via STDERR. If any setting is not specified its default is loaded.
+
+BS uses Boost's [program_options](http://www.boost.org/doc/libs/1_49_0/doc/html/program_options/overview.html) library to bind configuration settings. The implementation supports a two level hierarchy of settings using "sections" to group settings, similar to an `.ini` file:
+
+### Default Configuration Settings
+
+For convenience, the [bs.cfg](https://github.com/libbitcoin/libbitcoin-explorer/blob/version3/data/bs.cfg) file is populated with all default settings values. A copy of the file is shown below:
+
 ```ini
 # Libbitcoin Server configuration file
 
@@ -208,17 +219,7 @@ secure_transaction_endpoint = tcp://*:9084
 # Allowed client IP address, multiple entries allowed.
 #client_address = 127.0.0.1
 ```
+### Command Line Options
 The [--version](Command-Line) command line option displays the current version number of the server and dependent libraries.
 
-The path to the configuration settings file is specified by the [CONFIG](Command-Line) command line argument, the `BS_CONFIG` environment variable, or by default as follows:
-
-* Linux/OSX (prefix): `<prefix>/etc/libbitcoin/bs.cfg`
-* Linux/OSX (default): `/usr/local/etc/libbitcoin/bs.cfg`
-* Windows: `%ProgramData%\libbitcoin\bs.cfg`
-
-The Windows directory is hidden by default. If the file is not found default values are loaded. If the file is contains invalid settings an error is returned via STDERR. If any setting is not specified its default is loaded.
-
 The `$ bs --settings` command option the definition for all configuration settings.
-
-#### Environment Variables
-BS uses Boost's [program_options](http://www.boost.org/doc/libs/1_49_0/doc/html/program_options/overview.html) library to bind environment variables. All environment variables are prefixed with `BS_`. `BS_CONFIG` is the only bound environment variable.
