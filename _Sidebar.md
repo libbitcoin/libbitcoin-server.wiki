@@ -15,5 +15,6 @@
 * **Tutorials**
   * [How to Initialize](How-to-Initialize)
   * [How to Start and Stop](How-to-Start-and-Stop)
+  * [Secure Server Setup](Secure-Server-Setup)
 * **Documentation**
   * [Client Server Interface](Client-Server-Interface)
