@@ -1,65 +1,26 @@
-The bx cert-new and cert-public commands can be used to generate certificates.
+The bx [cert-new](https://github.com/libbitcoin/libbitcoin-explorer/wiki/bx-cert-new) and [cert-public](https://github.com/libbitcoin/libbitcoin-explorer/wiki/bx-cert-public) commands can be used to generate certificates. The certificates are presented as [Z85](https://rfc.zeromq.org/spec:32/Z85) encoded text strings. The public key certificate can be derived from its private key certificate.
 
-# Server certificate creation
-
-On Linux/OSX, issue the following commands:
-
+# Secure Server Configuration
+Generate the private key as follows:
 ```
-$ mkdir -p /path/to/certificates
-$ cd /path/to/certificates
-$ bx cert-new > server.private
-$ cat server.private | bx cert-public > server.public
+$ bx cert-new
+A6hgo]R8<48/xB3yfd5x]mt-a9u/*P^j$$K)SBR@
 ```
-
-```
-$ cat server.private
-JTKVSB%%)wK0E.X)V>+}o?pNmC{O&4W4b!Ni{Lh6
-```
-
-```
-$ cat server.public
-rq:rM>}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7
-```
-
-To use it, edit the configuration file (default is /usr/local/etc/libbitcoin/bs.cfg):
-
+Keep the private key secret and replace if it is ever compromised. To enable client-server encryption and server identity, add the private key to the [bs configuration](https://github.com/libbitcoin/libbitcoin-server/wiki/Configuration-Settings) as follows:
 ```
 [server]
-# The Z85-encoded private key of the server, enables secure endpoints.
-server_private_key = JTKVSB%%)wK0E.X)V>+}o?pNmC{O&4W4b!Ni{Lh6
+server_private_key = A6hgo]R8<48/xB3yfd5x]mt-a9u/*P^j$$K)SBR@
 ```
-
-Publish the value of public-key from the server certificate file.
-
+Publish the corresponding public key for use by clients. The public key is generated as follows:
 ```
-[server]
-# Allowed Z85-encoded public key of the client, multiple entries allowed.
-client_public_key = rq:rM>}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7
+$ bx cert-public "A6hgo]R8<48/xB3yfd5x]mt-a9u/*P^j$$K)SBR@"
+2!{^*kaa:gU]z2/Jy/4N5h2o=F[WE=2V0gi(Btqo
 ```
-
-The server's public key is used to verify the identity of the server and to secure communications with the server. The block and transaction publish endpoints are not protected by transport security. Bitcoin Explorer accepts a server public key as a configuration setting.
-
-# Limiting access
-
-To allow only authorized clients the server must first be configured with a certificate as described above. Then create a directory to store authorized client public certificates.
-
-```
-$ mkdir -p /path/to/certificates/clients
-```
-Then configure its use similar to above, but add additional entries as needed.
-
+The public key can be placed into the [bx configuration](https://github.com/libbitcoin/libbitcoin-explorer/wiki/Configuration-Settings) as follows:
 ```
 [server]
-# Allowed Z85-encoded public key of the client, multiple entries allowed.
-client_public_key = rq:rM>}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7
-# sample second public key
-#client_public_key = rq:rM>}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7
-# Allowed client IP address, multiple entries allowed.
-client_address = 127.0.0.1
-# sample second client address
-#client_address = 192.168.1.2
+server_public_key = 2!{^*kaa:gU]z2/Jy/4N5h2o=F[WE=2V0gi(Btqo
 ```
+All server endpoints have secure versions on distinct ports, assuming that the endpoints are enabled and the `server.server_private_key` setting is configured.
 
-With this path configured all clients must use a private certificate that corresponds to a public certificate in the directory (in addition to the server's public key). Bitcoin Explorer accepts a client private certificate path as a configuration setting.
-
-Client certificates are used to restrict access to the server. A client certificate is not required in order to encrypt traffic.
+The bx `server.url` configuration setting port value will determine whether bx connects to the secure query endpoint or the public query endpoint. The secure and public ports are configurable at the server as well.
