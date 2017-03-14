@@ -1,3 +1,8 @@
+Libbitcoin community servers are provided for private posting. Running your own server is otherwise preferred. However feel free to use the community servers for development, test or even in production. The hosts provide no assurance regarding the stability or privacy of these free services.
+
+### Privacy
+The community servers may be used to post a transaction (or a block) to the network privately (i.e. using Tor). **Posting data to your own server (even if using Tor) can result in loss of privacy.** Each item posted to a public server should utilize an independent Tor channel. Otherwise the items posted on the same channel may be correlated to each other by the server. Public servers may also be used for private query, however this is unnecessary if you maintain your own server.
+
 ### mainnet1
 Hosted by [thecodefactory](https://github.com/thecodefactory).
 ```
