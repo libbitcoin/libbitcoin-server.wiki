@@ -1,3 +1,5 @@
+Libbitcoin messages conform to a [uniform message structure](Message-Structure) implemented using [ZeroMQ](http://zeromq.org). The payload of each message is byte aligned as described below.
+
 #### address.fetch_history [v2]
 This query returns bitcoin payment address history for confirmed and unconfirmed transactions. The query is obsoleted in v3 due to the elimination of history indexing of unconfirmed transactions. In v3 `address.subscribe2` should be used for information on unconfirmed transactions and `blockchain.fetch_history2` should be used to query the blockchain for confirmed address history.
 
@@ -10,13 +12,23 @@ This query subscribes to receive notifications of confirmed and unconfirmed tran
 #### address.subscribe2 [v3]
 This query subscribes to receive notifications of confirmed and unconfirmed transactions that pertain to a given prefix. The prefix is a bit field representing either a stealth payment (0 to 32 bits) or payment address (0 to 160 bits). A prefix of 32 bits or less may match both stealth payments and payment addresses. A single subscription may cause the same transaction to be sent multiple times, including upon acceptance as unconfirmed and as confirmed. The query performs subscription renewal when it encounters a subscription for the same client and prefix.
 
+REQUEST
 ```
-// request
-[ prefix_bits:1 ]
-[ prefix:...]
-
-// response
-[ code:4 ]
+ 0                   1                   2   
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
++-+-----------------------------------------|
+|b|                                         |
+|i|      address or stealth prefix          |
+|t|   [0..20 bytes as indicated by bits]    |
+|s|                                         |
++-+-----------------------------------------|
+```
+RESPONSE
+```
+ 0 1 2 3 
++-------+
+| code  |
++-------+
 ```
 ```
 // notification (success)
