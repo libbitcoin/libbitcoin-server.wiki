@@ -26,5 +26,3 @@ server_public_key = 2!{^*kaa:gU]z2/Jy/4N5h2o=F[WE=2V0gi(Btqo
 All server endpoints have secure versions on distinct ports, assuming that the endpoints are enabled and the `server.server_private_key` setting is configured.
 
 The bx `server.url` configuration setting port value will determine whether bx connects to the secure query endpoint or the public query endpoint. The secure and public ports are configurable at the server as well.
-
-# Restricted Clients
