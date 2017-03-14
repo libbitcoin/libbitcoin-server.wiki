@@ -42,19 +42,32 @@ NOTIFICATION
 ```
 
 #### address.unsubscribe2 [v3]
-This query removes an existing subscription. This call is not required as the subscription will eventually be purged if not renewed. The response to this call is always `error::success`. If a subscription existed this will cause a final notification to be sent with the error code `error::service_stopped`.
+This query removes an existing subscription. This call is not required as the subscription will eventually be purged if not renewed. The response to this call is `error::success` even if the subscription did not exist. If a subscription existed this will cause a final notification to be sent with the error code `error::service_stopped`.
 
+REQUEST
 ```
-// request
-[ prefix_bits:1 ]
-[ prefix:...]
-
-// response
-[ code:4 ]
+ 0                   1                   2   
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
++-+-----------------------------------------|
+|b|                                         |
+|i|      address or stealth prefix          |
+|t|   [0..20 bytes as indicated by bits]    |
+|s|                                         |
++-+-----------------------------------------|
 ```
+RESPONSE
 ```
-// notification (error)
-[ code:4 ]
+ 0 1 2 3 
++-------+
+| code  |
++-------+
+```
+NOTIFICATION (error::service_stopped)
+```
+ 0 1 2 3 
++-------+
+| code  |
++-------+
 ```
 
 ### TODO
