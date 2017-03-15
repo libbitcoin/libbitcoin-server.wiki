@@ -1,5 +1,19 @@
 Libbitcoin messages conform to a uniform [message structure](Message-Structure) implemented using [ZeroMQ](http://zeromq.org). The payload of each message is byte-aligned as described below.
 
+# Version 1/2/3
+
+```
+    ATTACH(blockchain, fetch_block_header, node_);              // original
+    ATTACH(blockchain, fetch_block_height, node_);              // original
+    ATTACH(blockchain, fetch_block_transaction_hashes, node_);  // original
+    ATTACH(blockchain, fetch_last_height, node_);               // original
+    ATTACH(blockchain, fetch_transaction, node_);               // original
+    ATTACH(blockchain, fetch_transaction_index, node_);         // original
+    ATTACH(blockchain, fetch_spend, node_);                     // original
+    ATTACH(transaction_pool, fetch_transaction, node_);         // enhanced
+    ATTACH(protocol, total_connections, node_);                 // original
+```
+
 # Version 3 (new)
 
 #### address.subscribe2
@@ -65,19 +79,6 @@ RESPONSE
     ATTACH(blockchain, validate, node_);                        // new
     ATTACH(transaction_pool, broadcast, node_);                 // new
     ATTACH(transaction_pool, validate2, node_);                 // new
-```
-# Version 1/2/3
-
-```
-    ATTACH(blockchain, fetch_block_header, node_);              // original
-    ATTACH(blockchain, fetch_block_height, node_);              // original
-    ATTACH(blockchain, fetch_block_transaction_hashes, node_);  // original
-    ATTACH(blockchain, fetch_last_height, node_);               // original
-    ATTACH(blockchain, fetch_transaction, node_);               // original
-    ATTACH(blockchain, fetch_transaction_index, node_);         // original
-    ATTACH(blockchain, fetch_spend, node_);                     // original
-    ATTACH(transaction_pool, fetch_transaction, node_);         // enhanced
-    ATTACH(protocol, total_connections, node_);                 // original
 ```
 
 # Obsolete
