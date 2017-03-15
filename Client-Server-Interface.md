@@ -306,7 +306,7 @@ RESPONSE
 ```
 
 #### blockchain.fetch_stealth2
-This query returns stealth payment metadata for use in discovering payments made to a stealth address and advertised via a stealth prefix saved to a transaction in the blockchain. The server identifies relevant transactions by parsing [standard](Standardness) stealth outputs for potential stealth payment metadata. The stealth prefix is limited to [0..4] bytes, as computed from the `bits` value (the maximum size is show below). The caller may set the start `height` of the request, in which case records that precede the height will be missing. It is not possible to determine from a response whether records are missing.
+This query returns stealth payment metadata for use in discovering payments made to a stealth address and advertised via a stealth prefix saved to a transaction in the blockchain. The server identifies relevant transactions by parsing [standard](Standardness) stealth outputs for potential stealth payment metadata. The stealth prefix is limited to [0..4] bytes, as computed from the `bits` value (the maximum size is show below). The caller may set the start `height` of the request, in which case records that precede the height will be missing. The server may have a height-limited index of stealth metadata, in which case records that precede the limit will be missing. It is not possible to determine from a response whether records are missing.
 
 The response includes a set of stealth metadata that correspond to the prefix. 
 
@@ -326,7 +326,7 @@ TODO
 ```
 
 #### blockchain.fetch_stealth_transaction
-This query returns stealth payment metadata for use in discovering payments made to a stealth address and advertised via a stealth prefix saved to a transaction in the blockchain. The server identifies relevant transactions by parsing [standard](Standardness) stealth outputs for potential stealth payment metadata. The stealth prefix is limited to [0..4] bytes, as computed from the `bits` value (the maximum size is show below). The caller may set the start `height` of the request, in which case records that precede the height will be missing. It is not possible to determine from a response whether records are missing.
+This query returns potential stealth transactions that correspond to a stealth prefix. The server identifies relevant transactions by parsing [standard](Standardness) stealth outputs for potential stealth payment metadata. The stealth prefix is limited to [0..4] bytes, as computed from the `bits` value (the maximum size is show below). The caller may set the start `height` of the request, in which case transactions that precede the height will be missing. The server may have a height-limited index of stealth metadata, in which case transactions that precede the limit will be missing. It is not possible to determine from a response whether transactions are missing.
 
 The response includes a set of transactions that that contain metadata that correspond to the prefix. 
 
