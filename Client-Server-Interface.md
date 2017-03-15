@@ -310,7 +310,7 @@ This query returns stealth payment metadata for use in discovering payments made
 
 The response includes a set of stealth metadata that correspond to the prefix.
 
-**This query is unsafe if not all transactions corresponding to the response are subsequently requested from the server, as filter bits can be eliminated for every transaction not requested. As such it is recommended to use `blockchain.fetch_stealth_transaction`.**
+> This query is unsafe if not all transactions corresponding to the response are subsequently requested from the server, as filter bits can be eliminated for every transaction not requested. As such it is recommended to use `blockchain.fetch_stealth_transaction`.
 
 REQUEST
 ```
