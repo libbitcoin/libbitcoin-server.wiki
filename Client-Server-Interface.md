@@ -67,7 +67,6 @@ RESPONSE
 +-------+
 ```
 
-### TODO
 #### blockchain, fetch_history2
 #### blockchain, fetch_stealth2
 #### blockchain, fetch_stealth_transaction
