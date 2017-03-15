@@ -2,7 +2,7 @@
 * **[Home](Home)**
 * **[Build Server](Build-BS)**
 * **[Download Server](Download-BS)**
-* **[Frequent Questions](Frequently-Asked-Questions)**
+* **[Frequently Asked Questions](Frequently-Asked-Questions)**
 * **[Client Server Interface](Client-Server-Interface)**
 * **General Information**
   * [Design Overview](Design-Overview)
