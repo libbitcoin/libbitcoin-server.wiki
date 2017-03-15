@@ -1,4 +1,4 @@
-Libbitcoin messages conform to a uniform [message structure](Message-Structure) implemented using [ZeroMQ](http://zeromq.org). The payload of each message is byte-aligned as described below. Unless otherwise specified a full payload is returned in the response even if the result is nonzero (error). In the case of an error the remainder of the response should be ignored. All integer and hash values are encoded in [little-endian](https://en.wikipedia.org/wiki/Endianness#Little-endian) byte order. Bitcoin objects are returned in [canonical serialization](Canonical-Serialization).
+Libbitcoin messages conform to a uniform [message structure](Message-Structure) implemented using [ZeroMQ](http://zeromq.org). The payload of each message is byte-aligned as described below. Unless otherwise specified a full payload may be returned in the response even if the result is nonzero (error). In the case of an error the remainder of the response should be ignored. All integer and hash values are encoded in [little-endian](https://en.wikipedia.org/wiki/Endianness#Little-endian) byte order. Bitcoin objects are returned in [canonical serialization](Canonical-Serialization).
 
 # Version 1/2/3
 
@@ -75,10 +75,87 @@ RESPONSE
 ```
 
 #### blockchain.fetch_last_height
+This query returns the height of the last block in the server's strong chain.
+
+REQUEST
+```
+++
+||
+++
+```
+RESPONSE
+```
+ 0 1 2 3 4 5 6 7 
++-------+-------+
+| code  |height |
++-------+-------+
+```
+
 #### blockchain.fetch_transaction
+This query returns a confirmed transaction by its hash.
+
+REQUEST
+```
+ 0                   1                   2                   3   
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
++---------------------------------------------------------------+
+|                              hash                             |
++---------------------------------------------------------------+
+```
+RESPONSE
+```
+ 0                   1    
+ 0 1 2 3 4 5 6 7 8 9 0 1 2
++-------+-----------------
+|       |                 
+| code  |  transaction... 
+|       |                 
++-------+-----------------
+```
+
 #### blockchain.fetch_transaction_index
+This query returns a confirmed transaction's height and block position by its hash.
+
+REQUEST
+```
+ 0                   1                   2                   3   
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
++---------------------------------------------------------------+
+|                              hash                             |
++---------------------------------------------------------------+
+```
+RESPONSE
+```
+ 0                   1    
+ 0 1 2 3 4 5 6 7 8 9 0 1 
++-------+---------------+
+| code  |height | posit |
+|       |       | ion   |
++-------+---------------+
+```
+
 #### blockchain.fetch_spend
-#### transaction_pool.fetch_transaction (enhanced)
+
+#### transaction_pool.fetch_transaction
+This query returns a confirmed or unconfirmed transaction by its hash. In previous versions this query returned a transaction if and only if it was unconfirmed.
+
+REQUEST
+```
+ 0                   1                   2                   3   
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
++---------------------------------------------------------------+
+|                              hash                             |
++---------------------------------------------------------------+
+```
+RESPONSE
+```
+ 0                   1    
+ 0 1 2 3 4 5 6 7 8 9 0 1 2
++-------+-----------------
+| code  |  transaction... 
++-------+-----------------
+```
+
 #### protocol.total_connections
 
 # Version 3 (new)
@@ -93,7 +170,7 @@ REQUEST
 +-+-----------------------------------------|
 |b|                                         |
 |i|       address or stealth prefix         |
-|t|   [0..20 bytes as indicated by bits]    |
+|t|   [0..20 bytes as computed from bits]   |
 |s|                                         |
 +-+-----------------------------------------|
 ```
@@ -125,7 +202,7 @@ REQUEST
 +-+-----------------------------------------|
 |b|                                         |
 |i|       address or stealth prefix         |
-|t|   [0..20 bytes as indicated by bits]    |
+|t|   [0..20 bytes as computed from bits]   |
 |s|                                         |
 +-+-----------------------------------------|
 ```
