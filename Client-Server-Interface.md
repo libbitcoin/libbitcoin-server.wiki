@@ -1,9 +1,9 @@
-Libbitcoin messages conform to a uniform [message structure](Message-Structure) implemented using [ZeroMQ](http://zeromq.org). The payload of each message is byte-aligned as described below. Unless otherwise specified a full payload is returned in the response even if the result is nonzero (error). In the case of an error the remainder of the response should be ignored.
+Libbitcoin messages conform to a uniform [message structure](Message-Structure) implemented using [ZeroMQ](http://zeromq.org). The payload of each message is byte-aligned as described below. Unless otherwise specified a full payload is returned in the response even if the result is nonzero (error). In the case of an error the remainder of the response should be ignored. All integer and hash values are encoded in [little-endian](https://en.wikipedia.org/wiki/Endianness#Little-endian) byte order. Bitcoin objects are returned in [canonical serialization](Canonical-Serialization).
 
 # Version 1/2/3
 
 #### blockchain.fetch_block_header
-This query returns a block header in [canonical serialization](Canonical-Serialization). The request may be made by height or by block hash. A height request is limited to blocks in the server's strong chain. A hash request may return a valid block in a weaker chain.
+This query returns a block header. The request may be made by height or by block hash. A height request is limited to blocks in the server's strong chain. A hash request may return a valid block in a weaker chain.
 
 REQUEST (by height)
 ```
@@ -30,7 +30,50 @@ RESPONSE
 ```
 
 #### blockchain.fetch_block_height
+This query returns the strong chain height of a block requested by its hash. If the block is in a weak chain the maximum value is returned as a sentinel.
+
+REQUEST
+```
+ 0                   1                   2                   3   
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
++---------------------------------------------------------------+
+|                              hash                             |
++---------------------------------------------------------------+
+```
+RESPONSE
+```
+ 0 1 2 3 4 5 6 7 
++-------+-------+
+| code  |height |
++-------+-------+
+```
 #### blockchain.fetch_block_transaction_hashes
+This query returns the ordered set of transaction hashes in a block. The request may be made by height or by block hash. A height request is limited to blocks in the server's strong chain. A hash request may return a valid block in a weaker chain.
+
+REQUEST (by height)
+```
+ 0 1 2 3 
++-------+
+|height |
++-------+
+```
+REQUEST (by hash)
+```
+ 0                   1                   2                   3   
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
++---------------------------------------------------------------+
+|                              hash                             |
++---------------------------------------------------------------+
+```
+RESPONSE
+```
+ 0                   1                   2                   3           
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 
++-------+---------------------------------------------------------------+
+| code  |                            hashes...                          |
++-------+---------------------------------------------------------------+
+```
+
 #### blockchain.fetch_last_height
 #### blockchain.fetch_transaction
 #### blockchain.fetch_transaction_index
