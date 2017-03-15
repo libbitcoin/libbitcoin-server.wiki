@@ -70,8 +70,11 @@ RESPONSE
  0                   1                   2                   3           
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 
 +-------+---------------------------------------------------------------+
-| code  |                            hashes...                          |
+| code  |                              hash                             |
 +-------+---------------------------------------------------------------+
+        |                                                               |
+        +---------------------------------------------------------------+
+        |                               ...                             |
 ```
 
 #### blockchain.fetch_last_height
@@ -267,11 +270,11 @@ RESPONSE
 ```
 
 #### blockchain.fetch_history2
-This query obtains input and output (point) history data for a payment address hash. The server identifies relevant points by parsing [standard](Standardness) input and output scripts for payment addresses hashes.
+This query returns input and output (point) history data for a payment address hash. The server identifies relevant points by parsing [standard](Standardness) input and output scripts for payment addresses hashes.
 
 The `version` value is not currently used to restrict these identifications. The caller may set the start `height` of the request, in which case points that precede the height will be missing. The server may have a height-limited index of address history, in which case points that precede the limit will be missing. It is not possible to determine from a fully-correlated response whether points are missing.
 
-The response is a set of zero or more points. Each point includes a `kind` value to indicate whether the point is an output (0) or a spend (1), and whether to interpret the `value` field as a spend identifier. The block `height` of the point is included for convenience. If the spend identifier does not correlate to a checksum of an output in the set, the spend is uncorrelated due to a missing output. If two outputs have the same [history checksum](History-Checksum) value then the correlation is ambiguous. This is possible, though extremely unlikely, and may be necessary to handle as an error condition depending on the scenario.
+The response includes a set of zero or more points. Each point includes a `kind` value to indicate whether the point is an output (0) or a spend (1), and whether to interpret the `value` field as a spend identifier. The `block height` of the point is included for convenience. If the spend identifier does not correlate to a checksum of an output in the set, the spend is uncorrelated due to a missing output. If two outputs have the same [history checksum](History-Checksum) value then the correlation is ambiguous. This is possible, though extremely unlikely, and may be necessary to handle as an error condition depending on the scenario.
 
 REQUEST
 ```
@@ -297,27 +300,49 @@ RESPONSE
 |       |n|                                                               | index | height| or spend id   |
 |       |d|                                                               |       |       |               |
 +-------+-+---------------------------------------------------------------+-------+-------+---------------+
-|       | |                                                               |       |       |               |
-+-------+-+---------------------------------------------------------------+-------+-------+---------------+
-|       | |                                                               |       |       |               |
-+-------+-+---------------------------------------------------------------+-------+-------+---------------+
-|       | |                             ...                               |       |       |               |
+        | |                                                               |       |       |               |
+        +-+---------------------------------------------------------------+-------+-------+---------------+
+        | |                             ...                               |       |       |               |
 ```
 
 #### blockchain.fetch_stealth2
+This query returns stealth payment metadata for use in discovering payments made to a stealth address and advertised via a stealth prefix saved to a transaction in the blockchain. The server identifies relevant transactions by parsing [standard](Standardness) stealth outputs for potential stealth payment metadata. The stealth prefix is limited to [0..4] bytes, as computed from the `bits` value (the maximum size is show below). The caller may set the start `height` of the request, in which case records that precede the height will be missing. It is not possible to determine from a response whether records are missing.
+
+The response includes a set of stealth metadata that correspond to the prefix. 
+
 REQUEST
 ```
+ 0 1 2 3 4 5 6 7 8
++-+-------+-------+
+|b|stealth|       |
+|i|prefix |height |
+|t|[0..4  |       |
+|s| bytes]|       |
++-+-------+-------+
 ```
 RESPONSE
 ```
+TODO
 ```
 
 #### blockchain.fetch_stealth_transaction
+This query returns stealth payment metadata for use in discovering payments made to a stealth address and advertised via a stealth prefix saved to a transaction in the blockchain. The server identifies relevant transactions by parsing [standard](Standardness) stealth outputs for potential stealth payment metadata. The stealth prefix is limited to [0..4] bytes, as computed from the `bits` value (the maximum size is show below). The caller may set the start `height` of the request, in which case records that precede the height will be missing. It is not possible to determine from a response whether records are missing.
+
+The response includes a set of transactions that that contain metadata that correspond to the prefix. 
+
 REQUEST
 ```
+ 0 1 2 3 4 5 6 7 8
++-+-------+-------+
+|b|stealth|       |
+|i|prefix |height |
+|t|[0..4  |       |
+|s| bytes]|       |
++-+-------+-------+
 ```
 RESPONSE
 ```
+TODO
 ```
 
 #### blockchain.validate
