@@ -247,13 +247,35 @@ RESPONSE
 +-------+
 ```
 
-#### blockchain, fetch_history2
-#### blockchain, fetch_stealth2
-#### blockchain, fetch_stealth_transaction
-#### blockchain, broadcast
-#### blockchain, validate
-#### transaction_pool, broadcast
-#### transaction_pool, validate2
+#### blockchain.broadcast
+This query validates and stores a block, announcing it to peers when it builds on the strong chain. A nonzero response code indicates either lack of validation or insufficient work to build on the strong chain.
+
+REQUEST
+```
+ 0                   1                   2                   3  
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++---------------------------------------------------------------
+|                              block...                            
++---------------------------------------------------------------
+```
+RESPONSE
+```
+ 0 1 2 3 
++-------+
+| code  |
++-------+
+```
+
+
+
+
+
+#### blockchain.fetch_history2
+#### blockchain.fetch_stealth2
+#### blockchain.fetch_stealth_transaction
+#### blockchain.validate
+#### transaction_pool.broadcast
+#### transaction_pool.validate2
 
 # Obsolete
 
