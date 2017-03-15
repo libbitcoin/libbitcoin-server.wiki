@@ -138,7 +138,7 @@ RESPONSE
 ```
 
 #### blockchain.fetch_spend
-This query returns the input that has spent an output, or `error::not_found` if the output is unspent.
+This query returns the input that has spent an output, or `error::not_found` if the output is unspent. The server may have a [height-limited](Configuration-Settings) index of spend history, in which case a spend that precedes the limit will be missing. It is not possible to determine from a response whether a spend is missing.
 
 REQUEST
 ```
