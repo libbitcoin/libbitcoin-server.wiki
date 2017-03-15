@@ -1,26 +1,5 @@
 Libbitcoin messages conform to a [uniform message structure](Message-Structure) implemented using [ZeroMQ](http://zeromq.org). The payload of each message is byte-aligned as described below.
 
-#### address.fetch_history [v2]
-This query returns bitcoin payment address history for confirmed and unconfirmed transactions. The query is obsoleted in v3 due to the elimination of history indexing of unconfirmed transactions. In v3 `address.subscribe2` should be used for information on unconfirmed transactions and `blockchain.fetch_history2` should be used to query the blockchain for confirmed address history.
-
-#### address.renew [v2]
-This query renews a v2 address subscription. The query is obsoleted in v3 in favor of `address.subscribe2`. The primary obstacle to using `address.renew` is the race condition between subscription expiration and renewal.
-
-#### address.subscribe [v2]
-This query subscribes to receive notifications of confirmed and unconfirmed transactions that pertain to a given payment address hash. The query is obsoleted in v3 in favor of `address.subscribe2`. The primary obstacle to using `address.subscribe` is the race condition between subscription expiration and renewal.
-
-#### blockchain.fetch_stealth [v2]
-This query returns a set of stealth payment metadata that correspond to a given prefix. The query is obsoleted in v3 due to its confusing reversal of the response payment address hash. In v3 `blockchain.fetch_stealth2` may be used instead.
-
-#### blockchain.fetch_history [v2]
-This query returns a set of payment address history data that correspond to a given payment address hash. The query is obsoleted in v3 due to its confusing reversal of the request payment address hash. In v3 `blockchain.fetch_stealth2` may be used instead.
-
-#### transaction_pool.validate [v2]
-This query returns validation status for a given transaction. The query is obsoleted in v3 because it sends a list of unconfirmed outputs and limited result codes. In v3 `transaction_pool.validate2` may be used instead (with greatly expanded result code detail).
-
-#### protocol.broadcast_transaction[v2]
-This query returns a result code after attempting to broadcast a given transaction. The query is obsoleted in v3 because it does not validate the transaction (always returns success) and is poorly categorized (as protocol). In v3 `transaction_pool.broadcast` may be used instead (with full validation of the transaction).
-
 #### address.subscribe2 [v3]
 This query subscribes to receive notifications of confirmed and unconfirmed transactions that pertain to a given prefix. The prefix is a bit field representing either a stealth payment (0 to 32 bits) or payment address (0 to 160 bits) as derived from a standard input or output script. A prefix of 32 bits or less may match both stealth payments and payment addresses. A single subscription may cause the same transaction to be sent multiple times, including upon acceptance as unconfirmed and as confirmed. The query performs subscription renewal when it encounters a subscription for a client and prefix that is already subscribed. Subscriptions otherwise expire, as [configured](Configuration-Settings) at the server. If the notification code is non-zero (error) then the remainder of the message is not sent.
 
@@ -103,3 +82,26 @@ NOTIFICATION (error::service_stopped)
 
     ATTACH(protocol, total_connections, node_);                 // original
 ```
+
+# Obsolete in Version3
+
+#### address.fetch_history
+This query returns bitcoin payment address history for confirmed and unconfirmed transactions. The query is obsoleted in v3 due to the elimination of history indexing of unconfirmed transactions. In v3 `address.subscribe2` should be used for information on unconfirmed transactions and `blockchain.fetch_history2` should be used to query the blockchain for confirmed address history.
+
+#### address.renew
+This query renews a v2 address subscription. The query is obsoleted in v3 in favor of `address.subscribe2`. The primary obstacle to using `address.renew` is the race condition between subscription expiration and renewal.
+
+#### address.subscribe
+This query subscribes to receive notifications of confirmed and unconfirmed transactions that pertain to a given payment address hash. The query is obsoleted in v3 in favor of `address.subscribe2`. The primary obstacle to using `address.subscribe` is the race condition between subscription expiration and renewal.
+
+#### blockchain.fetch_stealth
+This query returns a set of stealth payment metadata that correspond to a given prefix. The query is obsoleted in v3 due to its confusing reversal of the response payment address hash. In v3 `blockchain.fetch_stealth2` may be used instead.
+
+#### blockchain.fetch_history
+This query returns a set of payment address history data that correspond to a given payment address hash. The query is obsoleted in v3 due to its confusing reversal of the request payment address hash. In v3 `blockchain.fetch_stealth2` may be used instead.
+
+#### transaction_pool.validate
+This query returns validation status for a given transaction. The query is obsoleted in v3 because it sends a list of unconfirmed outputs and limited result codes. In v3 `transaction_pool.validate2` may be used instead (with greatly expanded result code detail).
+
+#### protocol.broadcast_transaction
+This query returns a result code after attempting to broadcast a given transaction. The query is obsoleted in v3 because it does not validate the transaction (always returns success) and is poorly categorized (as protocol). In v3 `transaction_pool.broadcast` may be used instead (with full validation of the transaction).
