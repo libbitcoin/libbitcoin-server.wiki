@@ -1,6 +1,6 @@
 Libbitcoin messages conform to a uniform [message structure](Message-Structure) implemented using [ZeroMQ](http://zeromq.org). The payload of each message is byte-aligned as described below.
 
-# New in Version3
+# Version 3 (new)
 
 #### address.subscribe2
 This query subscribes to receive notifications of confirmed and unconfirmed transactions that pertain to a given prefix. The prefix is a bit field representing either a stealth payment (0 to 32 bits) or payment address (0 to 160 bits) as derived from a standard input or output script. A prefix of 32 bits or less may match both stealth payments and payment addresses. A single subscription may cause the same transaction to be sent multiple times, including upon acceptance as unconfirmed and as confirmed. The query performs subscription renewal when it encounters a subscription for a client and prefix that is already subscribed. Subscriptions otherwise expire, as [configured](Configuration-Settings) at the server. If the notification code is non-zero (error) then the remainder of the message is not sent.
