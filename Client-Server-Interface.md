@@ -328,9 +328,9 @@ TODO
 ```
 
 #### blockchain.fetch_stealth_transaction
-This query returns potential stealth transactions that correspond to a stealth prefix. The server identifies relevant transactions by parsing [standard](Standardness) stealth outputs for potential stealth payment metadata. The stealth prefix is limited to [0..4] bytes, as computed from the `bits` value (the maximum size is show below). The caller may set the start `height` of the request, in which case transactions that precede the height will be missing. The server may have a [height-limited](Configuration-Settings) index of stealth metadata, in which case transactions that precede the limit will be missing. It is not possible to determine from a response whether transactions are missing.
+This query returns hashes of potential stealth transactions that correspond to a stealth prefix. The server identifies relevant transactions by parsing [standard](Standardness) stealth outputs for potential stealth payment metadata. The stealth prefix is limited to [0..4] bytes, as computed from the `bits` value (the maximum size is show below). The caller may set the start `height` of the request, in which case transactions that precede the height will be missing. The server may have a [height-limited](Configuration-Settings) index of stealth metadata, in which case transactions that precede the limit will be missing. It is not possible to determine from a response whether transactions are missing.
 
-The response includes a set of transactions that that contain metadata that correspond to the prefix. The caller may parse the transactions using libbitcoin stealth utilities.
+The response includes a set of hashes of transactions that that contain metadata that correspond to the prefix. The caller may fetch the transactions and then parse them using libbitcoin stealth utilities.
 
 REQUEST
 ```
@@ -344,13 +344,14 @@ REQUEST
 ```
 RESPONSE
 ```
- 0                   1   
- 0 1 2 3 4 5 6 7 8 9 0 1 
-+-------+----------------
-| code  | transaction... 
-+-------+----------------
-        | ...            
-        +----------------
+ 0                   1                   2                   3           
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 
++-------+---------------------------------------------------------------+
+| code  |                       transaction hash                        |
++-------+---------------------------------------------------------------+
+        |                                                               |
+        +---------------------------------------------------------------+
+        |                              ...                              |
 ```
 
 #### blockchain.validate
