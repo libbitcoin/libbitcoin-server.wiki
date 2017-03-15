@@ -20,4 +20,3 @@
   * [Hosts Cache](Hosts-Cache)
   * [Log Files](Log-Files)
 * **[Client Server Interface](Client-Server-Interface)**
-  * TODO
