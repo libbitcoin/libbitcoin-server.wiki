@@ -80,7 +80,7 @@ RESPONSE
     ATTACH(protocol, total_connections, node_);                 // original
 ```
 
-# Obsolete in Version3
+# Obsolete
 
 #### address.fetch_history
 This query returns bitcoin payment address history for confirmed and unconfirmed transactions. The query is obsoleted in v3 due to the elimination of history indexing of unconfirmed transactions. In v3 `address.subscribe2` should be used for information on unconfirmed transactions and `blockchain.fetch_history2` should be used to query the blockchain for confirmed address history.
