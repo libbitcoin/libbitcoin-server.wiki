@@ -269,7 +269,7 @@ RESPONSE
 #### blockchain.fetch_history2
 This query obtains input and output (point) history data for a payment address hash. The server identifies relevant points by parsing [standard](Standardness) input and output scripts for payment addresses hashes.
 
-The `version` value is not currently used to restrict these identifications. The caller may set the start `height` of the request, in which case points that predate the height will be missing. The server may have a height-limited index of address history, in which case points that predate the limit will be missing. It is not possible to determine from the response whether points are missing.
+The `version` value is not currently used to restrict these identifications. The caller may set the start `height` of the request, in which case points that precede the height will be missing. The server may have a height-limited index of address history, in which case points that precede the limit will be missing. It is not possible to determine from the response whether points are missing.
 
 The response is a set of zero or more points. Each point includes a `kind` value to indicate whether the point is an output (0) or a spend (1), and whether to interpret the `value` field as a spend identifier. The block `height` of the point is included for convenience. If the spend identifier does not correlate to a checksum of an output in the set, the spend is uncorrelated due to a missing output. If two outputs have the same [history checksum](History-Checksum) value then the correlation is ambiguous. This is possible, though extremely unlikely.
 
