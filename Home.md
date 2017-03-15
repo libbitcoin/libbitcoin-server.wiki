@@ -2,7 +2,7 @@
 
 ### About Bitcoin Server
 
-Bitcoin Server is a Bitcoin full node and query server. It is identical to [Bitcoin Node](https://github.com/libbitcoin/libbitcoin-node) apart from the addition of address indexing and a client-server API based on [ZeroMQ](http://zeromq.org/).
+Bitcoin Server is a Bitcoin full node and query server. It is identical to [Bitcoin Node](https://github.com/libbitcoin/libbitcoin-node) apart from the addition of address indexing and a [client-server interface](Client-Server-Interface) based on [ZeroMQ](http://zeromq.org/).
 
 **Example**
 ```sh
