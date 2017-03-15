@@ -3,7 +3,6 @@
 * **[Build Server](Build-BS)**
 * **[Download Server](Download-BS)**
 * **[Community Servers](Community-Servers)**
-* **[Debian/Ubuntu Packages](Debian-Packages)**
 * **General Information**
   * [Design Overview](Design-Overview)
   * [Command Line](Command-Line)
