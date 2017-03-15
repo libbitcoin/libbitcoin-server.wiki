@@ -1,18 +1,15 @@
 Libbitcoin messages conform to a uniform [message structure](Message-Structure) implemented using [ZeroMQ](http://zeromq.org). The payload of each message is byte-aligned as described below.
 
 # Version 1/2/3
-### TODO
-```
-    ATTACH(blockchain, fetch_block_header, node_);              // original
-    ATTACH(blockchain, fetch_block_height, node_);              // original
-    ATTACH(blockchain, fetch_block_transaction_hashes, node_);  // original
-    ATTACH(blockchain, fetch_last_height, node_);               // original
-    ATTACH(blockchain, fetch_transaction, node_);               // original
-    ATTACH(blockchain, fetch_transaction_index, node_);         // original
-    ATTACH(blockchain, fetch_spend, node_);                     // original
-    ATTACH(transaction_pool, fetch_transaction, node_);         // enhanced
-    ATTACH(protocol, total_connections, node_);                 // original
-```
+#### blockchain.fetch_block_header
+#### blockchain.fetch_block_height
+#### blockchain.fetch_block_transaction_hashes
+#### blockchain.fetch_last_height
+#### blockchain.fetch_transaction
+#### blockchain.fetch_transaction_index
+#### blockchain.fetch_spend
+#### transaction_pool.fetch_transaction (enhanced)
+#### protocol.total_connections
 
 # Version 3 (new)
 
@@ -71,15 +68,13 @@ RESPONSE
 ```
 
 ### TODO
-```
-    ATTACH(blockchain, fetch_history2, node_);                  // new
-    ATTACH(blockchain, fetch_stealth2, node_);                  // new
-    ATTACH(blockchain, fetch_stealth_transaction, node_);       // new
-    ATTACH(blockchain, broadcast, node_);                       // new
-    ATTACH(blockchain, validate, node_);                        // new
-    ATTACH(transaction_pool, broadcast, node_);                 // new
-    ATTACH(transaction_pool, validate2, node_);                 // new
-```
+#### blockchain, fetch_history2
+#### blockchain, fetch_stealth2
+#### blockchain, fetch_stealth_transaction
+#### blockchain, broadcast
+#### blockchain, validate
+#### transaction_pool, broadcast
+#### transaction_pool, validate2
 
 # Obsolete
 
