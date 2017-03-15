@@ -274,8 +274,44 @@ RESPONSE
 #### blockchain.fetch_stealth2
 #### blockchain.fetch_stealth_transaction
 #### blockchain.validate
+
 #### transaction_pool.broadcast
+This query validates, stores and announces a transaction to peers, as applicable based on server policy and peer configuration. A nonzero response code indicates either lack of validation or a policy barrier to acceptance.
+
+REQUEST
+```
+ 0                   1                   2                   3  
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++---------------------------------------------------------------
+|                           transaction...                            
++---------------------------------------------------------------
+```
+RESPONSE
+```
+ 0 1 2 3 
++-------+
+| code  |
++-------+
+```
+
 #### transaction_pool.validate2
+This validates a transaction and evaluates its acceptability with respect to server policy. A nonzero response code indicates either lack of validation or a policy barrier to acceptance.
+
+REQUEST
+```
+ 0                   1                   2                   3  
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++---------------------------------------------------------------
+|                           transaction...                            
++---------------------------------------------------------------
+```
+RESPONSE
+```
+ 0 1 2 3 
++-------+
+| code  |
++-------+
+```
 
 # Obsolete
 
