@@ -12,6 +12,7 @@
   * [Hosts Cache](Hosts-Cache)
   * [Log Files](Log-Files)
   * [Version History](Version-History)
+  * [Message Structure](Message-Structure)
 * **Tutorials**
   * [How to Initialize](How-to-Initialize)
   * [How to Start and Stop](How-to-Start-and-Stop)
