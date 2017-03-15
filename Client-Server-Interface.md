@@ -175,6 +175,21 @@ RESPONSE
 ```
 
 #### protocol.total_connections
+This query returns the current number of peers connected to the server node.
+
+REQUEST
+```
+++
+||
+++
+```
+RESPONSE
+```
+ 0 1 2 3 4 5 6 7 
++-------+-------+
+| code  | count |
++-------+-------+
+```
 
 # Version 3 (new)
 
