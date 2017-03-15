@@ -135,6 +135,24 @@ RESPONSE
 ```
 
 #### blockchain.fetch_spend
+This query returns the input that has spent an output, or `error::not_found` if the output is unspent.
+
+REQUEST
+```
+ 0                   1                   2                   3           
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 
++---------------------------------------------------------------+-------+
+|                           output hash                         | index |
++---------------------------------------------------------------+-------+
+```
+RESPONSE
+```
+ 0                   1                   2                   3                   
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 
++-------+---------------------------------------------------------------+-------+
+| code  |                           input hash                          | index |
++-------+---------------------------------------------------------------+-------+
+```
 
 #### transaction_pool.fetch_transaction
 This query returns a confirmed or unconfirmed transaction by its hash. In previous versions this query returned a transaction if and only if it was unconfirmed.
