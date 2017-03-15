@@ -1,4 +1,4 @@
-Libbitcoin messages conform to a [uniform message structure](Message-Structure) implemented using [ZeroMQ](http://zeromq.org). The payload of each message is byte-aligned as described below.
+Libbitcoin messages conform to a uniform [message structure](Message-Structure) implemented using [ZeroMQ](http://zeromq.org). The payload of each message is byte-aligned as described below.
 
 # New in Version3
 
@@ -55,15 +55,19 @@ RESPONSE
 | code  |
 +-------+
 ```
-NOTIFICATION (error::service_stopped)
-```
- 0 1 2 3 
-+-------+
-| code  |
-+-------+
-```
 
 ### TODO
+```
+    ATTACH(blockchain, fetch_history2, node_);                  // new
+    ATTACH(blockchain, fetch_stealth2, node_);                  // new
+    ATTACH(blockchain, fetch_stealth_transaction, node_);       // new
+    ATTACH(blockchain, broadcast, node_);                       // new
+    ATTACH(blockchain, validate, node_);                        // new
+    ATTACH(transaction_pool, broadcast, node_);                 // new
+    ATTACH(transaction_pool, validate2, node_);                 // new
+```
+# Version 1/2/3
+
 ```
     ATTACH(blockchain, fetch_block_header, node_);              // original
     ATTACH(blockchain, fetch_block_height, node_);              // original
@@ -72,16 +76,7 @@ NOTIFICATION (error::service_stopped)
     ATTACH(blockchain, fetch_transaction, node_);               // original
     ATTACH(blockchain, fetch_transaction_index, node_);         // original
     ATTACH(blockchain, fetch_spend, node_);                     // original
-    ATTACH(blockchain, fetch_history2, node_);                  // new
-    ATTACH(blockchain, fetch_stealth2, node_);                  // new
-    ATTACH(blockchain, fetch_stealth_transaction, node_);       // new
-    ATTACH(blockchain, broadcast, node_);                       // new
-    ATTACH(blockchain, validate, node_);                        // new
-
     ATTACH(transaction_pool, fetch_transaction, node_);         // enhanced
-    ATTACH(transaction_pool, broadcast, node_);                 // new
-    ATTACH(transaction_pool, validate2, node_);                 // new
-
     ATTACH(protocol, total_connections, node_);                 // original
 ```
 
