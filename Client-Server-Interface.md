@@ -1,7 +1,34 @@
-Libbitcoin messages conform to a uniform [message structure](Message-Structure) implemented using [ZeroMQ](http://zeromq.org). The payload of each message is byte-aligned as described below.
+Libbitcoin messages conform to a uniform [message structure](Message-Structure) implemented using [ZeroMQ](http://zeromq.org). The payload of each message is byte-aligned as described below. Unless otherwise specified a full payload is returned in the response even if the result is nonzero (error). In the case of an error the remainder of the response should be ignored.
 
 # Version 1/2/3
+
 #### blockchain.fetch_block_header
+This query returns a block header in [canonical serialization](Canonical-Serialization). The request may be made by height or by block hash. A height request is limited to blocks in the server's strong chain. A hash request may return a valid block in a weaker chain.
+
+REQUEST (by height)
+```
+ 0 1 2 3 
++-------+
+|height |
++-------+
+```
+REQUEST (by hash)
+```
+ 0                   1                   2                   3   
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
++---------------------------------------------------------------+
+|                              hash                             |
++---------------------------------------------------------------+
+```
+RESPONSE
+```
+ 0                   1                   2                   3                   4                   5                   6                   7                   8       
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 
++-------+---------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| code  |                                                                            header                                                                             |
++-------+---------------------------------------------------------------------------------------------------------------------------------------------------------------+
+```
+
 #### blockchain.fetch_block_height
 #### blockchain.fetch_block_transaction_hashes
 #### blockchain.fetch_last_height
@@ -14,7 +41,7 @@ Libbitcoin messages conform to a uniform [message structure](Message-Structure) 
 # Version 3 (new)
 
 #### address.subscribe2
-This query subscribes to receive notifications of confirmed and unconfirmed transactions that pertain to a given prefix. The prefix is a bit field representing either a stealth payment (0 to 32 bits) or payment address (0 to 160 bits) as derived from a standard input or output script. A prefix of 32 bits or less may match both stealth payments and payment addresses. A single subscription may cause the same transaction to be sent multiple times, including upon acceptance as unconfirmed and as confirmed. The query performs subscription renewal when it encounters a subscription for a client and prefix that is already subscribed. Subscriptions otherwise expire, as [configured](Configuration-Settings) at the server. If the notification code is non-zero (error) then the remainder of the message is not sent.
+This query subscribes to receive notifications of confirmed and unconfirmed transactions that pertain to a given prefix. The prefix is a bit field representing either a stealth payment (0 to 32 bits) or payment address (0 to 160 bits) as derived from a standard input or output script. A prefix of 32 bits or less may match both stealth payments and payment addresses. A single subscription may cause the same transaction to be sent multiple times, including upon acceptance as unconfirmed and as confirmed. The query performs subscription renewal when it encounters a subscription for a client and prefix that is already subscribed. Subscriptions otherwise expire, as [configured](Configuration-Settings) at the server. If the notification code is nonzero (error) then the remainder of the message is not sent.
 
 REQUEST
 ```
@@ -22,7 +49,7 @@ REQUEST
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
 +-+-----------------------------------------|
 |b|                                         |
-|i|      address or stealth prefix          |
+|i|       address or stealth prefix         |
 |t|   [0..20 bytes as indicated by bits]    |
 |s|                                         |
 +-+-----------------------------------------|
@@ -40,7 +67,7 @@ NOTIFICATION
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0
 +-------+---+-------+---------------------------------------------------------------+-----------------
 |       |seq|block  |                                                               |                 
-| code  |uen|height |                       block hash                              |  transaction... 
+| code  |uen|height |                          block hash                           |  transaction... 
 |       |ce |       |                                                               |                 
 +-------+---+-------+---------------------------------------------------------------+-----------------
 ```
@@ -54,7 +81,7 @@ REQUEST
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
 +-+-----------------------------------------|
 |b|                                         |
-|i|      address or stealth prefix          |
+|i|       address or stealth prefix         |
 |t|   [0..20 bytes as indicated by bits]    |
 |s|                                         |
 +-+-----------------------------------------|
