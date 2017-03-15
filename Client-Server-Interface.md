@@ -1,7 +1,7 @@
 Libbitcoin messages conform to a uniform [message structure](Message-Structure) implemented using [ZeroMQ](http://zeromq.org). The payload of each message is byte-aligned as described below.
 
 # Version 1/2/3
-
+### TODO
 ```
     ATTACH(blockchain, fetch_block_header, node_);              // original
     ATTACH(blockchain, fetch_block_height, node_);              // original
