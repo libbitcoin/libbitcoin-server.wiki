@@ -2,7 +2,8 @@
 * **[Home](Home)**
 * **[Build Server](Build-BS)**
 * **[Download Server](Download-BS)**
-* **[FAQ](Frequently-Asked-Questions)**
+* **[Frequent Questions](Frequently-Asked-Questions)**
+* **[Client Server Interface](Client-Server-Interface)**
 * **General Information**
   * [Design Overview](Design-Overview)
   * [Command Line](Command-Line)
@@ -19,4 +20,3 @@
 * **[Configuration Settings](Configuration-Settings)**
   * [Hosts Cache](Hosts-Cache)
   * [Log Files](Log-Files)
-* **[Client Server Interface](Client-Server-Interface)**
