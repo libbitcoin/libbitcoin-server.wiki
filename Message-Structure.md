@@ -29,3 +29,5 @@ A libbitcoin message is a ZeroMQ message with a command frame and a payload fram
 [---command---]
 [---payload---]
 ```
+
+The full set of commands and corresponding payloads makes up the libbitcoin [client-server interface](Client-Server-Interface).
