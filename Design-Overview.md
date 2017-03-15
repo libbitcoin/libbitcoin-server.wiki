@@ -8,7 +8,7 @@ Peer-to-peer network protocols are built in isolated classes derived from a comm
 Bitcoin Server builds on Bitcoin Node by adding a blockchain query and notification API based on [ZeroMQ](http://zeromq.org). The API is conceptually similar to [bitcoind's JSON-RPC API](https://en.bitcoin.it/wiki/API_reference_(JSON-RPC)) and [Electrum's Stratum API](http://docs.electrum.org/en/latest/protocol.html).
 
 #### Curve Security
-Security for the API is provided by [CurveZMQ](http://curvezmq.org) which in turn relies on the [Sodium](libsodium.org) cryptographic library. Optional client and server authentication and packet-level privacy are provided using the flexible and highly-performant modern protocol with modern elliptic curve cryptography.
+Security for the API is provided by [CurveZMQ](http://curvezmq.org) which in turn relies on the [Sodium](libsodium.org) cryptographic library.
 
 #### Blockchain Database
 Bitcoin Server is built on [libbitcoin-blockchain](https://github.com/libbitcoin/libbitcoin-blockchain), a highly performant custom [memory-mapped file](https://en.wikipedia.org/wiki/Memory-mapped_file) database.
