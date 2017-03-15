@@ -248,7 +248,7 @@ RESPONSE
 ```
 
 #### blockchain.broadcast
-This query validates and stores a block, announcing it to peers when it builds on the strong chain. A nonzero response code indicates either lack of validation or insufficient work to build on the strong chain.
+This query validates and stores a block, announcing it to peers when it builds on the strong chain. A nonzero response code indicates either validation failure or insufficient work to build on the strong chain.
 
 REQUEST
 ```
@@ -266,17 +266,65 @@ RESPONSE
 +-------+
 ```
 
-
-
-
-
 #### blockchain.fetch_history2
+This query obtains input and output (point) history data for a payment address hash. Relevant points are identified by parsing [standard](Standardness) input and output scripts for payment addresses hashes. The `version` value is not currently used to restrict these identifications. The server may have a height-limited index of address history, in which case points that predate the limit will be missing. The caller may set the start height of the request, in which case points that predate the height will be missing.
+
+REQUEST
+```
+ 0                   1                   2           
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 
++-+-----------------------------------------+-------+
+|v|                                         |       |
+|e|                                         |       |
+|r|                                         |       |
+|s|              address hash               | height|
+|i|                                         |       |
+|o|                                         |       |
+|n|                                         |       |
++-+-----------------------------------------+-------+
+```
+RESPONSE
+```
+
+```
+
 #### blockchain.fetch_stealth2
+REQUEST
+```
+```
+RESPONSE
+```
+```
+
 #### blockchain.fetch_stealth_transaction
+REQUEST
+```
+```
+RESPONSE
+```
+```
+
 #### blockchain.validate
+This query validates a block. A nonzero response code indicates either validation failure or insufficient work to build on the strong chain.
+
+REQUEST
+```
+ 0                   1                   2                   3  
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++---------------------------------------------------------------
+|                              block...                            
++---------------------------------------------------------------
+```
+RESPONSE
+```
+ 0 1 2 3 
++-------+
+| code  |
++-------+
+```
 
 #### transaction_pool.broadcast
-This query validates, stores and announces a transaction to peers, as applicable based on server policy and peer configuration. A nonzero response code indicates either lack of validation or a policy barrier to acceptance.
+This query validates, stores and announces a transaction to peers, as applicable based on server policy and peer configuration. A nonzero response code indicates either validation failure or a policy barrier to acceptance.
 
 REQUEST
 ```
@@ -295,7 +343,7 @@ RESPONSE
 ```
 
 #### transaction_pool.validate2
-This validates a transaction and evaluates its acceptability with respect to server policy. A nonzero response code indicates either lack of validation or a policy barrier to acceptance.
+This validates a transaction and evaluates its acceptability with respect to server policy. A nonzero response code indicates either validation failure or a policy barrier to acceptance.
 
 REQUEST
 ```
