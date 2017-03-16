@@ -2,8 +2,8 @@
 * **[Home](Home)**
 * **[Build Server](Build-BS)**
 * **[Download Server](Download-BS)**
-* **[Frequently Asked Questions](Frequently-Asked-Questions)**
 * **[Client Server Interface](Client-Server-Interface)**
+* **[Frequently Asked Questions](Frequently-Asked-Questions)**
 * **General Information**
   * [Design Overview](Design-Overview)
   * [Command Line](Command-Line)
