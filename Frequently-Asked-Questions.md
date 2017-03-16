@@ -62,5 +62,5 @@ Q: Can forks be independently disabled?
 > A: Yes, any combination of implemented forks my be disabled via `[fork]` configuration settings. This flexibility allows development to add features while leaving consensus to the community.
 
 Q: Will the segregated witness (segwit soft fork) support be added?
-> A: If it appears that it will activate, support for segwit forks (and network protocol changes) will be added.
+> A: If it appears that it will [activate](https://blockchain.info/charts/bip-9-segwit), support for segwit forks (and network protocol changes) will be added.
 
