@@ -11,7 +11,7 @@ pNeb[Rdz=b4-ix/&02Q*W}d>f1}(0>eH7+wCkP2^
 ```
 Keep the private key secret and replace if it is ever compromised. The private key can be placed into the [bx configuration](https://github.com/libbitcoin/libbitcoin-explorer/wiki/Configuration-Settings) in the `server.client_private_key` setting.
 
-Obtain a corresponding public key for server configuration. The public key is generated as follows:
+Generate the corresponding public key for server configuration. The public key is generated as follows:
 ```
 $ bx cert-public "pNeb[Rdz=b4-ix/&02Q*W}d>f1}(0>eH7+wCkP2^"
 P0[f<Wq5@OQhK>6r=S-2LMj]9i%DnSMqieoKg30i
