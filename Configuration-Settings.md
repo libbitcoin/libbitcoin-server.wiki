@@ -1,3 +1,5 @@
+Bitcoin Server is highly configurable. All configuration changes require process restart to take effect.
+
 ### Specifying a Configuration File
 The path to the configuration settings file is specified by the `--config` command line option, the `BS_CONFIG` environment variable, or by default as follows:
 
