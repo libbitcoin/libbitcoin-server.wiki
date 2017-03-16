@@ -14,5 +14,7 @@ Q: What platforms are supported?
 > A: All Libbitcoin libraries and console applications are regularly tested on Windows, Linux and OSX.
 
 Q: Are 32 bit platforms supported?
-> Yes, however we currently restrict complete builds of [libbitcoin-database](https://github.com/libbitcoin/libbitcoin-database) to 64 bit. This is necessary because of the use of memory-mapped file storage for the blockchain. Some 32 bit systems do not provide sufficient address space for the blockchain.
+> Yes, however we currently restrict complete builds of [libbitcoin-database](https://github.com/libbitcoin/libbitcoin-database) to 64 bit. This is necessary because of the use of memory-mapped file storage for the blockchain. Some 32 bit systems do not provide sufficient address space.
 
+Q: What are the build dependencies?
+> A: All libraries have a dependency on [secp256k1](https://github.com/bitcoin-core/secp256k1) and [Boost](http://www.boost.org/). The client-server libraries (protocol, client, explorer, server) also have a [libzmq](http://zeromq.org) dependency.
