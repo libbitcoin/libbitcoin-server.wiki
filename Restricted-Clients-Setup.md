@@ -2,7 +2,7 @@ Access to a server's secure endpoints can be limited to specific clients. First 
 
 When a server configures one or more client public keys, access to its secure endpoints is automatically restricted to those clients. Each client must then configure its own private key in order to access the secure endpoints.
 
-The bx cert-new and cert-public commands can be used to generate certificates. The certificates are presented as Z85 encoded text strings. The public key certificate can be derived from its private key certificate.
+The bx [cert-new](https://github.com/libbitcoin/libbitcoin-explorer/wiki/bx-cert-new) and [cert-public](https://github.com/libbitcoin/libbitcoin-explorer/wiki/bx-cert-public) commands can be used to generate certificates. The certificates are presented as Z85 encoded text strings. The public key certificate can be derived from its private key certificate.
 
 Generate the private key as follows:
 ```
