@@ -27,7 +27,7 @@ Q: Are 32 bit platforms supported?
 Q: What are the build dependencies?
 > A: All libraries have a dependency on [secp256k1](https://github.com/bitcoin-core/secp256k1) and [Boost](http://www.boost.org/). The client-server libraries (protocol, client, explorer, server) also have a [libzmq](http://zeromq.org) dependency.
 
-# P2P Protocol
+# P2P Network Protocol
 
 Q: What Bitcoin peer-to-peer (P2P) network protocol level does the node operate at?
 > A: BS is built on BN, which in turn is built on the [libbitcoin-network](https://github.com/libbitcoin/libbitcoin-network) configurable protocol library. Version 3.0 is supports P2P protocols in the following range: [31402-70013]. The node supports all intervening levels and though simple configuration of these values can target a narrower range (always negotiating the highest level supported by a given peer).
