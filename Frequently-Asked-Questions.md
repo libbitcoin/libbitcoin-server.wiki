@@ -10,6 +10,8 @@ Q: What is Bitcoin Node?
 Q: What is Bitcoin Explorer?
 > A: BX is a Bitcoin utility application, built on [libbitcoin](https://github.com/libbitcoin/libbitcoin) (system), [libbitcoin-network](https://github.com/libbitcoin/libbitcoin-network) and [libbitcoin-client](https://github.com/libbitcoin/libbitcoin-client). It is conceptually similar to [Pybitcointools](https://github.com/vbuterin/pybitcointools), though with a much larger set of capbilities. BX is a console application implemented as a thin command line and configuration settings wrapper around the [libbitcoin-node](https://github.com/libbitcoin/libbitcoin-explorer) development library. As such it provides developers with complete implementation examples for each of its 80+ console commands. Extensive [online documentation](https://github.com/libbitcoin/libbitcoin-explorer/wiki) and integrated [command line help](https://github.com/libbitcoin/libbitcoin-explorer/wiki/bx-help) is available. BX can be used to query the blockchain via BS and to generate certificates for BS.
 
+# Builds, Platforms, Dependencies
+
 Q: What platforms are supported?
 > A: All Libbitcoin libraries and console applications are regularly tested on Windows, Linux and OSX.
 
@@ -25,6 +27,8 @@ Q: Are 32 bit platforms supported?
 Q: What are the build dependencies?
 > A: All libraries have a dependency on [secp256k1](https://github.com/bitcoin-core/secp256k1) and [Boost](http://www.boost.org/). The client-server libraries (protocol, client, explorer, server) also have a [libzmq](http://zeromq.org) dependency.
 
+# P2P Protocol
+
 Q: What Bitcoin peer-to-peer (P2P) network protocol level does the node operate at?
 > A: BS is built on BN, which in turn is built on the [libbitcoin-network](https://github.com/libbitcoin/libbitcoin-network) configurable protocol library. Version 3.0 is supports P2P protocols in the following range: [31402-70013]. The node supports all intervening levels and though simple configuration of these values can target a narrower range (always negotiating the highest level supported by a given peer).
 
@@ -35,7 +39,7 @@ Q: Why are bloom filters not supported?
 > A: The type library includes the serializable types so that a developer may add network support or perform other operations as desired. However there are significant flaws in the design of BIP37 and as such libbitcoin does not integrate it into the network layer. The feature is fundamentally client-server in nature, and as such constitutes a general denial of node service across the P2P network. Additionally, the filtering is non-private, exposing the client's wallet to each node that it connects. Finally, the client must trust the nodes to which it connects. Yet the P2P protocol must remain anonymous in order to remain public. These flaws have led to calls for secure links in the P2P network, which risks partitioning the network into public and private segments. The better solution to each of these problems is to move wallet queries to a dedicated, securable, trustable, client-server port. Libbitcoin provides that capability in the [client-server interface](Client-Server-Interface).
 
 Q: Is Tor supported?
-> A: Yes, BS can easily be set up as a hidden service and BX (and other clients) can query/post to the hidden service using its SOCKS5 proxy configuration. There are existing [community servers](https://github.com/libbitcoin/libbitcoin-server/wiki/Community-Servers) that can be used to privately post transactions and blocks to the Bitcoin P2P network.
+> A: Yes, BS can easily be set up as a hidden service and BX (and other clients) can query/post to the hidden service using its SOCKS5 proxy configuration. There are existing [community servers](https://github.com/libbitcoin/libbitcoin-server/wiki/Community-Servers) that can be used to privately post transactions and blocks to the Bitcoin P2P network. Tor over the P2P protocol is [very poor for privacy](https://arxiv.org/abs/1410.6079) and is not supported.
 
 Q: Will P2P encryption (BIP151) support be added?
 > A: No. This protocol change provides no material privacy or security benefit to the user. Encrypting connections to anonymous peers just shifts the threat vector. The argument that ad-hoc encryption will hinder the global persistent threat, or even an ISP, from monitoring the network is invalid. It is easier to become a peer on the network than to monitor wire communications. Furthermore the information carried on the network is both public and independently verifiable using consensus rules. Posting transactions to your own node is unsafe, with or without encryption to each peer. Bitcoin is not an anonymizing network. To post transactions to the network privately one should connect to a community server using an actual anonymizing network, such as Tor, over a secure client-server protocol.
