@@ -16,6 +16,7 @@
   * [How to Initialize](How-to-Initialize)
   * [How to Start and Stop](How-to-Start-and-Stop)
   * [Secure Server Setup](Secure-Server-Setup)
+  * [Filtered Clients Setup](Filtered-Clients-Setup)
   * [Restricted Clients Setup](Restricted-Clients-Setup)
 * **[Configuration Settings](Configuration-Settings)**
   * [Hosts Cache](Hosts-Cache)
