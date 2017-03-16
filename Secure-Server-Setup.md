@@ -18,3 +18,5 @@ $ bx cert-public "A6hgo]R8<48/xB3yfd5x]mt-a9u/*P^j$$K)SBR@"
 2!{^*kaa:gU]z2/Jy/4N5h2o=F[WE=2V0gi(Btqo
 ```
 The public key can be placed into the [bx configuration](https://github.com/libbitcoin/libbitcoin-explorer/wiki/Configuration-Settings) in the `server.server_public_key` setting. The bx `server.url` configuration setting port value will determine whether bx connects to the secure query endpoint or the public query endpoint.
+
+See also [restricted clients setup](Restricted-Clients-Setup).
