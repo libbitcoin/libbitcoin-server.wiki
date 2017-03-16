@@ -56,11 +56,11 @@ Q: What is the policy on support for forks?
 > A: It is currently the policy of the development team to implement support for forks that are active on the Bitcoin mainnet branch with the most work. This is primarily an issue of development priorities. This policy is likely to change as libbitcoin nodes start to make up a material portion of the economy and/or hash power, as it will become desirable to deploy forks well before they activate (i.e. in order for users to activate them).
 
 Q: What forks are implemented?
-> A: bip16, bip30, bip34, bip66, bip65, bip90
+> A: Libbitcoin implements bip16, bip30, bip34, bip66, bip65, bip90 and all are enabled by default.
 
 Q: Can forks be disabled?
-> A: Yes, any combination of implemented forks my be enabled via `[fork]` configuration settings.
+> A: Yes, any combination of implemented forks my be disabled via `[fork]` configuration settings.
 
 Q: Will the segregated witness (segwit soft fork) support be added?
-> A: If it appears that it will activate, support will be added.
+> A: If it appears that it will activate, support for segwit forks (and network protocol changes) will be added.
 
