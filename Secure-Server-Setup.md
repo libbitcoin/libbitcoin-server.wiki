@@ -1,6 +1,6 @@
 The bx [cert-new](https://github.com/libbitcoin/libbitcoin-explorer/wiki/bx-cert-new) and [cert-public](https://github.com/libbitcoin/libbitcoin-explorer/wiki/bx-cert-public) commands can be used to generate certificates. The certificates are presented as [Z85](https://rfc.zeromq.org/spec:32/Z85) encoded text strings. The public key certificate can be derived from its private key certificate.
 
-When a private key is configured the server automatically exposes secure endpoints for each service that is enabled. When a client connects using the server's public key the server's identity is confirmed to the client and the communication is encrypted.
+When a private key is configured the server automatically exposes secure endpoints for each service that is enabled. When a client connects using the server's public key the server's identity is confirmed to the client and the communication is encrypted. The server's unsecured endpoints can be disabled by setting `server.secure_only = true`.
 
 Generate the private key as follows:
 ```
