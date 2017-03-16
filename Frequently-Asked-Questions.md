@@ -13,14 +13,14 @@ Q: What is Bitcoin Explorer?
 Q: What platforms are supported?
 > A: All Libbitcoin libraries and console applications are regularly tested on Windows, Linux and OSX.
 
+Q: Are installers available?
+> A: Yes, all libraries include a configurable Linux/Unix/OSX script that downloads, builds and installs the target library and all dependencies (external dependencies as directed). The installer may be pointed at a `--prefix` directory in which case `sudo` is not required. There is no Windows install script (though detailed build instructions are available). For more information see [server](Build-BS), [node](https://github.com/libbitcoin/libbitcoin-node/wiki/Build-BN), [explorer](https://github.com/libbitcoin/libbitcoin-explorer/wiki/Build-BX).
+
+Q: Are pre-built binaries available?
+> A: Yes, each release is accompanied by binaries for each of the three console applications on each of the supported platforms (see: [server](Download-BS), [node](https://github.com/libbitcoin/libbitcoin-node/wiki/Download-BN), [explorer](https://github.com/libbitcoin/libbitcoin-explorer/wiki/Download-BX)). These binaries are portable, statically-linked, single file, native, signed executables that do not require elevated privilege. There is no installation process and the use of the binaries does not modify the platform apart from writing console standard output, blockchain files and log files. Deployment is as simple as copying the binary.
+
 Q: Are 32 bit platforms supported?
 > Yes, however we currently restrict complete builds of [libbitcoin-database](https://github.com/libbitcoin/libbitcoin-database) to 64 bit. This is necessary because of the use of memory-mapped file storage for the blockchain. Some 32 bit systems do not provide sufficient address space.
 
 Q: What are the build dependencies?
 > A: All libraries have a dependency on [secp256k1](https://github.com/bitcoin-core/secp256k1) and [Boost](http://www.boost.org/). The client-server libraries (protocol, client, explorer, server) also have a [libzmq](http://zeromq.org) dependency.
-
-Q: Are installers available?
-> A: Yes, all libraries include a configurable Linux/Unix/OSX `install.sh` script that downloads, builds and installs the target library and all dependencies (external dependencies as directed). The installer may be pointed at a `--prefix` directory in which case `sudo` is not required. There is no Windows install script.
-
-Q: Are pre-built binaries available?
-> A: Yes, each release is accompanied by binaries for each of the three console applications on each of the supported platforms (see: [server](Download-BS), [node](https://github.com/libbitcoin/libbitcoin-node/wiki/Download-BN), [explorer](https://github.com/libbitcoin/libbitcoin-explorer/wiki/Download-BX)). These binaries are portable, statically-linked, single file, native, signed executables that do not require elevated privilege. There is no installation process and the use of the binaries does not modify the platform apart from writing console standard output, blockchain files and log files. Deployment is as simple as copying the binary.
