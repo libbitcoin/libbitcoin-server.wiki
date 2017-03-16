@@ -64,3 +64,5 @@ Q: Can forks be independently disabled?
 Q: Will the segregated witness (segwit soft fork) support be added?
 > A: If it appears that it will [activate](https://blockchain.info/charts/bip-9-segwit), support for segwit forks (and network protocol changes) will be added.
 
+Q: Is the [libbitcoinconsensus](https://github.com/bitcoin/bitcoin/blob/master/libbitcoinconsensus.pc.in) script validation library integrated?
+> A: Yes, the [libbitcoin-consensus](https://github.com/libbitcoin/libbitcoin-consensus) library encapsulates the 33 files considered to be bitcoin script consensus-critical. This optional library is linked into [libbitcoin-blockchain](https://github.com/libbitcoin/libbitcoin-blockchain) builds by default. Use of the library can be enabled by setting `blockchain.use_libconsensus = true`. Otherwise native script consensus validation is used.
