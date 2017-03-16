@@ -1,4 +1,4 @@
-Access to a server's secure endpoints can be limited to specific clients. First configure the [secure server](Secure-Server-Setup) and ensure clients can access it.
+Access to a server's secure endpoints can be limited to specific clients. First configure the [secure server](Secure-Server-Setup) and ensure clients can access it. Access to a secure endpoint requires client configuration of the server's public key.
 
 When a server configures one or more client public keys, access to its secure endpoints is automatically restricted to those clients. Each client must then configure its own private key in order to access the secure endpoints.
 
