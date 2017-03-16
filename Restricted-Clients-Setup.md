@@ -16,7 +16,7 @@ Generate the corresponding public key for server configuration. The public key i
 $ bx cert-public "pNeb[Rdz=b4-ix/&02Q*W}d>f1}(0>eH7+wCkP2^"
 P0[f<Wq5@OQhK>6r=S-2LMj]9i%DnSMqieoKg30i
 ```
-To grant the client access to the secure server, the add the client's public key to the [bs configuration](Configuration-Settings) as follows:
+To grant access to the secure server, the add the client's public key to the [bs configuration](Configuration-Settings) as follows:
 ```ini
 [server]
 client_public_key = P0[f<Wq5@OQhK>6r=S-2LMj]9i%DnSMqieoKg30i
