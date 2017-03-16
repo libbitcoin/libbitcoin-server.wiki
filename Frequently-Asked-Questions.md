@@ -1,0 +1,11 @@
+Q: What is Libbitcoin?
+> A: Libbitcoin is a Bitcoin development toolkit in C++. Included with the toolkit are three console applications: Bitcoin Server (BS), Bitcoin Node (BN) and Bitcoin Explorer (BX).
+
+Q: What is Bitcoin Server?
+> A: BS is a Bitcoin full node and query server, built on Bitcoin Node. It is conceptually similar to [Electrum Server](https://github.com/spesmilo/electrum-server) except that its query interface is more generalized and it incorporates its own full node (in contrast to Electrum's use of Bitcoin Core). By default BS indexes every payment address (and stealth payment) in the entire blockchain. BS is a console application implemented as a thin command line and configuration settings wrapper around the [libbitcoin-server](https://github.com/libbitcoin/libbitcoin-server) development library. As such it provides developers with a complete implementation example.
+
+Q: What is Bitcoin Node?
+> A: BN is a Bitcoin full node, built on [libbitcoin-network](https://github.com/libbitcoin/libbitcoin-network) and [libbitcoin-blockchain](https://github.com/libbitcoin/libbitcoin-blockchain). It is conceptually similar to Bitcoin Core. BN is a console application implemented as a thin command line and configuration settings wrapper around the [libbitcoin-node](https://github.com/libbitcoin/libbitcoin-node) development library. As such it provides developers with a complete implementation example.
+
+Q: What is Bitcoin Explorer?
+> A: BX is a Bitcoin utility application, built on [libbitcoin-network](https://github.com/libbitcoin/libbitcoin-network) and [libbitcoin-client](https://github.com/libbitcoin/libbitcoin-client). It is conceptually similar to [Pybitcointools](https://github.com/vbuterin/pybitcointools), though with a much larger set of capbilities. BX is a console application implemented as a thin command line and configuration settings wrapper around the [libbitcoin-node](https://github.com/libbitcoin/libbitcoin-explorer) development library. As such it provides developers with complete implementation examples for each of its 80+ console commands. Extensive [online documentation](https://github.com/libbitcoin/libbitcoin-explorer/wiki) and integrated [command line help](https://github.com/libbitcoin/libbitcoin-explorer/wiki/bx-help) is available.
