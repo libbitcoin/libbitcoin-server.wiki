@@ -30,7 +30,7 @@ Q: What are the build dependencies?
 # P2P Network Protocol
 
 Q: What Bitcoin peer-to-peer (P2P) network protocol level does the node operate at?
-> A: BS is built on BN, which in turn is built on the [libbitcoin-network](https://github.com/libbitcoin/libbitcoin-network) configurable protocol library. Version 3.0 is supports P2P protocols in the following range: [31402-70013]. The node supports all intervening levels and though simple configuration of these values can target a narrower range (always negotiating the highest level supported by a given peer). **In other words Libbitcoin can simulate any protocol level.**
+> A: BS is built on BN, which in turn is built on the [libbitcoin-network](https://github.com/libbitcoin/libbitcoin-network) configurable protocol library. Version 3.0 is supports P2P protocols in the following range: [31402-70013]. The node supports all intervening levels and though simple configuration of these values can target a narrower range (always negotiating the highest level supported by a given peer).
 
 Q: Are there P2P features in the supported protocol levels that are not fully supported?
 > A: Obsolete messages are not supported (checkorder, reply, submitorder, alert), which has no impact on network operation. Bloom filter messages (filterload, filteradd, filterclear) are not handled, though these services are excluded by not setting the [NODE_BLOOM](https://github.com/bitcoin/bips/blob/master/bip-0111.mediawiki) service bit in the `version` message. The `addr` message is supported but response is limited to returning the node's configured address, on the first request. Because version3 does not implement transaction pool indexing there is no response to a `mempool` message.
@@ -50,6 +50,17 @@ Q: Will node identity (BIP150) support be added?
 Q: Will compact blocks (BIP152) support be added?
 > A: Yes, and the type library already includes the serializable types so that a developer may add network support or perform other operations as desired. This is primarily an issue of development priorities. Network operation is currently sufficient without compact blocks support, with the exception of mining. Libbitcoin is not a full mining stack until the next major release, so compact blocks support is deferred until then. At that point the maximum configurable protocol level will become `70014`.
 
-Q: Will the segregated witness (segwit soft fork) support be added?
+# Consensus
+
+Q: What is the policy on support for forks?
 > A: It is currently the policy of the development team to implement support for forks that are active on the Bitcoin mainnet branch with the most work. This is primarily an issue of development priorities. This policy is likely to change as libbitcoin nodes start to make up a material portion of the economy and/or hash power, as it will become desirable to deploy forks well before they activate (i.e. in order for users to activate them).
+
+Q: What forks are implemented?
+> A: bip16, bip30, bip34, bip66, bip65, bip90
+
+Q: Can forks be disabled?
+> A: Yes, any combination of implemented forks my be enabled via `[fork]` configuration settings.
+
+Q: Will the segregated witness (segwit soft fork) support be added?
+> A: If it appears that it will activate, support will be added.
 
