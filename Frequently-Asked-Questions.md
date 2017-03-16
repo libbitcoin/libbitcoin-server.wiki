@@ -9,3 +9,10 @@ Q: What is Bitcoin Node?
 
 Q: What is Bitcoin Explorer?
 > A: BX is a Bitcoin utility application, built on [libbitcoin](https://github.com/libbitcoin/libbitcoin) (system), [libbitcoin-network](https://github.com/libbitcoin/libbitcoin-network) and [libbitcoin-client](https://github.com/libbitcoin/libbitcoin-client). It is conceptually similar to [Pybitcointools](https://github.com/vbuterin/pybitcointools), though with a much larger set of capbilities. BX is a console application implemented as a thin command line and configuration settings wrapper around the [libbitcoin-node](https://github.com/libbitcoin/libbitcoin-explorer) development library. As such it provides developers with complete implementation examples for each of its 80+ console commands. Extensive [online documentation](https://github.com/libbitcoin/libbitcoin-explorer/wiki) and integrated [command line help](https://github.com/libbitcoin/libbitcoin-explorer/wiki/bx-help) is available. BX can be used to query the blockchain via BS and to generate certificates for BS.
+
+Q: What platforms are supported?
+> A: All Libbitcoin libraries and console applications are regularly tested on Windows, Linux and OSX.
+
+Q: Are 32 bit platforms supported?
+> Yes, however we currently restrict complete builds of [libbitcoin-database](https://github.com/libbitcoin/libbitcoin-database) to 64 bit. This is necessary because of the use of memory-mapped file storage for the blockchain. Some 32 bit systems do not provide sufficient address space for the blockchain.
+
