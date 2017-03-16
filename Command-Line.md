@@ -1,4 +1,4 @@
-BS uses Boost's [program_options](http://www.boost.org/doc/libs/1_55_0/doc/html/program_options/overview.html) library to bind command line parameters.
+BS uses libbitcoin's wrappers over Boost's [program_options](http://www.boost.org/doc/libs/1_55_0/doc/html/program_options/overview.html) library to bind command line parameters.
 ```sh
 $ bs --help
 ```
