@@ -21,3 +21,5 @@ To grant access to the secure server, add the client's public key to the [bs con
 [server]
 client_public_key = P0[f<Wq5@OQhK>6r=S-2LMj]9i%DnSMqieoKg30i
 ```
+
+See also [filtered clients setup](Filtered-Clients-Setup).
