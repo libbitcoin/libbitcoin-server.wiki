@@ -170,11 +170,17 @@ Q: How are orphan transactions handled?
 Q: How are unconfirmed transactions handled?
 > A: Libbitcoin maintains no in-memory pool of transactions. Unconfirmed transactions are those that are valid but not included by a block in the strong chain. Those with a sufficient fee level are placed into the transaction store and others are discarded. The set of unconfirmed transactions in the store is referred to as the transaction pool.
 
-Q: How is the transaction pool indexed for mining?
+Q: How is the transaction pool indexed?
 > A: The transaction pool is not indexed, which precludes non-empty response to a `mempool` request and generation of a non-empty block template (for mining). The transaction pool index is currently under development for a future release.
+
+Q: Does the server support queries for unconfirmed transactions?
+> A: Yes, the server can return any transaction in the store and provides confirmation height as applicable.
 
 Q: How are orphan blocks handled?
 > A: Libbitcoin maintains no block orphan pool. Orphan blocks, or more specifically blocks for which the node has no parent, are discarded upon receipt.
 
 Q: How are unconfirmed blocks handled?
 > A: Libbitcoin refers to blocks that are valid and connected to a weaker chain as unconfirmed, as they carry the same monetary weight as unconfirmed transactions. The node maintains an in-memory pool of unconfirmed blocks. With each confirmed block this block pool is pruned to the depth configured by the `blockchain.reorganization_limit` setting (256 by default, as this is the effective reorganization limit of common nodes). Elimination of the block pool is planned for a future release.
+
+Q: Does the server support queries for unconfirmed blocks?
+> A: No, unconfirmed blocks are not visible via the client-server interface. When the block pool is eliminated in a future release all blocks will be queryable, just as are transactions.
