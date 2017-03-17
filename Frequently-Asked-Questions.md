@@ -59,6 +59,12 @@ Q: Are requests or responses to peers throttled?
 Q: How many peer connections can the node maintain?
 > A: The number of inbound, outbound and manual peers is limited by configuration. There are no limits imposed by the implementation. Maintaining a large number of outbound peers may be harmful to the network. The default value (8) is recommended. However tests have successfully maintained concurrent connection to thousands of mainnet peers, with no material impact on block validation performance. [The address pool is not optimized for such operations, which can lead to a high level of connection churn in attempting to locate new nodes.]
 
+Q: Can one use a precomputed set of seed addresses in place of seeding?
+> A: Yes, simply replace the `hosts.cache` file with your own list of addresses.
+
+Q: How does one switch to testnet?
+> A: First edit the [configuration](https://github.com/libbitcoin/libbitcoin-server/wiki/Configuration-Settings) file for testnet and then [initialize](https://github.com/libbitcoin/libbitcoin-server/wiki/How-to-Initialize) the store. All other necessary values are documented in the sample configuration. Be sure to set `fork.easy_blocks = true` or block validation will fail.
+
 # Consensus
 
 Q: What is the policy on support for forks?
