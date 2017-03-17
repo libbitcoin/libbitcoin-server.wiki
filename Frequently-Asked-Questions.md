@@ -66,3 +66,35 @@ Q: Will the segregated witness (segwit soft fork) support be added?
 
 Q: Is the [libbitcoinconsensus](https://github.com/bitcoin/bitcoin/blob/master/libbitcoinconsensus.pc.in) script validation library integrated?
 > A: Yes, the [libbitcoin-consensus](https://github.com/libbitcoin/libbitcoin-consensus) library encapsulates the 33 files considered to be bitcoin script consensus-critical. This optional library is linked into BS/BN builds by default. Use of the library can be enabled by setting `blockchain.use_libconsensus = true`. Otherwise [native script](https://github.com/libbitcoin/libbitcoin/blob/master/include/bitcoin/bitcoin/impl/machine/interpreter.ipp) consensus validation is used.
+
+Q: Apart from testing, how are consensus rules verified?
+> A: It is a design goal of libbitcoin to make the code self-documenting. With a high level understanding of Bitcoin and C++ one can review the libbitcoin source code and easily identity each consensus rule. The implementation does not interleave chain queries with consensus checks. Queries are performed to populate the blockchain data necessary to validate a transaction or block, as the case may be, and validation is run as a function over all necessary data. So for example, contextual, non-script block validation appears as follows:
+
+```cpp
+code block::accept(const chain_state& state) const
+{
+    code ec;
+    const auto bip16 = state.is_enabled(rule_fork::bip16_rule);
+    const auto bip34 = state.is_enabled(rule_fork::bip34_rule);
+
+    if ((ec = header_.accept(state)))
+        return ec;
+
+    else if (state.is_under_checkpoint())
+        return error::success;
+
+    else if (!is_final(state.height()))
+        return error::non_final_transaction;
+
+    else if (bip34 && !is_valid_coinbase_script(state.height()))
+        return error::coinbase_height_mismatch;
+
+    else if (!is_valid_coinbase_claim(state.height()))
+        return error::coinbase_value_limit;
+
+    else if (signature_operations(bip16) > max_block_sigops)
+        return error::block_embedded_sigop_limit;
+
+    return accept_transactions(state);
+}
+```
