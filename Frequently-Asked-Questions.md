@@ -63,7 +63,7 @@ Q: Can one use a precomputed set of seed addresses in place of seeding?
 > A: Yes, simply replace the `hosts.cache` file with your own list of addresses.
 
 Q: How does one switch to testnet?
-> A: First edit the [configuration](https://github.com/libbitcoin/libbitcoin-server/wiki/Configuration-Settings) file for testnet and then [initialize](https://github.com/libbitcoin/libbitcoin-server/wiki/How-to-Initialize) the store. All other necessary values are documented in the sample configuration. Be sure to set `fork.easy_blocks = true` or block validation will fail.
+> A: First edit the [configuration](https://github.com/libbitcoin/libbitcoin-server/wiki/Configuration-Settings) file for testnet and then [initialize](https://github.com/libbitcoin/libbitcoin-server/wiki/How-to-Initialize) the store. All necessary values are documented in the sample configuration.
 
 # Consensus
 
