@@ -68,9 +68,23 @@ Q: Is the [libbitcoinconsensus](https://github.com/bitcoin/bitcoin/blob/master/l
 > A: Yes, the [libbitcoin-consensus](https://github.com/libbitcoin/libbitcoin-consensus) library encapsulates the 33 files considered to be bitcoin script consensus-critical. This optional library is linked into BS/BN builds by default. Use of the library can be enabled by setting `blockchain.use_libconsensus = true`. Otherwise [native script](https://github.com/libbitcoin/libbitcoin/blob/master/include/bitcoin/bitcoin/impl/machine/interpreter.ipp) consensus validation is used.
 
 Q: Apart from testing, how are consensus rules verified?
-> A: It is a design priority to produce self-documenting code. With a high level understanding of Bitcoin and C++ one can review the libbitcoin source code and easily identity each consensus rule. The implementation does not interleave chain queries with consensus checks. Queries are performed to populate the blockchain data necessary to validate a transaction or block, as the case may be, and then validation is run as a function. So for example, contextual, non-script block validation appears as follows:
+> A: It is a design priority to produce self-documenting code. With a high level understanding of Bitcoin and C++ one can review the libbitcoin source code and easily identity each consensus rule. The implementation does not interleave chain queries with consensus checks. Queries are performed to populate the blockchain data necessary to validate a transaction or block, as the case may be, and then validation is run as a function. So for example, contextual, non-script block validation appears essentially as follows:
 
 ```cpp
+code header::accept(const chain_state& state) const
+{
+    if (bits_ != state.work_required())
+        return error::incorrect_proof_of_work;
+
+    else if (version_ < state.minimum_version())
+        return error::old_version_block;
+
+    else if (timestamp_ <= state.median_time_past())
+        return error::timestamp_too_early;
+
+    return error::success;
+}
+
 code block::accept(const chain_state& state) const
 {
     code ec;
@@ -79,9 +93,6 @@ code block::accept(const chain_state& state) const
 
     if ((ec = header_.accept(state)))
         return ec;
-
-    else if (state.is_under_checkpoint())
-        return error::success;
 
     else if (!is_final(state.height()))
         return error::non_final_transaction;
@@ -92,9 +103,36 @@ code block::accept(const chain_state& state) const
     else if (!is_valid_coinbase_claim(state.height()))
         return error::coinbase_value_limit;
 
-    else if (signature_operations(bip16) > max_block_sigops))
+    else if (signature_operations(bip16) > max_block_sigops)
         return error::block_embedded_sigop_limit;
 
     return accept_transactions(state);
+}
+
+code transaction::accept(const chain_state& state) const
+{
+    const auto bip16 = state.is_enabled(rule_fork::bip16_rule);
+    const auto bip30 = state.is_enabled(rule_fork::bip30_rule);
+    const auto duplicates = state.is_enabled(rule_fork::allow_collisions);
+
+    if (!duplicates && bip30 && validation.duplicate)
+        return error::unspent_duplicate;
+
+    else if (is_missing_previous_outputs())
+        return error::missing_previous_output;
+
+    else if (is_double_spend())
+        return error::double_spend;
+
+    else if (is_immature(state.height()))
+        return error::coinbase_maturity;
+
+    else if (is_overspent())
+        return error::spend_exceeds_value;
+
+    else if (signature_operations(bip16) > max_block_sigops)
+        return error::transaction_embedded_sigop_limit;
+
+    return error::success;
 }
 ```
