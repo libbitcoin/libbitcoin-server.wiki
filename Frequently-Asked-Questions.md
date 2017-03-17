@@ -163,7 +163,7 @@ Q: Do paging costs get excessive on low RAM systems?
 > A: Paging costs are inversely related to the amount of available RAM, and for very low RAM systems this can result in thrashing. To remain proportional for such systems the store implements caching for items that are very likely to be requested in the near term. This trades a smaller amounts of RAM for significantly reduced paging on such systems. With higher RAM systems caching is counterproductive as the uncached implementation outperforms the cached.
 
 Q: How is store cache primed?
-> A: cache priming occurs automatically as part of node operation. Cache is not independently stored to disk and is not primed from the store at startup. Therefore node performance may improve the longer the node operates. However cache is generally optimal after just a few blocks have been received.
+> A: Cache priming occurs automatically as part of node operation. Cache is not independently stored to disk and is not primed from the store at startup. Therefore node performance may improve the longer the node operates. However cache is generally optimal after just a few blocks have been received.
 
 Q: How is the growth of the unspent output (UTXO) store managed?
 > A: There is no store of unspent outputs, as transactions natively contain all spends and outputs. Each output in a transaction is updated with the spender height, which allows for determination of an output having been spent relative to another block at any height.
@@ -172,7 +172,10 @@ Q: Are there trade-offs in using the custom store?
 > A: Yes, as with most design decisions. The store is not [journaled](https://en.wikipedia.org/wiki/Transaction_log). As such any failure during a write is treated as store corruption, requiring a regeneration of the store. This is considered an acceptable trade-off given the significant benefits achieved in light of the fact that the store is entirely a cache of public data. Additionally, once the blockchain has been validated regeneration can be performed very rapidly either through backup restoration and/or though reliance on previously-validated points in the chain.
 
 Q: What sort of failure will corrupt the store?
-> A: A process termination or disk fault detected by the operating system, during a write, will corrupt the store. These faults are reliably detected by the node upon restart, preventing operation with a corrupt store. Otherwise a fault must result from a code error that does not terminate the process or an undetected platform fault. These faults are not detected by the node and will produce undefined behavior. However this situation is not unique to the custom store.
+> A: Process termination or disk fault detected by the operating system, during a write, will corrupt the store. These faults are reliably detected by the node upon restart, preventing operation with a corrupt store. Otherwise a fault must result from a code error that does not terminate the process or an undetected platform fault. These faults are not detected by the node and will produce undefined behavior. However this situation is not unique to the custom store.
+
+Q: How is store corruption detected?
+> A: The store signals the start of a transactional commit using an empty file named `flush_lock`. The file is cleared when the write is flushed to disk. Therefore if the process is running the presence of the file indicates an unflushed write. If the node detects the file at startup it assumes that the preceding write was not flushed and fails to start the blockchain. In this case the blockchain **must** be deleted and a new one initialized before starting the node. Deleting the `flush_lock` file and starting with a corrupt store will produce undefined behavior (including seemingly proper operation for some arbitrary period of time).
 
 # Transaction and Block Pools
 
