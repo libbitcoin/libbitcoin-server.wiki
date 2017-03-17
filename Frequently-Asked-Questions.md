@@ -188,6 +188,15 @@ Q: How are orphan transactions handled?
 Q: How are unconfirmed transactions handled?
 > A: Libbitcoin maintains no in-memory pool of transactions. Unconfirmed transactions are those that are valid but not included by a block in the strong chain. Those with a sufficient fee level are placed into the transaction store and others are discarded. The set of unconfirmed transactions in the store is referred to as the transaction pool.
 
+Q: How is the transaction pool size controlled?
+> A: The size of the transaction pool is controlled by configuration of `node.minimum_byte_fee_satoshis`. This defaults to 10 (satoshi/byte) and can be set to any floating point value greater than or equal to 0. Configuration of free transactions opens the node to a cost-free attack on disk space and is therefore not recommended.
+
+Q: When are transactions purged from the store?
+> A: The store does not purge transactions. Generally speaking the store is append-only, which creates an important performance advantage. This is consistent with Bitcoin's design in that data never becomes irrelevant. Even an unconfirmed transaction in conflict with a confirmed transaction can be confirmed through a reorganization. All valid transactions can be mined at any time. Since transaction storage is the same for confirmed and unconfirmed transactions, there is no movement of the transaction in the store as these changes occur. This means that a new block can be validated without re-validating or re-storing any of its transactions. In typical operation with the default byte fee of 10 satoshi (and no soft fork transition) there is nothing to do except validate the block header, coinbase and summary transaction bytes, sigops and fees. Additionally, since most valid transactions do eventually get mined, disk storage is not materially impacted.
+
+Q: Is "replace by fee" supported?
+> A: 
+
 Q: How is the transaction pool indexed?
 > A: The transaction pool is not indexed, which precludes non-empty response to a `mempool` request and generation of a non-empty block template (for mining). The transaction pool index is currently under development for a future release.
 
@@ -206,4 +215,4 @@ Q: Does the server support queries for unconfirmed blocks?
 # Performance
 
 Q: What factors impact block validation speed?
-> A: There are a number of factors, including the content of the block, size of the blockchain, cache priming, transaction pool depth, network load, compiler optimizations, operating system, and hardware resources.
+> A: There are a number of factors, including the content of the block, size of the blockchain, transaction pool relevance, cache priming, network load, compiler optimizations, operating system, and hardware resources.
