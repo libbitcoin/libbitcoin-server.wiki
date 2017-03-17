@@ -57,7 +57,7 @@ Q: Are requests or responses to peers throttled?
 > A: No, there is no way for a node to know the capacity of an independent peer. Peers are expected to manage their own resources. For example there is no estimation of "blocks in flight", the node may request 50,000 blocks of a peer or send it 50,000 requested blocks without delay.
 
 Q: How many peer connections can the node maintain?
-> A: The number of inbound, outbound and manual peers is limited by configuration. There are no limits imposed by the implementation. Maintaining a large number of outbound peers may be harmful to the network. The default value (8) is recommended. However tests have successfully maintained concurrent connection to thousands of mainnet peers. [The address pool is not optimized for such operations, which can lead to a high level of connection churn in attempting to locate new nodes.]
+> A: The number of inbound, outbound and manual peers is limited by configuration. There are no limits imposed by the implementation. Maintaining a large number of outbound peers may be harmful to the network. The default value (8) is recommended. However tests have successfully maintained concurrent connection to thousands of mainnet peers, with no material impact on block validation performance. [The address pool is not optimized for such operations, which can lead to a high level of connection churn in attempting to locate new nodes.]
 
 # Consensus
 
@@ -206,6 +206,4 @@ Q: Does the server support queries for unconfirmed blocks?
 # Performance
 
 Q: What factors impact block validation speed?
-> A: There are a number of factors, including the content of the block, size of the blockchain, cache and transaction pool priming, compiler optimizations, operating system, hardware resources,
-
-Q: 
+> A: There are a number of factors, including the content of the block, size of the blockchain, cache priming, transaction pool depth, network load, compiler optimizations, operating system, and hardware resources.
