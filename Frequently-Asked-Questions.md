@@ -145,4 +145,4 @@ Q: Why use a custom database?
 > A: Performance is the primary reason. However the implementation also improves scalability and reliability, and minimizes external dependencies.
 
 Q: How does the custom database improve performance.
-> A: There are several important factors...
+> A: By storing block, transaction and address records in hash tables we achieve [constant time](https://en.wikipedia.org/wiki/Time_complexity#Constant_time) retrieval for each. Because [memory-mapped files](https://en.wikipedia.org/wiki/Memory-mapped_file) utilize highly optimized operating system [virtual memory](https://en.wikipedia.org/wiki/Virtual_memory) services we achieve efficient I/O on all platforms with minimal effort. Custom storage allows us to utilize sequence locking to avoid ever blocking the writer. This is ideal for Bitcoin as writes are infrequent and yet must proceed without delay, while reads are frequent and yet may be delayed for writes.
