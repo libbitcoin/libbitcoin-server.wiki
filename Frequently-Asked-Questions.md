@@ -156,6 +156,9 @@ Q: How does the custom database improve performance.
 Q: How does the custom database improve scalability?
 > A: A common definition of [scalability](https://en.wikipedia.org/wiki/Scalability) is a system, "whose performance improves after adding hardware, proportionally to the capacity added." The hash table structure provides constant time retrieval but [paging](https://en.wikipedia.org/wiki/Paging) costs are higher with less RAM. With sufficient RAM to hold the entire file paging costs are largely eliminated. As such the store scales very well in proportion to available RAM. 
 
+Q: How does the custom database improve reliability?
+> A: External dependencies are extremely difficult to validate, and a general purpose database is a very complex system. Placing such complex external code in a [consensus-critical path](https://github.com/bitcoin/bips/blob/master/bip-0050.mediawiki#root-cause) should be avoided. The custom store is very simple due to the access patterns of a blockchain.
+
 Q: Do paging costs get excessive on low RAM systems?
 > A: Paging costs are inversely related to the amount of available RAM, and for very low RAM systems this can result in thrashing. To remain proportional for such systems the store implements caching for items that are very likely to be requested in the near term. This trades a smaller amounts of RAM for significantly reduced paging on such systems. With higher RAM systems caching is counterproductive as the uncached implementation outperforms the cached.
 
