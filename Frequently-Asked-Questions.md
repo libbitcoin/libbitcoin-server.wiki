@@ -135,3 +135,14 @@ code transaction::accept(const chain_state& state) const
     return error::success;
 }
 ```
+
+# Blockchain Storage
+
+Q: What type of database is used to store the blockchain?
+> A: The database is implemented by [libbitcoin-database](https://github.com/libbitcoin/libbitcoin-database). The implementation is custom built for blockchain storage, utilizing operating system [memory-mapped file](https://en.wikipedia.org/wiki/Memory-mapped_file) capabilities.
+
+Q: Why use a custom database?
+> A: Performance is the primary reason. However the implementation also minimizes external dependencies and improves reliability.
+
+Q: How does the custom database improve performance.
+> A: There are several important factors...
