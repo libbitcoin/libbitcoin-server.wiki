@@ -143,3 +143,9 @@ Q: Why use a custom database?
 
 Q: How does the custom database improve performance.
 > A: By storing block, transaction and address records in hash tables [constant time](https://en.wikipedia.org/wiki/Time_complexity#Constant_time) retrieval is achieved for each. Because [memory-mapped files](https://en.wikipedia.org/wiki/Memory-mapped_file) utilize highly-optimized operating system [virtual memory](https://en.wikipedia.org/wiki/Virtual_memory) services, efficient I/O is achieved on all platforms with minimal effort. Custom storage enables use of [sequential locking](https://en.wikipedia.org/wiki/Seqlock) to avoid ever blocking the writer. This is ideal for a blockchain server as writes are infrequent and yet must proceed without delay, while reads can be frequent and yet may be delayed for writes. Finally, the custom database enables parallel block writes during periods of parallel block download.
+
+Q: How does the custom database improve scalability?
+> A: A common definition of [scalability](https://en.wikipedia.org/wiki/Scalability) is a system, "whose performance improves after adding hardware, proportionally to the capacity added." The hash table structure provides constant time retrieval but [paging](https://en.wikipedia.org/wiki/Paging) costs are higher with less RAM. With sufficient RAM to hold the entire file paging costs are largely eliminated. As such the store scales very well in proportion to available RAM. 
+
+Q: Do paging costs get excessive on low RAM systems?
+> A: Paging costs are inversely related to the amount of available RAM, and for very low RAM systems this can result in thrashing. To remain proportional for such systems the store implements caching for items that are very likely to be requested in the near term. This trades a smaller amounts of RAM for significantly reduced paging on such systems. With higher RAM systems caching is counterproductive as the uncached implementation outperforms the cached.
