@@ -129,9 +129,6 @@ code transaction::accept(const chain_state& state) const
     else if (is_overspent())
         return error::spend_exceeds_value;
 
-    else if (signature_operations(bip16) > max_block_sigops)
-        return error::transaction_embedded_sigop_limit;
-
     return error::success;
 }
 ```
