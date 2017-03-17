@@ -202,3 +202,10 @@ Q: How are unconfirmed blocks handled?
 
 Q: Does the server support queries for unconfirmed blocks?
 > A: No, unconfirmed blocks are not visible via the client-server interface. When the block pool is eliminated in a future release all blocks will be queryable, just as are transactions.
+
+# Performance
+
+Q: What factors impact block validation speed?
+> A: There are a number of factors, including the content of the block, size of the blockchain, cache and transaction pool priming, compiler optimizations, operating system, hardware resources,
+
+Q: 
