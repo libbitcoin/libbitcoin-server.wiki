@@ -5,7 +5,6 @@
 * **[Client Server Interface](Client-Server-Interface)**
 * **[Frequently Asked Questions](Frequently-Asked-Questions)**
 * **General Information**
-  * [Design Overview](Design-Overview)
   * [Command Line](Command-Line)
   * [Hardware](Hardware)
   * [Version History](Version-History)
