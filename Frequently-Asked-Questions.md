@@ -180,6 +180,16 @@ Q: How is store corruption detected?
 Q: Is it possible for the store to withstand hard shutdowns?
 > A: Yes. A controlled shutdown arises from either a `control-c` at the console or an operating system `kill` signal. If the process is allowed to terminate on its own following such a signal the store is valid. Otherwise, such as termination due to removal of power from the machine, the store may be corrupted. However if writes are flushed to disk at the time, the store remains valid. Write flushing is enabled via configuration of the `database.flush_writes` setting. Writes are extremely fast and infrequent, so as long as each write is flushed to disk the chance of a corruption is limited. However the cumulative effect of write flushing can significantly slow initial block download and may result in a transaction backlog on slower machines, so its use is a trade-off.
 
+Q: Can the store hash tables be tuned?
+> A: Yes. [Hash tables](https://en.wikipedia.org/wiki/Hash_table) achieve the best performance when collision rates are low. It is possible to adjust the number of hash table buckets using the following configuration settings. These values **must not be changed** after intializing the store.
+```ini
+[database]
+block_table_buckets = 650000
+transaction_table_buckets = 110000000
+spend_table_buckets = 250000000
+history_table_buckets = 107000000
+```
+
 # Transaction and Block Pools
 
 Q: How are orphan transactions handled?
