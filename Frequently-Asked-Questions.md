@@ -68,7 +68,7 @@ Q: Is the [libbitcoinconsensus](https://github.com/bitcoin/bitcoin/blob/master/l
 > A: Yes, the [libbitcoin-consensus](https://github.com/libbitcoin/libbitcoin-consensus) library encapsulates the 33 files considered to be bitcoin script consensus-critical. This optional library is linked into BS/BN builds by default. Use of the library can be enabled by setting `blockchain.use_libconsensus = true`. Otherwise [native script](https://github.com/libbitcoin/libbitcoin/blob/master/include/bitcoin/bitcoin/impl/machine/interpreter.ipp) consensus validation is used.
 
 Q: Apart from testing, how are consensus rules verified?
-> A: It is a design priority to produce self-documenting code. With a high level understanding of Bitcoin and C++ one can review the libbitcoin source code and easily identity each consensus rule. The implementation does not interleave chain queries with consensus checks. Queries are performed to populate the blockchain data necessary to validate a transaction or block, as the case may be, and validation is run as a function over all necessary data. So for example, contextual, non-script block validation appears as follows:
+> A: It is a design priority to produce self-documenting code. With a high level understanding of Bitcoin and C++ one can review the libbitcoin source code and easily identity each consensus rule. The implementation does not interleave chain queries with consensus checks. Queries are performed to populate the blockchain data necessary to validate a transaction or block, as the case may be, and then validation is run as a function. So for example, contextual, non-script block validation appears as follows:
 
 ```cpp
 code block::accept(const chain_state& state) const
