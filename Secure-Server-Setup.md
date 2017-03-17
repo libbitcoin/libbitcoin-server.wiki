@@ -8,7 +8,7 @@ $ bx cert-new
 A6hgo]R8<48/xB3yfd5x]mt-a9u/*P^j$$K)SBR@
 ```
 Keep the private key secret and replace if it is ever compromised. To enable client-server encryption and server identity, add the private key to the [bs configuration](Configuration-Settings) as follows:
-```
+```ini
 [server]
 server_private_key = A6hgo]R8<48/xB3yfd5x]mt-a9u/*P^j$$K)SBR@
 ```
