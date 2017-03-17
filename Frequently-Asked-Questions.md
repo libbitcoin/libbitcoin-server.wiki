@@ -155,3 +155,26 @@ Q: How does the custom database improve scalability?
 
 Q: Do paging costs get excessive on low RAM systems?
 > A: Paging costs are inversely related to the amount of available RAM, and for very low RAM systems this can result in thrashing. To remain proportional for such systems the store implements caching for items that are very likely to be requested in the near term. This trades a smaller amounts of RAM for significantly reduced paging on such systems. With higher RAM systems caching is counterproductive as the uncached implementation outperforms the cached.
+
+Q: How is store cache primed?
+> A: cache priming occurs automatically as part of node operation. Cache is not independently stored to disk and is not primed from the store at startup. Therefore node performance may improve the longer the node operates. However cache is generally optimal after just a few blocks have been received.
+
+Q: How is the growth of the unspent output (UTXO) store managed?
+> A: There is no store of unspent outputs, as transactions natively contain all spends and outputs. Each output in a transaction is updated with the spender height, which allows for determination of an output having been spent relative to another block at any height.
+
+# Transaction and Block Pools
+
+Q: How are orphan transactions handled?
+> A: Libbitcoin maintains no transaction orphan pool. Orphan transactions, or more specifically transactions for which the node is missing outputs, are discarded upon receipt. Subsequently a request is made to the peer that provided the transaction to provide transactions for all missing outputs. This helps expand the set of unconfirmed transactions.
+
+Q: How are unconfirmed transactions handled?
+> A: Libbitcoin maintains no in-memory pool of transactions. Unconfirmed transactions are those that are valid but not included by a block in the strong chain. Those with a sufficient fee level are placed into the transaction store and others are discarded. The set of unconfirmed transactions in the store is referred to as the transaction pool.
+
+Q: How is the transaction pool indexed for mining?
+> A: The transaction pool is not indexed, which precludes non-empty response to a `mempool` request and generation of a non-empty block template (for mining). The transaction pool index is currently under development for a future release.
+
+Q: How are orphan blocks handled?
+> A: Libbitcoin maintains no block orphan pool. Orphan blocks, or more specifically blocks for which the node has no parent, are discarded upon receipt.
+
+Q: How are unconfirmed blocks handled?
+> A: Libbitcoin refers to blocks that are valid and connected to a weaker chain as unconfirmed, as they carry the same monetary weight as unconfirmed transactions. Libbitcoin maintains an in-memory pool of unconfirmed blocks. With each confirmed block this block pool 
