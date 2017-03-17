@@ -92,7 +92,7 @@ code block::accept(const chain_state& state) const
     else if (!is_valid_coinbase_claim(state.height()))
         return error::coinbase_value_limit;
 
-    else if (signature_operations(bip16) > max_block_sigops)
+    else if (signature_operations(bip16) > max_block_sigops))
         return error::block_embedded_sigop_limit;
 
     return accept_transactions(state);
