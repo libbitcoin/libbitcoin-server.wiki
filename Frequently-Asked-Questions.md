@@ -42,7 +42,7 @@
 > A: Yes, there is a heartbeat endpoint.
 
 #### Q: Can access be restricted to specific clients?
-> A: Yes, either by [IP address](https://github.com/libbitcoin/libbitcoin-server/wiki/Filtered-Clients-Setup) or using [curve certificates](https://github.com/libbitcoin/libbitcoin-server/wiki/Restricted-Clients-Setup).
+> A: Yes, either by [IP address](https://github.com/libbitcoin/libbitcoin-server/wiki/Filtered-Clients-Setup) and/or using [curve certificates](https://github.com/libbitcoin/libbitcoin-server/wiki/Restricted-Clients-Setup).
 
 #### Q: Can a client query for payment address history?
 > A: Yes, a complete set of inputs and outputs are returned to the caller.
