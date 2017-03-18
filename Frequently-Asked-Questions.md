@@ -27,6 +27,32 @@ Q: Are 32 bit platforms supported?
 Q: What are the build dependencies?
 > A: All libraries have a dependency on [secp256k1](https://github.com/bitcoin-core/secp256k1) and [Boost](http://www.boost.org/). The client-server libraries (protocol, client, explorer, server) also have a [libzmq](http://zeromq.org) dependency.
 
+# Client-Server Interface
+
+Q: What is the client-server interface?
+> A: The [client-server interface](https://github.com/libbitcoin/libbitcoin-server/wiki/Client-Server-Interface) is a set of endpoints at which a client can obtain blockchain information from the server. It is similar in concept to the [JSON RPC interface](https://en.bitcoin.it/wiki/API_reference_(JSON-RPC)) except that it is secure, scalable, and fast. There are four public endpoints and four secure endpoints, depending on configuration.
+
+Q: What is the networking framework?
+> A: [ZeroMQ](http://zeromq.org) and [CurveZMQ](http://curvezmq.org) for security (an implementation of [CurveCP/NaCl](http://hintjens.com/blog:34)).
+
+Q: Can a client query for payment address history?
+> A: Yes, a complete set of inputs and outputs are returned to the caller.
+
+Q: Can queries be limited in height so that only new data is returned.
+> A: Yes, for queries with potentially large result sets.
+
+Q: Is paging supported?
+> A: No. Large queries may require extending a client's timeout value.
+
+Q: Can a client receive broadcast block and transaction notifications?
+> A: Yes, there is a independent endpoint for each. Each block confirmed in the strong chain is broadcast and each valid transaction is broadcast when it is first seen as unconfirmed and again if confirmed in a strong chain block.
+
+Q: Can a client register for address notifications?
+> A: Yes, using the query endpoint a client may subscribe to notifications of all inputs and outputs that affect a given payment address as transactions and blocks arrive at the node.
+
+Q: Is stealth supported?
+> A: Yes, all transactions are mined for stealth metadata. Stealth queries and prefix notifications are both supported.
+
 # P2P Network Protocol
 
 Q: What Bitcoin peer-to-peer (P2P) network protocol level does the node operate at?
