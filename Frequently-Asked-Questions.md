@@ -38,6 +38,12 @@ Q: How is the transport layer implemented?
 Q: How does a client connect to the server?
 > A: There are a large number of [ZeroMQ language bindings](http://zeromq.org/bindings:_start) as well as the [libbitcoin-client](https://github.com/libbitcoin/libbitcoin-client) which is used by BX.
 
+Q: Can a client subscribe to server status?
+> A: Yes, there is a heartbeat endpoint.
+
+Q: Can access be restricted to specific clients?
+> A: Yes, either by [IP address](https://github.com/libbitcoin/libbitcoin-server/wiki/Filtered-Clients-Setup) or using [curve certificates](https://github.com/libbitcoin/libbitcoin-server/wiki/Restricted-Clients-Setup).
+
 Q: Can a client query for payment address history?
 > A: Yes, a complete set of inputs and outputs are returned to the caller.
 
@@ -55,6 +61,9 @@ Q: Can a client register for address notifications?
 
 Q: Is stealth supported?
 > A: Yes, all transactions are mined for stealth metadata. Stealth queries and prefix notifications are both supported.
+
+Q: Are there community servers?
+> A: Yes, see the [current list](https://github.com/libbitcoin/libbitcoin-server/wiki/Community-Servers) of servers.
 
 # P2P Network Protocol
 
