@@ -1,4 +1,4 @@
-The following node settings are implemented in the [libbitcoin-node](https://github.com/libbitcoin/libbitcoin-blockchain) and exposed in both Bitcoin Node (BN) and Bitcoin Server (BS).
+The following node settings are implemented in the [libbitcoin-node](https://github.com/libbitcoin/libbitcoin-node) and exposed in both Bitcoin Node (BN) and Bitcoin Server (BS).
 ```ini
 [node]
 # The time period for block polling after initial block download, defaults to 1 (0 disables).
