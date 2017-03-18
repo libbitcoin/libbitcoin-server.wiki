@@ -5,8 +5,8 @@
 * **[Client Server Interface](Client-Server-Interface)**
 * **[Frequently Asked Questions](Frequently-Asked-Questions)**
 * **General Information**
-  * [Command Line](Command-Line)
   * [Hardware](Hardware)
+  * [Command Line](Command-Line)
   * [Version History](Version-History)
   * [Message Structure](Message-Structure)
   * [Community Servers](Community-Servers)
