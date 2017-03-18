@@ -1,5 +1,62 @@
-The `network.hosts_file` [configuration setting](Configuration-Settings) controls the path to a cached set of peer IP addresses. An in-memory host pool is created at startup from the cache.
-
-If the cache is empty or not found the host pool will initialize from configured seed nodes. Seeding can be bypassed by populating the hosts file with any number of addresses before startup.
-
-The host pool is periodically updated using peer information and not written until service shutdown. The capacity of the host pool can be configured using the `network.host_pool_capacity` configuration setting.
+The following networking settings are implemented in the [libbitcoin-network](https://github.com/libbitcoin/libbitcoin-network) and exposed in both Bitcoin Node (BN) and Bitcoin Server (BS).
+```ini
+[network]
+# The minimum number of threads in the network threadpool, defaults to 0 (physical cores).
+threads = 0
+# The maximum network protocol version, defaults to 70013.
+protocol_maximum = 70013
+# The minimum network protocol version, defaults to 31402.
+protocol_minimum = 31402
+# The services exposed by network connections, defaults to 1 (full node).
+services = 1
+# The magic number for message headers, defaults to 3652501241 (use 118034699 for testnet).
+identifier = 3652501241
+# Validate the checksum of network messages, defaults to false.
+validate_checksum = false
+# The port for incoming connections, defaults to 8333 (use 18333 for testnet).
+inbound_port = 8333
+# The target number of incoming network connections, defaults to 8.
+inbound_connections = 8
+# The target number of outgoing network connections, defaults to 8.
+outbound_connections = 8
+# The attempt limit for manual connection establishment, defaults to 0 (forever).
+manual_attempt_limit = 0
+# The number of concurrent attempts to establish one connection, defaults to 5.
+connect_batch_size = 5
+# The time limit for connection establishment, defaults to 5.
+connect_timeout_seconds = 5
+# The time limit to complete the connection handshake, defaults to 30.
+channel_handshake_seconds = 30
+# The time between ping messages, defaults to 5.
+channel_heartbeat_minutes = 5
+# The inactivity time limit for any connection, defaults to 30.
+channel_inactivity_minutes = 30
+# The age limit for any connection, defaults to 1440.
+channel_expiration_minutes = 1440
+# The time limit for obtaining seed addresses, defaults to 30.
+channel_germination_seconds = 30
+# The maximum number of peer hosts in the pool, defaults to 1000.
+host_pool_capacity = 1000
+# The peer hosts cache file path, defaults to 'hosts.cache'.
+hosts_file = hosts.cache
+# The advertised public address of this node, defaults to none.
+self = 0.0.0.0:0
+# IP address to disallow as a peer, multiple entries allowed.
+#blacklist = 127.0.0.1
+# A persistent peer node, multiple entries allowed.
+#peer = mainnet.libbitcoin.net:8333
+#peer = testnet.libbitcoin.net:8333
+# A seed node for initializing the host pool, multiple entries allowed, defaults shown.
+seed = seed.bitcoin.sipa.be:8333
+seed = dnsseed.bluematt.me:8333
+seed = dnsseed.bitcoin.dashjr.org:8333
+seed = seed.bitcoinstats.com:8333
+seed = seed.bitcoin.jonasschnelli.ch:8333
+seed = seed.voskuil.org:8333
+# Testnet seed nodes.
+#seed = testnet-seed.bitcoin.jonasschnelli.ch:18333
+#seed = seed.tbtc.petertodd.org:18333
+#seed = testnet-seed.bluematt.me:18333
+#seed = testnet-seed.bitcoin.schildbach.de:18333
+#seed = testnet-seed.voskuil.org:18333
+```
