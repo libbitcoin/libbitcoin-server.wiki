@@ -1,3 +1,18 @@
-BS uses [memory-mapped files](https://en.wikipedia.org/wiki/Memory-mapped_file) to achieve high performance disk I/O. This works with traditional hard disk drives ([HDD](https://en.wikipedia.org/wiki/Hard_disk_drive)) but is optimal for solid state drives ([SSD](https://en.wikipedia.org/wiki/Solid-state_drive)). Typically when designing for HDD one must consider aspects of the physical drive in order to achieve high performance.
+#### Storage Device
+BS uses [memory-mapped files](https://en.wikipedia.org/wiki/Memory-mapped_file) to achieve high performance disk I/O. This works with a hard disk drive ([HDD](https://en.wikipedia.org/wiki/Hard_disk_drive)) but is optimized for a solid state drive ([SSD](https://en.wikipedia.org/wiki/Solid-state_drive)), which is highly recommended.
 
-BS makes no attempt to optimize for HDD, as it was designed for use with SSD. As such it is highly recommended that the blockchain (at least) be stored on a SSD. The blockchain and address index database files for mainnet consume approximately 240GB of disk space when the process is closed (as of March 2017). Room must be allowed for expansion based on configuration.
+#### Storage Space
+As of March 2017 the mainnet blockchain requires 115 GB of disk space and full address indexing in the server requires an additional 125 GB.
+
+Space must must also be allowed for expansion while running, based on the configuration setting `file_growth_rate`. The configured growth rate can be reduced as the files get larger. So for example a fully indexed store of 240 GB configured with a 4% growth rate would require 250 GB. The store should not be allowed to hit the space limit as an expansion attempt will cause process termination with store corruption.
+
+Log files require additional storage space. Growth can be rapid with verbose logging enabled. Logs should be stored on an SSD and may be rotated to other storage after reaching a configured size.
+
+#### Memory
+A significant amount of testing has been performed at 8 GB RAM on all supported operating systems, with good results. Best performance is achieved with RAM sufficient to store the entire database, as paging costs approach zero. At 8 GB RAM configuring `database.cache_capacity = 10000` is recommended. At 128 GB RAM or more a cache capacity of zero is optimal.
+
+#### Processors
+A significant amount of testing has been performed with 4 cores on all supported operating systems, with good results. The node is designed to fully utilize all cores to the extent possible. The number of cores can have a significant impact on block and transaction validation performance. Excellent performance is achieved with 16 cores, while best performance is typically achieved in the neighborhood of 32 cores, although with certain blocks we have seen 64 cores fully utilized.
+
+#### Bandwidth
+With a high end machine bandwidth will become the limiting factor in performance of initial block download. A gigabit connection should be able to download the blockchain in 15 minutes once parallel initial block download is enabled.
