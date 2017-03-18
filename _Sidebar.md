@@ -18,8 +18,8 @@
   * [Filtered Clients Setup](Filtered-Clients-Setup)
   * [Restricted Clients Setup](Restricted-Clients-Setup)
 * **[Configuration Settings](Configuration-Settings)**
-  * [Log](Log-Files)
-  * [Network](Hosts-Cache)
+  * [Log](Log-Settings)
+  * [Network](Network-Settings)
   * [Database](Database-Settings)
   * [Blockchain](Blockchain-Settings)
   * [Fork](Fork-Settings)
