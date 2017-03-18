@@ -283,5 +283,14 @@ Q: Does a heavy server query load slow down block validation?
 Q: Are queries impacted by block acceptance?
 > A: Yes, but not noticeably. Reads are not blocked for writes, but reads are invalidated (and re-executed) by the sequential lock if a write intervened. Updating the store for a full block takes about 30 ms, which occurs on average every 10 minutes. Transaction writes are more frequent but significantly faster.
 
+Q: How efficient is initial block download?
+> A: Initial block download is very inefficient. The node uses the "blocks first" approach of early satoshi design. As such it is subject to downloading costly batches of redundant blocks and must store blocks in order. Despite this limitation it performs comparably to other nodes when configured carefully. Ideal configuration for this initial block download is very different from the default/operational configuration.
+
+Q: Why does the node not use a more advanced block download design?
+> A: This came down to not delaying up the release. The basic block download works quite well when properly configured. It is a design goal to have the code clearly demonstrate not only how Bitcoin works, but how it has evolved. This can be seen in the configurable forks and network protocol levels. Having a basic blocks first session implementation is considered fundamental as more advanced modes require use of the `headers` message which is not available in the lowest supported protocol level.
+
+Q: How fast can mainnet be synchronized with an advanced session?
+> A: The store is capable of accepting blocks concurrently. It took 16 minutes in late 2016 to download the full blockchain using a parallel "headers first" session on 12 cores. This was not fully optimized and we have been redesigning some aspects. We are hopeful that 10 minutes is achievable even with the intervening blockchain growth.
+
 Q: Can the server run on a single thread?
 > A: The network stack can run on a single thread of execution, which can be configured using `network.threads`. The node can also operate on a single thread of execution, however it transfers execution from the network thread pool to the priority thread pool for validation. The priority thread pool can be configured using `blockchain.cores`. The server requires independent threads of execution for each endpoint and the number of configured query workers.
