@@ -292,6 +292,9 @@ history_table_buckets = 107000000
 #### Q: How many peer connections can the node maintain?
 > A: The number of inbound, outbound and manual peers is limited by configuration. There are no limits imposed by the implementation. Maintaining a large number of outbound peers may be harmful to the network. The default value (8) is recommended. However tests have successfully maintained concurrent connection to thousands of mainnet peers, with no material impact on block validation performance. [The address pool is not optimized for such operations, which can lead to a high level of connection churn in attempting to locate new nodes.]
 
+#### Q: How deep of a block reorganization can the node handle?
+> A: There is no limit apart from that which is configured in `blockchain.reorganization_limit`. However setting this to a very high value leads to increased memory consumption as unconfirmed blocks are not pruned. Current work to eliminate the block pool will allow for a reorganization of any depth while eliminating memory risk.
+
 #### Q: How efficient is initial block download?
 > A: Initial block download is very inefficient. The node uses the "blocks first" approach of early satoshi design. As such it is subject to downloading costly batches of redundant blocks and must store blocks in order. Despite this limitation it performs comparably to other nodes when configured carefully. Ideal configuration for this initial block download is very different from the default/operational configuration.
 
