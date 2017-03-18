@@ -204,10 +204,13 @@ Q: How does the custom database improve reliability?
 > A: External dependencies are extremely difficult to validate, and a general purpose database is a very complex system. Placing such complex external code in a consensus-critical path should be avoided. The custom store is very simple due to the access patterns of a blockchain. Resource limitations, such as the database lock exhaustion that caused the [March 2013 chain fork](https://github.com/bitcoin/bips/blob/master/bip-0050.mediawiki#root-cause), raise an unhandled exception that aborts the process.
 
 Q: Do paging costs get excessive on low RAM systems?
-> A: Paging costs are inversely related to the amount of available RAM, and for very low RAM systems this can result in thrashing. To remain proportional for such systems the store implements caching for items that are very likely to be requested in the near term. This trades a smaller amounts of RAM for significantly reduced paging on such systems. With higher RAM systems caching is counterproductive as the uncached implementation outperforms the cached.
+> A: Paging costs are inversely related to the amount of available RAM, and for very low RAM systems this can result in thrashing. To remain proportional for such systems the store implements optional caching for unspent outputs. This trades a smaller amounts of RAM for significantly reduced paging on such systems. With higher RAM systems caching is counterproductive as the uncached implementation outperforms the cached.
 
 Q: How is store cache primed?
 > A: Cache priming occurs automatically as part of node operation. Cache is not independently stored to disk and is not primed from the store at startup. Therefore node performance may improve the longer the node operates. However cache is generally optimal after just a few blocks have been received.
+
+Q: Are signatures cached?
+> A: No, given the store design this would be entirely counterproductive.
 
 Q: How is the growth of the unspent output (UTXO) store managed?
 > A: There is no store of unspent outputs, as transactions natively contain all spends and outputs. Each output in a transaction is updated with the spender height, which allows for determination of an output having been spent relative to another block at any height.
