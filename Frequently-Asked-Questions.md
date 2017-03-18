@@ -25,7 +25,9 @@
 > Yes, however we currently restrict complete builds of [libbitcoin-database](https://github.com/libbitcoin/libbitcoin-database) to 64 bit. This is necessary because of the use of memory-mapped file storage for the blockchain. Some 32 bit systems do not provide sufficient address space.
 
 #### Q: What are the build dependencies?
-> A: All libraries have a dependency on [secp256k1](https://github.com/bitcoin-core/secp256k1) and [Boost](http://www.boost.org/). The client-server libraries (protocol, client, explorer, server) also have a [libzmq](http://zeromq.org) dependency.
+> A: All libraries have a dependency on [secp256k1](https://github.com/bitcoin-core/secp256k1) and [Boost](http://www.boost.org/) (consensus requires Boost only for test execution). The client-server libraries (protocol, client, explorer, server) also have a [libzmq](http://zeromq.org) dependency.
+
+![Server Stack](https://raw.githubusercontent.com/libbitcoin/libbitcoin-build/master/img/server-stack.png)
 
 # Client-Server Interface
 
