@@ -275,4 +275,4 @@ Q: What factors impact block validation speed?
 > A: There are a number of factors, including the content of the block, size of the blockchain, transaction pool relevance, cache priming, network load, compiler optimizations, operating system, and hardware resources.
 
 Q: How does validation performance compare to other nodes?
-> A: We are not aware of any software that can validate a block faster than Libbitcoin. With no cache whatsoever and without using compact blocks, just a transaction pool and full blocks received off of the wire, the node deserializes and fully validates the block, stores the block, updates the transaction pool, and notifies peers of the new block, in about 200 milliseconds.
+> A: We are not aware of any software that can validate a block faster. With no cache whatsoever and without using compact blocks, just a transaction pool and full blocks received off of the wire, the node deserializes and fully validates the block, stores the block, updates the transaction pool, and notifies peers of the new block, in about 200 milliseconds.
