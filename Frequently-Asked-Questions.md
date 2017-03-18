@@ -278,7 +278,10 @@ Q: How does validation performance compare to other nodes?
 > A: We are not aware of any software that can validate a block faster. With no cache, a full set of peers, and without using compact blocks, the node deserializes and fully validates a typical full block, stores it, updates the transaction pool, and notifies peers of the new block, in about 250 ms. We expect that to be reduced to 125 ms with the implementation of a transaction pool index (due to reduced read) and 100 ms with compact blocks (due to reduced deserialization).
 
 Q: Does a heavy server query load slow down block validation?
-> A: No, all reads run concurrently as long as threads are available. Block and transaction validation uses an independent priority logical thread pool, giving it precedence over server queries.
+> A: No, all reads run concurrently when threads are available. Block and transaction validation uses an independent priority logical thread pool, giving it precedence over server queries.
 
 Q: Are queries impacted by block acceptance?
 > A: Yes, but not noticeably. Reads are not blocked for writes, but reads are invalidated (and re-executed) by the sequential lock if a write intervened. Updating the store for a full block takes about 30 ms, which occurs on average every 10 minutes. Transaction writes are more frequent but significantly faster.
+
+Q: Can the server run on a single thread?
+> A: The network stack can run on a single thread of execution, which can be configured using `network.threads`. The node can also operate on a single thread of execution, however it transfers execution from the network thread pool to the priority thread pool for validation. The priority thread pool can be configured using `blockchain.cores`. The server requires independent threads of execution for each endpoint and the number of configured query workers.
