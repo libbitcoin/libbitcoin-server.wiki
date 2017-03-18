@@ -289,6 +289,9 @@ history_table_buckets = 107000000
 #### Q: Are queries impacted by block acceptance?
 > A: Yes, but not noticeably. Reads are not blocked for writes, but reads are invalidated (and re-executed) by the sequential lock if a write intervened. Updating the store for a full block takes about 30 ms, which occurs on average every 10 minutes. Transaction writes are more frequent but significantly faster.
 
+#### Q: How many concurrent query requests can the server handle?
+> A: We have not tested to a limit. However even with just one worker configured this limit should be very high.
+
 #### Q: How many peer connections can the node maintain?
 > A: The number of inbound, outbound and manual peers is limited by configuration. There are no limits imposed by the implementation. Maintaining a large number of outbound peers may be harmful to the network. The default value (8) is recommended. However tests have successfully maintained concurrent connection to thousands of mainnet peers, with no material impact on block validation performance. [The address pool is not optimized for such operations, which can lead to a high level of connection churn in attempting to locate new nodes.]
 
