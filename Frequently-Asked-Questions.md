@@ -33,7 +33,10 @@ Q: What is the client-server interface?
 > A: The [client-server interface](https://github.com/libbitcoin/libbitcoin-server/wiki/Client-Server-Interface) is a set of endpoints at which a client can obtain blockchain information from the server. It is similar in concept to the [JSON RPC interface](https://en.bitcoin.it/wiki/API_reference_(JSON-RPC)) except that it is secure, scalable, and fast. There are four public endpoints and four secure endpoints, depending on configuration.
 
 Q: How is the transport layer implemented?
-> A: On [ZeroMQ](http://zeromq.org) with [CurveZMQ](http://curvezmq.org) for security (an implementation of [CurveCP/NaCl](http://hintjens.com/blog:34)). There are a large number of [ZeroMQ language bindings](http://zeromq.org/bindings:_start).
+> A: On [ZeroMQ](http://zeromq.org) with [CurveZMQ](http://curvezmq.org) for security (an implementation of [CurveCP/NaCl](http://hintjens.com/blog:34)).
+
+Q: How does a client connect to the server?
+> A: There are a large number of [ZeroMQ language bindings](http://zeromq.org/bindings:_start) as well as the [libbitcoin-client](https://github.com/libbitcoin/libbitcoin-client) which is used by BX.
 
 Q: Can a client query for payment address history?
 > A: Yes, a complete set of inputs and outputs are returned to the caller.
