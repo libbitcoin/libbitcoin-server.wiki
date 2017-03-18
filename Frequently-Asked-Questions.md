@@ -272,7 +272,13 @@ Q: Does the server support queries for unconfirmed blocks?
 # Performance
 
 Q: What factors impact block validation speed?
-> A: There are a number of factors, including the content of the block, size of the blockchain, transaction pool relevance, cache priming, network load, compiler optimizations, operating system, and hardware resources.
+> A: There are a number of factors, including the content of the block, size of the blockchain, transaction pool relevance, cache priming, page loading, network load, compiler optimizations, operating system, and hardware resources.
 
 Q: How does validation performance compare to other nodes?
-> A: We are not aware of any software that can validate a block faster. With no cache whatsoever and without using compact blocks, just a transaction pool and full blocks received off of the wire, the node deserializes and fully validates the block, stores the block, updates the transaction pool, and notifies peers of the new block, in about 200 milliseconds.
+> A: We are not aware of any software that can validate a block faster. With no cache, a full set of peers, and without using compact blocks, the node deserializes and fully validates a typical full block, stores it, updates the transaction pool, and notifies peers of the new block, in under 300 milliseconds.
+
+Q: Does a heavy server query load slow down block validation?
+> A: No, all reads run concurrently as long as threads are available. Block and transaction validation uses an independent priority thread pool, giving it precedence over server queries.
+
+Q: Are queries impacted by block acceptance?
+> A: Yes, but not noticeably. Reads are not blocked for writes. but reads are invalidated by the sequential lock if a write intervened, and re-executed. Currently writes to the store take on the order of 25 milliseconds for a full block, which occurs on average every 10 minutes. Transaction writes are more frequent but significantly faster.
