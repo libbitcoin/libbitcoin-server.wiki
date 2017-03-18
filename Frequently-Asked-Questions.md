@@ -303,6 +303,3 @@ history_table_buckets = 107000000
 
 #### Q: Why does the node not use a more advanced block download design?
 > A: This came down to not delaying the release. The basic block download works quite well when properly configured. It is a design goal to have the code clearly demonstrate not only how Bitcoin works, but how it has evolved. This can be seen in the configurable forks and network protocol levels. Having a basic blocks first session implementation is considered fundamental as more advanced modes require use of the `headers` message which is not available in the lowest supported protocol level.
-
-#### Q: How fast can mainnet be synchronized with an advanced session?
-> A: Our original goal was 60 minutes. It took 16 minutes in summer 2016 to download and store the full blockchain using an unreleased parallel "headers first" session on 12 cores. This was not fully optimized and we have been redesigning some aspects. We expect that 15 minutes remains achievable on a gigabit network despite the intervening blockchain growth.
