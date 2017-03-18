@@ -271,6 +271,12 @@ history_table_buckets = 107000000
 
 # Performance
 
+#### Q: Can the server run on a single thread?
+> A: Libbitcoin is both asynchronous and multi-threaded. The network stack can run on a single thread of execution, which can be configured using `network.threads`. The node can also operate on a single thread of execution, however it transfers execution from the network thread pool to the priority thread pool for validation. The priority thread pool can be configured using `blockchain.cores`. The server requires independent threads of execution for each endpoint and the number of configured query workers.
+
+#### Q: Does the server control memory usage?
+> A: Libbitcoin does not track or throttle memory usage. Instead its design produces a typically flat memory profile that increases in relation to the size of blocks and the number of peers. The caching of unspent outputs is optional, modest even on low RAM machines (and sub-optimal for high RAM machines), and there is no other blockchain caching. There is also no memory pooling apart from a configurable potential for unconfirmed blocks (which is deprecated). At the same time the blockchain store is not materially larger than that of any other node. Finally, the operating system is left to do what it typically does well, allocation of resources. As the amount of available RAM changes, node performance adjusts automatically based on operating system paging design.
+
 #### Q: What factors impact block validation speed?
 > A: There are a number of factors, including the content of the block, size of the blockchain, transaction pool relevance, cache priming, page loading, network load, compiler optimizations, operating system, and hardware resources.
 
@@ -291,6 +297,3 @@ history_table_buckets = 107000000
 
 #### Q: How fast can mainnet be synchronized with an advanced session?
 > A: Our original goal was 60 minutes. It took 16 minutes in late 2016 to download and store the full blockchain using an unreleased parallel "headers first" session on 12 cores. This was not fully optimized and we have been redesigning some aspects. We are hopeful that 10 minutes is achievable even with the intervening blockchain growth.
-
-#### Q: Can the server run on a single thread?
-> A: Libbitcoin is both asynchronous and multi-threaded. The network stack can run on a single thread of execution, which can be configured using `network.threads`. The node can also operate on a single thread of execution, however it transfers execution from the network thread pool to the priority thread pool for validation. The priority thread pool can be configured using `blockchain.cores`. The server requires independent threads of execution for each endpoint and the number of configured query workers.
