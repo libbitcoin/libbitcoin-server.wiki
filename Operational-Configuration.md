@@ -5,7 +5,7 @@ Default configuration is generally optimal for operational use with the exceptio
 # debug_file = debug.log
 # error_file = error.log
 # archive_directory = archive
-rotation_size = 10000
+rotation_size = 10000000
 
 [network]
 # self = 0.0.0.0:0
