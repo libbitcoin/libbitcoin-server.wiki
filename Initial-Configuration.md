@@ -1,4 +1,4 @@
-Optimal initial block download requires a distinct configuration from operational use. The follow settings are recommended. Otherwise defaults are sufficient.
+Optimal initial block download requires a distinct configuration from operational use. The follow settings are recommended. Otherwise defaults are sufficient. See additional information below.
 
 ```ini
 [log]
