@@ -1,3 +1,22 @@
+### Platform
+The block data below was derived from the following platform.
+```
+Ubuntu 14.04 LTS (64 bit)
+2.83 GHz (4 cores)
+250 GB SSD, 8 GB RAM
+300 Mb/s Internet
+Bitcoin Node v3.0.0
+```
+### Configuration
+Default configuration with the exception of the following settings.
+```
+database.flush_writes = false
+database.cache_capacity = 10000
+blockchain.use_libconsensus = true
+node.minimum_byte_fee_satoshis = 10
+```
+### Block Data
+From the console (preambles removed), see [interpretation](Interpreting-Console-Out).
 ```
 Block [458008] 1841 txs 5388 ins    0 wms  394 vms   73 vµs    2 rµs    4 cµs   64 pµs    3 aµs    0 sµs   10 dµs 1.000000
 Block [458009] 1081 txs 5103 ins    0 wms  423 vms   83 vµs    2 rµs    4 cµs   72 pµs    3 aµs    2 sµs   10 dµs 0.999075
@@ -10,7 +29,8 @@ Block [458015] 1635 txs 4257 ins    0 wms  169 vms   40 vµs    2 rµs    5 cµs
 Block [458016] 2556 txs 4398 ins    0 wms  244 vms   56 vµs    3 rµs    7 cµs   41 pµs    5 aµs    0 sµs   12 dµs 1.000000
 Block [458017] 2753 txs 4095 ins    0 wms  265 vms   65 vµs    3 rµs    7 cµs   49 pµs    6 aµs    0 sµs   13 dµs 1.000000
 ```
-This information can be transformed into a table and averaged as follows.
+### Transformation
+The block data can be transformed into a table and averaged as follows.
 
 | [block](#block) | [txs](#txs) | [ins](#ins) | [wms](#wms) | [vms](#vms) | [vµs](#vµs) | [rµs](#rµs) | [cµs](#cµs) | [pµs](#pµs) | [aµs](#aµs) | [sµs](#sµs) | [dµs](#dµs) | [efficiency](#efficiency) |
 |--------|------|------|-----|-----|-----|-----|-----|-----|-----|-----|-----|--------------|
@@ -25,3 +45,4 @@ This information can be transformed into a table and averaged as follows.
 | 458016 | 2556 | 4398 | 0   | 244 | 56  | 3   | 7   | 41  | 5   | 0   | 12  | 1.000000     |
 | 458017 | 2753 | 4095 | 0   | 265 | 65  | 3   | 7   | 49  | 6   | 0   | 13  | 1.000000     |
 | average | 2052 | 4402 | 0   | 275 | 62  | 3   | 6   | 44  | 4   | 6   | 11  | 0.993442     |
+
