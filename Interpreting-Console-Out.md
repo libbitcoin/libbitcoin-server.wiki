@@ -61,11 +61,11 @@ The total time (in microseconds) to perform script validation (block connect), d
 The total time (in microseconds) to deposit the block and indexing into the store, divided by the number of inputs. If write flushing is enabled that time is included.
 
 #### efficiency
-The fraction of non-coinbase transactions that were found in the transaction pool. This value will increase toward 100% as the node collects unconfirmed transactions from the network. Script validation cost is nearly eliminated when efficiency is close to 100%. Transactions are never discarded, so this may be non-zero upon restart. Increasing `node.minimum_byte_fee_satoshis` decreases efficiency. Efficiency may be low if transactions are being missed because there are too few peers. It is also possible to see reduced efficiency if transactions are mined before having been broadcast to the network.
+The fraction of non-coinbase transactions that were found in the transaction pool. This value will increase toward 100% as the node collects unconfirmed transactions from the network. Script validation cost is nearly eliminated when efficiency is close to 100%. Transactions are never discarded, so this may be non-zero upon restart. Increasing `node.minimum_byte_fee_satoshis` decreases efficiency. Efficiency may be low if transactions are being missed because there are too few peers. Reduced efficiency will also occur when transactions are mined before having been broadcast to the network.
 
 ### Averages
 The example shows that when CPU and RAM are not constrained (which occurs well below the level of the example hardware), average full block validation can be sustained at less than 40 microseconds per input.
 
 | [block](#block) | [txs](#txs) | [ins](#ins) | [wms](#wms) | [vms](#vms) | [vµs](#vµs) | [rµs](#rµs) | [cµs](#cµs) | [pµs](#pµs) | [aµs](#aµs) | [sµs](#sµs) | [dµs](#dµs) | [efficiency](#efficiency) |
 |----------|------|------|-----|-----|-----|-----|-----|-----|-----|-----|-----|------------|
-| [averages](#averages) | 2001 | 4951 | 0   | 193 | 39  | 2   | 5   | 19  | 13  | 1   | 26  |  0.9997982 |
+| averages | 2001 | 4951 | 0   | 193 | 39  | 2   | 5   | 19  | 13  | 1   | 26  |  0.9997982 |
