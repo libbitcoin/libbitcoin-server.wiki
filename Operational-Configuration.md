@@ -8,6 +8,9 @@ Default configuration is generally optimal for operational use with the exceptio
 rotation_size = 10000000
 
 [network]
+inbound_connections = 8
+outbound_connections = 8
+channel_expiration_minutes = 1440
 # self = 0.0.0.0:0
 
 [database]
