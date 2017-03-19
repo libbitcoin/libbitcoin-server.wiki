@@ -12,6 +12,8 @@
   * [Community Servers](Community-Servers)
 * **Tutorials**
   * [Quick Start](Quick-Start)
+  * [Initial Configuration](Initial-Configuration)
+  * [Operational Configuration](Operational-Configuration)
   * [How to Initialize](How-to-Initialize)
   * [How to Start and Stop](How-to-Start-and-Stop)
   * [Secure Server Setup](Secure-Server-Setup)
