@@ -12,7 +12,6 @@ Default configuration with the exception of the following settings.
 ```
 database.flush_writes = false
 database.cache_capacity = 10000
-blockchain.use_libconsensus = true
 node.minimum_byte_fee_satoshis = 10
 ```
 ### Block Data
