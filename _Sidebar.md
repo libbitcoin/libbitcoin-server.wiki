@@ -16,7 +16,7 @@
   * [Operational Configuration](Operational-Configuration)
   * [How to Initialize](How-to-Initialize)
   * [How to Start and Stop](How-to-Start-and-Stop)
-  * [Interpreting Console Output](Interpreting-Console-Out)
+  * [Interpreting Console Out](Interpreting-Console-Out)
   * [Secure Server Setup](Secure-Server-Setup)
   * [Filtered Clients Setup](Filtered-Clients-Setup)
   * [Restricted Clients Setup](Restricted-Clients-Setup)
