@@ -1,7 +1,7 @@
 Bitcoin Server is highly configurable. Configuration settings are centralized in a single configuration file. All configuration changes require process restart to take effect.
 
 ### Initial Configuration
-Initial block download is very inefficient. The node uses the "blocks first" approach of early satoshi design. As such it is subject to downloading costly batches of redundant blocks and must store blocks in order. Despite this limitation it performs comparably to other nodes when configured carefully. Optimal [initial configuration](Initial-Configuration) is very different from that for [operational configuration](Operational-Configuration) and it is essential that these configurations be managed.
+Initial block download is [very inefficient](https://github.com/libbitcoin/libbitcoin-server/wiki/Frequently-Asked-Questions#q-why-does-the-node-not-use-a-more-advanced-block-download-design). The node uses the "blocks first" approach of early satoshi design. As such it is subject to downloading costly batches of redundant blocks and must store blocks in order. Despite this limitation it performs comparably to other nodes when configured carefully. Optimal [initial configuration](Initial-Configuration) is very different from that for [operational configuration](Operational-Configuration) and it is essential that these configurations be managed.
 
 ### Specifying a Configuration File
 The path to the configuration settings file is specified by the `--config` command line option, the `BS_CONFIG` environment variable, or by default as follows:
