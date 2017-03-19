@@ -20,7 +20,6 @@ flush_writes = false
 
 [node]
 block_poll_seconds = 60
-minimum_byte_fee_satoshis = 10
 relay_transactions = true
 
 [server]
