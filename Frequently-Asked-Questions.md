@@ -185,6 +185,23 @@ code transaction::accept(const chain_state& state) const
 }
 ```
 
+# Altcoin Support
+
+#### Q: How does one switch to testnet?
+> A: To run a node on [testnet](https://bitcoin.org/en/developer-examples#testnet) edit the [configuration](https://github.com/libbitcoin/libbitcoin-server/wiki/Configuration-Settings) file and then [initialize](https://github.com/libbitcoin/libbitcoin-server/wiki/How-to-Initialize) the store. All necessary values are documented in the sample configuration. By modifying the [command line](https://github.com/libbitcoin/libbitcoin-server/wiki/Command-Line) to point to a configuration file you can run multiple instances from the same binary.
+
+#### Q: Is regtest supported?
+> A: The [regtest](https://bitcoin.org/en/developer-examples#regtest-mode) network is not currently supported. Minor changes are requred, which is anticipated for a future release.
+
+#### Q: Are altcoins supported?
+> A: Libbitcoin is a development toolkit for Bitcoin development. Apart from test coins for Bitcoin, the libraries does not incorporate specific support for altcoins. To the extent that an altcoin operates within a generalized implementation of Bitcoin, support is available. For example, many client stack features [support most altcoins](https://github.com/libbitcoin/libbitcoin/wiki/Altcoin-Version-Mappings). But due to consensus and/or network protocol differences altcoins are not supported by the server stack.
+
+#### Q: How hard would it be to support Litecoin?
+> A: We are aware that libbitcoin has been forked with the minor modifications necessary to support a Litecoin node/server, however this work has not yet not been published.
+
+#### Q: Will Bitcoin Classic or Bitcoin Unlimited be supported?
+> A : There is no plan to support altcoins, whether these are spawned from a unique genesis block or are forked from Bitcoin.
+
 # Blockchain Storage
 
 #### Q: What type of database is used to store the blockchain?
