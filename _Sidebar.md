@@ -10,6 +10,8 @@
   * [Version History](Version-History)
   * [Message Structure](Message-Structure)
   * [Community Servers](Community-Servers)
+  * [Big Server Performance](Big-Server-Performance)
+  * [Small Server Performance](Small-Server-Performance)
 * **Tutorials**
   * [Quick Start](Quick-Start)
   * [Initial Configuration](Initial-Configuration)
