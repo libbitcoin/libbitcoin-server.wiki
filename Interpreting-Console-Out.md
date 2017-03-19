@@ -8,7 +8,7 @@ The following is logged to the console for blocks that are accepted to the stron
 01:31:05.938816 INFO [blockchain] Block [457893] 1766 txs 4999 ins    0 wms  185 vms   37 vµs   2 rµs    4 cµs   18 pµs   12 aµs    1 sµs   25 dµs 0.999433
 ```
 ### Summary Data
-This information can be converted to a table and averaged as follows.
+This information can be transformed into a table and averaged as follows.
 
 | [block](#block) | [txs](#txs) | [ins](#ins) | [wms](#wms) | [vms](#vms) | [vµs](#vµs) | [rµs](#rµs) | [cµs](#cµs) | [pµs](#pµs) | [aµs](#aµs) | [sµs](#sµs) | [dµs](#dµs) | [efficiency](#efficiency) |
 |----------|------|------|-----|-----|-----|-----|-----|-----|-----|-----|-----|------------|
