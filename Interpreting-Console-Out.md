@@ -1,4 +1,4 @@
-The following information is logged to the console for blocks that are accepted into the strong chain.
+The following is logged to the console for blocks that are accepted to the strong chain.
 ```
 00:46:51.054455 INFO [blockchain] Block [457889] 1473 txs 5480 ins    0 wms  186 vms   34 vµs   1 rµs    3 cµs   18 pµs   11 aµs    1 sµs   22 dµs 1.000000
 01:04:27.130809 INFO [blockchain] Block [457890] 2263 txs 4383 ins    0 wms  183 vms   42 vµs   2 rµs    5 cµs   20 pµs   14 aµs    1 sµs   28 dµs 0.999558
