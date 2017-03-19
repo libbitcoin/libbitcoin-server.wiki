@@ -64,7 +64,7 @@ The total time (in microseconds) to deposit the block and indexing into the stor
 The fraction of non-coinbase transactions that were found in the transaction pool. This value will increase toward 100% as the node collects unconfirmed transactions from the network. Script validation cost is nearly eliminated when efficiency is close to 100%. Transactions are never discarded, so this may be non-zero upon restart. Increasing `node.minimum_byte_fee_satoshis` decreases efficiency. Efficiency may be low if transactions are being missed because there are too few peers. Reduced efficiency will also occur when transactions are mined before having been broadcast to the network.
 
 ### Averages
-The example shows that when CPU count and available RAM are not constrained, which occurs well below the level of the example hardware, average full block validation can be sustained at less than 40 microseconds per input.
+The example shows that when CPU count and available RAM are not constrained, which occurs well below the level of the example hardware, average full block validation can be sustained at less than 40 µs per input. We expect that with transaction pool indexing the values of cµs and pµs will be reduced to 1 µs each, for a total of 10 µs per input or 50 ms per block.
 
 | [txs](#txs) | [ins](#ins) | [wms](#wms) | [vms](#vms) | [vµs](#vµs) | [rµs](#rµs) | [cµs](#cµs) | [pµs](#pµs) | [aµs](#aµs) | [sµs](#sµs) | [dµs](#dµs) | [efficiency](#efficiency) |
 |------|------|-----|-----|-----|-----|-----|-----|-----|-----|-----|------------|
