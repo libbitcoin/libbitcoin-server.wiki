@@ -2,8 +2,8 @@
 The block data below was derived from the following platform.
 ```
 Ubuntu 14.04 LTS (64 bit)
-2.83 GHz (4 cores)
-250 GB SSD, 8 GB RAM
+2.10 GHz (64 cores)
+512 GB SSD, 256 GB RAM
 300 Mb/s Internet
 Bitcoin Node v3.0.0
 ```
@@ -11,8 +11,6 @@ Bitcoin Node v3.0.0
 Default configuration with the exception of the following settings.
 ```
 database.flush_writes = false
-database.cache_capacity = 10000
-blockchain.use_libconsensus = true
 node.minimum_byte_fee_satoshis = 10
 ```
 ### Block Data
