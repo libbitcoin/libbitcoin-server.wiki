@@ -40,7 +40,7 @@ The time (in milliseconds) the block waited to begin validation, after having be
 The total time (in milliseconds) to validate the block. This includes all time from the beginning of deserialization through completion of all storage with the exception of wait time (wms).
 
 #### vµs
-The total time (in microseconds) to validate the block, divided by the number of inputs (vms ÷ ins).
+The total time (in microseconds) to validate the block, divided by the number of inputs (vms * 1000 ÷ ins).
 
 #### rµs
 The total time (in microseconds) to deserialize the block, divided by the number of inputs.
