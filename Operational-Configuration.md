@@ -1,4 +1,4 @@
-Default configuration is generally optimal for operational use with the exception of values that cannot be optimally defaulted due to lack of contextual information. Note that the values below are not differences from [initial configuration](Intitial-Configuration) but instead differences from default configuration.
+Default configuration is generally optimal for operational use with the exception of values that cannot be optimally defaulted due to lack of contextual information. Note that the values below are not differences from [initial configuration](Initial-Configuration) but instead differences from default configuration.
 
 ```ini
 [log]
