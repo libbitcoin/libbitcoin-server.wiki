@@ -20,7 +20,7 @@ This information can be converted to a table and averaged as follows.
 | [averages](#averages) | 2001 | 4951 | 0   | 193 | 39  | 2   | 5   | 19  | 13  | 1   | 26  |  0.9997982 |
 
 ### Scenario
-The block byte sizes are not logged, but each of these is a "full" block. Full validation was performed using Bitcoin Server (BS). The server was connected to 16 peers with full transaction relay. Full server indexing and storage of all payment addresses and potential stealth payments was enabled. Write flushing was disabled. The server contained an internal SSD, 64 cores, 256 GB RAM and a 300 Mb Internet connection.
+The block byte sizes are not logged, but each of these is a "full" block. Full validation was performed using Bitcoin Server (BS). The server was connected to 16 peers with full transaction relay. Compact blocks is not yet implemented. Full server indexing and storage of all payment addresses and potential stealth payments was enabled. Write flushing was disabled. The server contained an internal SSD, 64 cores, 256 GB RAM and a 300 Mb Internet connection.
 
 ### Interpretation
 
@@ -64,3 +64,8 @@ The total time (in microseconds) to deposit the block and indexing into the stor
 The fraction of non-coinbase transactions that were found in the transaction pool. This value will increase toward 100% as the node collects unconfirmed transactions from the network. Script validation cost is nearly eliminated when efficiency is close to 100%. Transactions are never discarded, so this may be non-zero upon restart. Increasing `node.minimum_byte_fee_satoshis` decreases efficiency. Efficiency may be low if transactions are being missed because there are too few peers. It is also possible to see reduced efficiency if transactions are mined before having been broadcast to the network.
 
 ### Averages
+The example shows that when CPU and RAM are not constrained (which occurs well below the level of the example hardware), average full block validation can be sustained at less than 40 microseconds per input, even with full address and stealth indexing enabled. Notice that two of the largest costs are 
+
+| [block](#block) | [txs](#txs) | [ins](#ins) | [wms](#wms) | [vms](#vms) | [vµs](#vµs) | [rµs](#rµs) | [cµs](#cµs) | [pµs](#pµs) | [aµs](#aµs) | [sµs](#sµs) | [dµs](#dµs) | [efficiency](#efficiency) |
+|----------|------|------|-----|-----|-----|-----|-----|-----|-----|-----|-----|------------|
+| [averages](#averages) | 2001 | 4951 | 0   | 193 | 39  | 2   | 5   | 19  | 13  | 1   | 26  |  0.9997982 |
