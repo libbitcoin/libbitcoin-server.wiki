@@ -10,7 +10,7 @@ The following is logged to the console for blocks that are accepted to the stron
 ### Summary Data
 This information can be converted to a table and averaged as follows.
 
-| block    | txs  | [ins](ins)  | wms | vms | vµs | rµs | cµs | pµs | aµs | sµs | dµs | efficiency |
+| block    | txs  | [ins](#ins)  | wms | vms | vµs | rµs | cµs | pµs | aµs | sµs | dµs | efficiency |
 |----------|------|------|-----|-----|-----|-----|-----|-----|-----|-----|-----|------------|
 | 457889   | 1473 | 5480 | 0   | 186 | 34  | 1   | 3   | 18  | 11  | 1   | 22  |  1.0000000 |
 | 457890   | 2263 | 4383 | 0   | 183 | 42  | 2   | 5   | 20  | 14  | 1   | 28  |  0.9995580 |
