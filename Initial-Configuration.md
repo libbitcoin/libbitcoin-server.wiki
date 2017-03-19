@@ -13,12 +13,12 @@ outbound_connections = 3
 channel_expiration_minutes = 60
 
 [database]
-#directory = blockchain
+# directory = blockchain
 flush_writes = false
-#cache_capacity = 10000
+# cache_capacity = 10000
 
 [blockchain]
-#checkpoint = 0000000000000000014083723ed311a461c648068af8cef8a19dcd620c07a20b:450000
+# checkpoint = 0000000000000000014083723ed311a461c648068af8cef8a19dcd620c07a20b:450000
 
 [node]
 block_poll_seconds = 1
