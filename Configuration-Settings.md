@@ -1,6 +1,6 @@
 Bitcoin Server is highly configurable. Configuration settings are centralized in a single configuration file. All configuration changes require process restart to take effect.
 
-### Initial Block Download Configuration
+### Initial Configuration
 TODO
 
 ### Operational Configuration
