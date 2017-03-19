@@ -1,6 +1,6 @@
 The following raw data is logged to the console for blocks that are accepted to the strong chain. For early blocks the console skips lines in order to not slow down the synchronization. However all entries are written to the debug log.
 
-### Interpretation
+### Fields
 
 #### block
 The height of the block on the strong chain.
