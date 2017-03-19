@@ -1,3 +1,4 @@
+### Raw Data
 The following is logged to the console for blocks that are accepted to the strong chain. For early blocks the console skips lines in order to not slow down the synchronization. However all entries are written to the debug log.
 ```
 00:46:51.054455 INFO [blockchain] Block [457889] 1473 txs 5480 ins    0 wms  186 vms   34 vµs   1 rµs    3 cµs   18 pµs   11 aµs    1 sµs   22 dµs 1.000000
@@ -6,6 +7,7 @@ The following is logged to the console for blocks that are accepted to the stron
 01:22:33.294732 INFO [blockchain] Block [457892] 1997 txs 5194 ins    0 wms  202 vms   39 vµs   2 rµs    5 cµs   19 pµs   12 aµs    1 sµs   25 dµs 1.000000
 01:31:05.938816 INFO [blockchain] Block [457893] 1766 txs 4999 ins    0 wms  185 vms   37 vµs   2 rµs    4 cµs   18 pµs   12 aµs    1 sµs   25 dµs 0.999433
 ```
+### Summary Data
 This information can be converted to a table and averaged as follows.
 
 | block    | txs  | ins  | wms | vms | vµs | rµs | cµs | pµs | aµs | sµs | dµs | efficiency |
@@ -16,3 +18,46 @@ This information can be converted to a table and averaged as follows.
 | 457892   | 1997 | 5194 | 0   | 202 | 39  | 2   | 5   | 19  | 12  | 1   | 25  |  1.0000000 |
 | 457893   | 1766 | 4999 | 0   | 185 | 37  | 2   | 4   | 18  | 12  | 1   | 25  |  0.9994330 |
 | average: | 2001 | 4951 | 0   | 193 | 39  | 2   | 5   | 19  | 13  | 1   | 26  |  0.9997982 |
+
+### Scenario
+The block byte sizes are not logged, but each of these is a "full" block. Full validation was performed using Bitcoin Server (BS). The server was connected to 16 peers with full transaction relay. Full server indexing and storage of all payment addresses and potential stealth payments was enabled. Write flushing was disabled. The server contained an internal SSD, 64 cores, 256 GB RAM and a 300 Mb Internet connection.
+
+### Interpretation
+
+#### block
+The height of the block on the strong chain.
+
+#### txs
+The number of transactions in the block, including the coinbase.
+
+#### ins
+The number of inputs in the block, including the coinbase.
+
+#### wms
+The time (in milliseconds) the block waited to begin validation, after having been downloaded and deserialized. Delays are primarily the result of preceding block or transaction validation, as full validation is ordered. This is typically zero unless blocks are very closely spaced.
+
+#### vms
+The total time (in milliseconds) to validate the block. This includes all time from the beginning of deserialization through completion of all storage with the exception of wait time (wms).
+
+#### vµs
+The total time (in microseconds) to validate the block, divided by the number of inputs (vms ÷ ins).
+
+#### rµs
+The total time (in microseconds) to deserialize the block, divided by the number of inputs.
+
+#### cµs
+The total time (in microseconds) to perform context-free checks (block check), divided by the number of inputs.
+
+#### pµs
+The total time (in microseconds) to populate data necessary for contextual checks, divided by the number of inputs.
+
+#### aµs
+The total time (in microseconds) to perform contextual checks excluding script execution (block accept), divided by the number of inputs.
+
+#### sµs
+The total time (in microseconds) to perform script validation (block connect), divided by the number of inputs.
+
+#### dµs
+The total time (in microseconds) to deposit the block and all indexes into the store, divided by the number of inputs. If write flushing is enabled that time is included.
+
+#### efficiency
