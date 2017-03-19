@@ -1,4 +1,4 @@
-Default configuration is generally optimal for operational use with the exception of values that cannot be optimally defaulted due to lack of contextual information. Note that the values below are not differences from [initial configuration](Initial-Configuration) but instead differences from default configuration. See additional information below.
+Default configuration is generally optimal for operational use with the exception of values that cannot be optimally defaulted due to lack of contextual information. See additional information below.
 
 ```ini
 [log]
@@ -16,9 +16,14 @@ flush_writes = false
 # cache_capacity = 10000
 
 [node]
-block_poll_seconds = 15
+block_poll_seconds = 60
 minimum_byte_fee_satoshis = 10
+relay_transactions = true
 
 [server]
+query_workers = 1
 subscription_limit = 1000
+heartbeat_interval_seconds = 5
+block_service_enabled = true
+transaction_service_enabled = true
 ```
