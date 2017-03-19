@@ -3,7 +3,7 @@ The following raw data is logged to the console for blocks that are accepted to 
 ### Fields
 
 #### block
-The height of the block on the strong chain.
+The height of the block in the strong chain.
 
 #### txs
 The number of transactions in the block, including the coinbase.
