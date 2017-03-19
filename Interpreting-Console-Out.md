@@ -66,6 +66,6 @@ The fraction of non-coinbase transactions that were found in the transaction poo
 ### Averages
 The example shows that when CPU and RAM are not constrained (which occurs well below the level of the example hardware), average full block validation can be sustained at less than 40 microseconds per input.
 
-| [block](#block) | [txs](#txs) | [ins](#ins) | [wms](#wms) | [vms](#vms) | [vµs](#vµs) | [rµs](#rµs) | [cµs](#cµs) | [pµs](#pµs) | [aµs](#aµs) | [sµs](#sµs) | [dµs](#dµs) | [efficiency](#efficiency) |
-|----------|------|------|-----|-----|-----|-----|-----|-----|-----|-----|-----|------------|
-| averages: | 2001 | 4951 | 0   | 193 | 39  | 2   | 5   | 19  | 13  | 1   | 26  |  0.9997982 |
+| [txs](#txs) | [ins](#ins) | [wms](#wms) | [vms](#vms) | [vµs](#vµs) | [rµs](#rµs) | [cµs](#cµs) | [pµs](#pµs) | [aµs](#aµs) | [sµs](#sµs) | [dµs](#dµs) | [efficiency](#efficiency) |
+|------|------|-----|-----|-----|-----|-----|-----|-----|-----|-----|------------|
+| 2001 | 4951 | 0   | 193 | 39  | 2   | 5   | 19  | 13  | 1   | 26  |  0.9997982 |
