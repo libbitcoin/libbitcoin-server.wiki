@@ -37,7 +37,7 @@ The number of inputs in the block, including the coinbase.
 The time (in milliseconds) the block waited to begin validation, after having been downloaded and deserialized. Delays are primarily the result of preceding block or transaction validation, as full validation is ordered. This is typically zero unless blocks are very closely spaced.
 
 #### vms
-The total time (in milliseconds) to validate the block. This includes all time from the beginning of deserialization through completion of all storage with the exception of wait time (wms).
+The total time (in milliseconds) to validate the block. This includes all time from the beginning of deserialization through completion of script checks with the exception of wait time (wms).
 
 #### vµs
 The total time (in microseconds) to validate the block, divided by the number of inputs, or `vms * 1000 ÷ ins`.
