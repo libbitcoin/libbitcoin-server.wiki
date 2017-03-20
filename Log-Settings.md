@@ -56,5 +56,8 @@ Oldest logs are discarded in order to prevent the total archive from exceeding t
 #### maximum_archive_files
 Oldest logs are discarded in order to not exceed this number of archived log files.
 
+#### statistics_server
+This is a statsd UDP sink for statistics logging. This is initialized if configured, but no messages are currently written.
+
 #### verbose
 Log send and receive of all network messages and BS queries to the debug log. It is not important to use an SSD drive for archives.
