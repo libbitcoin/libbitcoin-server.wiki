@@ -31,3 +31,6 @@ heartbeat_interval_seconds = 0
 block_service_enabled = false
 transaction_service_enabled = false
 ```
+
+### Log
+The debug log can get large and impact performance if not managed. The most important setting is `rotation_size` as a nonzero value enabled log rotation. It is also helpful to maintain the debug log on an SSD and to rotate logs onto a disk other than that for the blockchain (SSD or HDD). The necessary settings are shown above, though appropriate paths must be selected.
