@@ -60,7 +60,7 @@ In the case of block accept (aµs) the small server significantly outperforms th
 
 > Reducing the configured value of `node.minimum_byte_fee_satoshis` will increase efficiency in exchange for an increase in disk space.
 
-> Configuration of `blockchain.use_libconsensus = true` generally increases script validation cost. Given the very low level of abstraction in comparison to libbitcoin native consensus checks, the opposite might be expected. However the libbitcoinconsensus library interface requires that each transaction and input be passed in serialized form.
+> Configuration of `blockchain.use_libconsensus = true` generally increases script validation cost. Given the very low level of abstraction in comparison to libbitcoin native consensus checks, the opposite might be expected. However the libbitcoinconsensus library interface requires that each transaction and previous output be passed in serialized form.
 
 ### Futures
 * Excess parallelism will be tuned in future releases, eliminating at least 11 µs per input.
