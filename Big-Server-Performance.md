@@ -61,11 +61,11 @@ In the case of block accept (aµs) the small server significantly outperforms th
 ### Futures
 Both cases of excess parallelism will be tuned in future releases, eliminating at least 11 µs per input.
 
-The introduction of a transaction index will eliminate most of the remaining block accept (aµs) cost, or 3 µs per input.
+The introduction of a transaction index will amortize most of the remaining block accept (aµs) cost, saving 3 µs per input.
 
-The introduction of a transaction index will also eliminate most of the data population (pµs) cost, or 19 µs per input.
+The introduction of a transaction index will also amortize most of the data population (pµs) cost, saving 19 µs per input.
 
-The integration of compact blocks will eliminate most of the deserialization (rµs) cost, or 2 µs per input.
+The integration of compact blocks will eliminate most of the redundant deserialization (rµs) cost, saving 2 µs per input.
 
 These changes will shave a total of 35 µs per input from the big server, leaving 8 µs per input.
 
