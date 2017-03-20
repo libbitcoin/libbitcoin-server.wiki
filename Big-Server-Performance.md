@@ -10,7 +10,7 @@ Ubuntu 14.04 LTS (64 bit)
 Bitcoin Node v3.0.0
 ```
 ### Configuration
-Default configuration with the exception of the following settings.
+Default configuration was used with the exception of the following settings.
 ```
 database.flush_writes = false
 blockchain.use_libconsensus = true
