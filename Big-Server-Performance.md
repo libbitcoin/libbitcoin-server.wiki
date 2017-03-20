@@ -50,13 +50,13 @@ The block data can be transformed into a table and averaged as follows.
 ### Summary
 The example shows an average of 191 ms (43 µs per input) to validate a typical block with an additional 22 ms to store it. Storage costs for Bitcoin Server are moderately higher given additional indexing.
 
-Data population (pµs) and deposit (dµs) costs are roughly half those of the [small server](Small-Server-Performance). Thse are affected by both the number of cores and the amount of RAM.
+Data population (pµs) and deposit (dµs) costs are roughly half those of the [small server](Small-Server-Performance). These are affected by both the number of cores and the amount of RAM.
 
 Big and small server performance is very similar in the aspects of deserialization (rµs) and block check (cµs). These operations are not parallelized and as such are not improved by multiple codes. These are also context free and as such do not benefit from the improved memory-mapped file performance associated with increased RAM.
 
-Notice that blocks 458010, 458012 and 458014 have higher than average script costs for the small server. This is the result of lower efficiency causing more scripts to be validated for these blocks than others. In the small server example the efficiencies are nearly identical, however the script costs are roughly four times higher for these blocks due to the lower core count.
+Notice that blocks 458010, 458012 and 458014 have higher than average script costs for the small server. This is the result of lower efficiency causing more scripts to be validated for these blocks than others. In the small server example the inefficiencies are nearly identical, however the script costs are roughly four times higher for these blocks due to the lower core count.
 
-In the case of block accept (aµs) the small server significantly outperforms the big server. This is the result of excessive parallelism. The cost of fan-out is higher than the savings from parallelism. These checks do not hit the store and are not particularly slow. There is some benefit to parallelization, but diminished returns are achieved well before 64 cores. Similary script cost for the small server are zero for 100% efficiency blocks, besting the big server performance for the same reason.
+In the case of block accept (aµs) the small server significantly outperforms the big server. This is the result of excessive parallelism. The cost of fan-out is higher than the savings from parallelism. These checks do not hit the store and are not particularly slow. There is some benefit to parallelization, but diminished returns are achieved well before 64 cores. Similarly script cost for the small server are zero for 100% efficiency blocks, besting the big server performance for the same reason.
 
 Both cases of excess parallelism will be tuned in future releases, eliminating about least 11 µs per input.
 
