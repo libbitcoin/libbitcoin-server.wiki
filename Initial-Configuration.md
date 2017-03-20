@@ -34,3 +34,17 @@ transaction_service_enabled = false
 
 ### Log
 The debug log can get large and impact performance if not managed. The most important setting is `rotation_size` as a nonzero value enabled log rotation. It is also helpful to maintain the debug log on an SSD and to rotate logs onto a disk other than that for the blockchain (SSD or HDD). The necessary settings are shown above, though appropriate paths must be selected.
+
+### Network
+Managing peers is essential during initial block download. More than three peers leads to excessive redundant block downloading, which can be seen in the debug log. Enabling incoming peers during initial block download creates unnecessary network overhead. Expiring channels periodically can be helpful in removing peers that are (or become) slow in responding to block requests.
+
+### Database
+The database should be stored on an SSD for optimal performance. Having `flush_writes` enabled significantly slows block download. For machines with less than 128 GB RAM a nonzero `cache_capacity` can improve performance. For an 8 GB machine about 10000 is recommended.
+
+### Blockchain
+The number of cores should generally be left at the default of zero. However performance can be negatively impacted with more than 32 cores, as the cost of distributing the work starts to exceed the benefit. Setting a checkpoint will cause the most costly aspects of block validation to be bypassed until that checkpoint is reached.
+
+### Node
+
+
+
