@@ -48,4 +48,4 @@ The block data can be transformed into a table and averaged as follows.
 | average| 2052 | 4402 | 0   | 275 | 62  | 3   | 6   | 44  | 4   | 6   | 11  | 0.993442     |
 
 ### Summary
-The example shows an average of 275 ms (62 µs per input) to validate a typical block with an additional 48 ms to store it. 
+The example shows an average of 275 ms (62 µs per input) to validate a typical block with an additional 48 ms to store it. Storage costs for Bitcoin Server are modestly higher given additional indexing. 
