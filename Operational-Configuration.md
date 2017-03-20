@@ -37,10 +37,10 @@ transaction_service_enabled = true
 See [Initial Configuration](Initial-Configuration#log).
 
 ### Network
-These settings simply restore the defaults after [Initial Configuration](Initial-Configuration#network).
+These settings simply restore the defaults after [Initial Configuration](Initial-Configuration#network). Also setting `self` advertises the address to peers so that the node will start to receive incoming connections.
 
 ### Database
-The database should be stored on an SSD for optimal performance. Having `flush_writes` enabled significantly slows block download. For machines with less than 128 GB RAM a nonzero `cache_capacity` can improve performance. For an 8 GB machine about 10000 is recommended.
+See [Initial Configuration](Initial-Configuration#database).
 
 ### Blockchain
 The number of cores should generally be left at the default of zero. However performance can be negatively impacted with more than 32 cores, as the cost of distributing the work starts to exceed the benefit. Setting a checkpoint will cause the most costly aspects of block validation to be bypassed until that checkpoint is reached.
