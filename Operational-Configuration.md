@@ -37,16 +37,16 @@ transaction_service_enabled = true
 See [Initial Configuration](Initial-Configuration#log).
 
 ### Network
-These settings simply restore the defaults after [Initial Configuration](Initial-Configuration#network). Also setting `self` advertises the address to peers so that the node will start to receive incoming connections.
+These settings re-enable the defaults after [Initial Configuration](Initial-Configuration#network). Also setting `self` advertises the address to peers so that the node will start to receive incoming connections.
 
 ### Database
 See [Initial Configuration](Initial-Configuration#database).
 
 ### Blockchain
-The number of cores should generally be left at the default of zero. However performance can be negatively impacted with more than 32 cores, as the cost of distributing the work starts to exceed the benefit. Setting a checkpoint will cause the most costly aspects of block validation to be bypassed until that checkpoint is reached.
+See [Initial Configuration](Initial-Configuration#database).
 
 ### Node
-Setting `block_poll_seconds = 1` for the small/early blocks prevents unnecessary delays between block polling. Otherwise there will be notable pauses every 2000 headers (or 500 blocks). As the blocks get larger this should be increased to 5 seconds at around block 200,000, 10 seconds at 300,000 and 15 seconds at 400,000. These are just approximations but with a low value you can get a lot of redundant blocks. Transaction relay should be disabled until the node is synchronized.
+Transaction relay should be re-enabled once the node is synchronized. Block polling can be set to 60 seconds once synchronized in order to reduce the occurrence of redundant block downloads.
 
 ### Server
-These settings disabled the server endpoints. This reduces unnecessary endpoint services and and transaction parsing.
+These settings re-enable the server endpoints and address subscription.
