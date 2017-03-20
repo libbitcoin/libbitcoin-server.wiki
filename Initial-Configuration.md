@@ -18,6 +18,7 @@ flush_writes = false
 # cache_capacity = 10000
 
 [blockchain]
+cores = 32
 # checkpoint = 0000000000000000014083723ed311a461c648068af8cef8a19dcd620c07a20b:450000
 
 [node]
