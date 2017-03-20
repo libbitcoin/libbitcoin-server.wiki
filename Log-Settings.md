@@ -20,3 +20,41 @@ statistics_server = 0.0.0.0:0
 # Enable verbose logging, defaults to false.
 verbose = false
 ```
+
+A log begins with a `=== startup [date time] ===` section, which includes each relevant message type and the local date-time. Each log entry is prefixed with UTC time of day (no date), entry type and the libbitcoin component from with the entry originates.
+
+#### debug_file
+This file can get large. An SSD path is recommended. This log includes all entry types. This is the only target for `DEBUG` entries, `INFO` log entries are directed to the console as well.
+```
+00:58:35.703161 DEBUG [node] ================= startup 03/17/17 17:58:35 ==================
+00:58:35.703660 INFO [node] ================= startup 03/17/17 17:58:35 ==================
+00:58:35.709695 WARNING [node] ================= startup 03/17/17 17:58:35 ==================
+00:58:35.719710 ERROR [node] ================= startup 03/17/17 17:58:35 ==================
+00:58:35.728710 FATAL [node] ================= startup 03/17/17 17:58:35 ==================
+```
+
+#### error_file
+This file is small. Entries overlap with the debug log, summarizing potential problems as `WARNING`, actual failures as `ERROR`, and aborts as `FATAL` (where possible).
+```
+01:08:24.967015 WARNING [node] ================= startup 03/17/17 18:08:24 ==================
+01:08:24.980022 ERROR [node] ================= startup 03/17/17 18:08:24 ==================
+01:08:24.992031 FATAL [node] ================= startup 03/17/17 18:08:24 ==================
+```
+
+#### archive_directory
+Ideally this should not be on the same drive as the blockchain or the debug log.
+
+#### rotation_size
+This is the byte size at which a log file is rotated. A value of zero disabled log rotation. When enabled logs (of any size) are rotated on each shutdown.
+
+#### minimum_free_space
+Oldest logs are discarded in order to preserved this number of free bytes on the archive drive.
+
+#### maximum_archive_size
+Oldest logs are discarded in order to prevent the total archive from exceeding this number of bytes.
+
+#### maximum_archive_files
+Oldest logs are discarded in order to not exceed this number of archived log files.
+
+#### verbose
+Log send and receive of all network messages and BS queries to the debug log. It is not important to use an SSD drive for archives.
