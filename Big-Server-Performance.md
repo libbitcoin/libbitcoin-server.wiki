@@ -66,4 +66,4 @@ In the case of block accept (aµs) the small server significantly outperforms th
 * Integration of compact blocks will eliminate most of the redundant deserialization (rµs) cost, saving 2 µs per input.
 * The above will shave a total of 35 µs per input from the big server, leaving 8 µs per input.
 * This reduces total block validation for the big server to 35 ms (58 ms including storage), and for the small server to 70 ms (120 ms including storage).
-* With 100% efficiency big server block validation time will be reduced to 22 ms for the big server and 26 ms for the small server. 
+* With 100% efficiency block validation time will be reduced to 22 ms for the big server and 26 ms for the small. 
