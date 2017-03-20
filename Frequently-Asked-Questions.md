@@ -300,7 +300,7 @@ history_table_buckets = 107000000
 > A: There are a number of factors, including the content of the block, size of the blockchain, transaction pool relevance, cache priming, page loading, network load, compiler optimizations, operating system, and hardware resources.
 
 #### Q: How does validation performance compare to other nodes?
-> A: We are not aware of any software that can validate a block faster. With no cache, a full set of peers, and without using compact blocks, the node deserializes and fully validates a typical full block, stores it, updates the transaction pool, and notifies peers of the new block, in under 325 ms. We expect that to be reduced to 180 ms with the implementation of a transaction pool index (due to reduced query and block accept costs) and 175 ms with compact blocks (due to reduced deserialization).
+> A: We are not aware of any software that can validate a block faster. With no cache, a full set of peers, and without using compact blocks, the node deserializes and fully validates a typical full block in under 200 ms on a [big server](Big-Server-Performance) and 257 ms on a [small server](Small-Server-Performance). We expect that to be reduced to 35 ms (and 70 ms respectively) with the implementation of a transaction pool index (due to amortized population and accept costs) and compact blocks (due to eliminated redundant deserialization).
 
 #### Q: Does a heavy server query load slow down block validation?
 > A: No, all reads run concurrently when threads are available. Block and transaction validation uses an independent priority logical thread pool, giving it precedence over server queries.
