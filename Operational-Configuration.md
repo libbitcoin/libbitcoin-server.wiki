@@ -34,7 +34,7 @@ transaction_service_enabled = true
 ```
 
 ### Log
-See [Initial Configuration](Initial-Configuration#Log).
+See [Initial Configuration](Initial-Configuration#log).
 
 ### Network
 Managing peers is essential during initial block download. More than three peers leads to excessive redundant block downloading, which can be seen in the debug log. Enabling incoming peers during initial block download creates unnecessary network overhead. Expiring channels periodically can be helpful in removing peers that are (or become) slow in responding to block requests.
