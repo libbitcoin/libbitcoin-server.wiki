@@ -52,7 +52,7 @@ The example shows an average of 191 ms (43 µs per input) to validate a typical 
 
 Data population (pµs) and deposit (dµs) costs are roughly half those of the [small server](Small-Server-Performance). These are affected by both the number of cores and the amount of RAM.
 
-Big and small server performance is very similar in the aspects of deserialization (rµs) and block check (cµs). These operations are not parallelized and as such are not improved by multiple codes. These are also context free and as such do not benefit from the improved memory-mapped file performance associated with increased RAM.
+Big and small server performance is very similar in the aspects of deserialization (rµs) and block check (cµs). These operations are not parallelized and as such are not improved by multiple cores. These are also context free and as such do not benefit from the improved memory-mapped file performance associated with increased RAM.
 
 Notice that blocks 458010, 458012 and 458014 have higher than average script costs for the small server. This is the result of lower efficiency causing more scripts to be validated for these blocks than others. In the small server example the inefficiencies are nearly identical, however the script costs are roughly four times higher for these blocks due to the lower core count.
 
