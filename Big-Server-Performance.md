@@ -59,14 +59,9 @@ Notice that blocks 458010, 458012 and 458014 have higher than average script cos
 In the case of block accept (aµs) the small server significantly outperforms the big server. This is the result of excessive parallelism. The cost of fan-out is higher than the savings from parallelism. These checks do not hit the store and are not computationally costly. There is some benefit to parallelization, but diminished returns are achieved well before 64 cores. Similarly script cost for the small server is zero for 100% efficiency blocks, besting the big server performance for the same reason.
 
 ### Futures
-Both cases of excess parallelism will be tuned in future releases, eliminating at least 11 µs per input.
-
-The introduction of a transaction index will amortize most of the remaining block accept (aµs) cost, saving 3 µs per input.
-
-The introduction of a transaction index will also amortize most of the data population (pµs) cost, saving 19 µs per input.
-
-The integration of compact blocks will eliminate most of the redundant deserialization (rµs) cost, saving 2 µs per input.
-
-These changes will shave a total of 35 µs per input from the big server, leaving 8 µs per input.
-
-This will reduce total block validation for the big server to 35 ms (58 ms including storage), and for the small server to 70 ms (120 ms including storage).
+* Both cases of excess parallelism will be tuned in future releases, eliminating at least 11 µs per input.
+* The introduction of a transaction index will amortize most of the remaining block accept (aµs) cost, saving 3 µs per input.
+* The introduction of a transaction index will also amortize most of the data population (pµs) cost, saving 19 µs per input.
+* The integration of compact blocks will eliminate most of the redundant deserialization (rµs) cost, saving 2 µs per input.
+* These changes will shave a total of 35 µs per input from the big server, leaving 8 µs per input.
+* This will reduce total block validation for the big server to 35 ms (58 ms including storage), and for the small server to 70 ms (120 ms including storage).
