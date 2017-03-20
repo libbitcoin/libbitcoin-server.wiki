@@ -1,4 +1,4 @@
-Optimal initial block download is very different from [operational configuration](Operational-Configuration). The following settings are recommended and otherwise defaults are sufficient. See additional information below.
+Optimal initial block download is very different from [operational configuration](Operational-Configuration). The following settings are recommended and otherwise defaults are sufficient. See additional information below. and also [why manual configuration is required for initial block download](https://github.com/libbitcoin/libbitcoin-server/wiki/Frequently-Asked-Questions#q-why-does-the-node-not-use-a-more-advanced-block-download-design).
 
 ```ini
 [log]
@@ -45,6 +45,6 @@ The database should be stored on an SSD for optimal performance. Having `flush_w
 The number of cores should generally be left at the default of zero. However performance can be negatively impacted with more than 32 cores, as the cost of distributing the work starts to exceed the benefit. Setting a checkpoint will cause the most costly aspects of block validation to be bypassed until that checkpoint is reached.
 
 ### Node
-
+Setting `block_poll_seconds = 1` for the small/early blocks prevents unnecessary delays between block polling. Otherwise there will be notable pauses every 2000 headers (or 500 blocks). As the blocks get larger this should be increased to 5 seconds at around block 200,000, 10 seconds at 300,000 and 15 seconds at 400,000. These are just approximations but with a low value you can get a lot of redundant blocks. Transaction relay should be disabled until the node is synchronized.
 
 
