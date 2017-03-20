@@ -49,4 +49,4 @@ See [Initial Configuration](Initial-Configuration#database).
 Transaction relay should be re-enabled once the node is synchronized. Block polling can be set to 60 seconds once synchronized in order to reduce the occurrence of redundant block downloads.
 
 ### Server
-These settings re-enable the server endpoints and address subscription.
+These settings re-enable the server endpoints and a nonzero `subscription_limit` enables address subscription.
