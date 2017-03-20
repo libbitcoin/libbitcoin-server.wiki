@@ -69,4 +69,4 @@ The integration of compact blocks will eliminate most of the deserialization (r�
 
 These changes will shave a total of 35 µs per input from the big server, leaving 8 µs per input.
 
-This will reduce total block validation to 35 ms (58 µs including storage) for the big server and for the small server 70 ms (120 µs per input).
+This will reduce total block validation for the big server to 35 ms (58 ms including storage), and for the small server to 70 ms (120 ms including storage).
