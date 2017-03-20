@@ -37,7 +37,7 @@ transaction_service_enabled = true
 See [Initial Configuration](Initial-Configuration#log).
 
 ### Network
-Managing peers is essential during initial block download. More than three peers leads to excessive redundant block downloading, which can be seen in the debug log. Enabling incoming peers during initial block download creates unnecessary network overhead. Expiring channels periodically can be helpful in removing peers that are (or become) slow in responding to block requests.
+These settings simply restore the defaults after [Initial Configuration](Initial-Configuration#network).
 
 ### Database
 The database should be stored on an SSD for optimal performance. Having `flush_writes` enabled significantly slows block download. For machines with less than 128 GB RAM a nonzero `cache_capacity` can improve performance. For an 8 GB machine about 10000 is recommended.
