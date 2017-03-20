@@ -18,6 +18,9 @@ channel_expiration_minutes = 1440
 flush_writes = false
 # cache_capacity = 10000
 
+[blockchain]
+cores = 32
+
 [node]
 block_poll_seconds = 60
 relay_transactions = true
