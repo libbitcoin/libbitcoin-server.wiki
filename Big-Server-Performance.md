@@ -58,7 +58,7 @@ Notice that blocks 458010, 458012 and 458014 have higher than average script cos
 
 In the case of block accept (aµs) the small server significantly outperforms the big server. This is the result of excessive parallelism. The cost of fan-out is higher than the savings from parallelism. These checks do not hit the store and are not computationally costly. There is some benefit to parallelization, but diminished returns are achieved well before 64 cores. Similarly script cost for the small server is zero for 100% efficiency blocks, besting the big server performance for the same reason.
 
-> Reducing the configured value of `node.minimum_byte_fee_satoshis` will increase efficiency in exchange for an increase in disk space.
+> Reducing the configured value of `node.minimum_byte_fee_satoshis` will increase efficiency in exchange for an increase in disk space. A zero value is most efficient but exposes the node to a disk exhaustion attack.
 
 > Configuration of `blockchain.use_libconsensus = true` generally increases script validation cost. Given the very low level of abstraction in comparison to libbitcoin native consensus checks, the opposite might be expected. However the libbitcoinconsensus library interface requires that each transaction and previous output be passed in serialized form.
 
