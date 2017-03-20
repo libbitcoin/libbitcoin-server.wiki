@@ -24,7 +24,7 @@ verbose = false
 A log begins with a `=== startup [date time] ===` section, which includes each relevant message type and the local date-time. Each log entry is prefixed with UTC time of day (no date), entry type and the libbitcoin component from with the entry originates.
 
 #### debug_file
-This file can get large. An SSD path is recommended. This log includes all entry types. This is the only target for `DEBUG` entries, `INFO` log entries are directed to the console as well.
+This file can get large. An SSD path is recommended. This log includes all entry types. This is the only target for `DEBUG` entries, `INFO` log entries are directed to the console as well. For debug builds this log also contains a significant rate of object construction and destruction entries. It is not recommended to use debug builds in a production environment.
 ```
 00:58:35.703161 DEBUG [node] ================= startup 03/17/17 17:58:35 ==================
 00:58:35.703660 INFO [node] ================= startup 03/17/17 17:58:35 ==================
