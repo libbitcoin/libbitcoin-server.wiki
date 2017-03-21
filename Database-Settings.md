@@ -18,3 +18,27 @@ history_table_buckets = 107000000
 # The maximum number of entries in the unspent outputs cache, defaults to 0.
 cache_capacity = 0
 ```
+
+#### directory
+The blockchain database directory, defaults to 'blockchain'.
+
+#### flush_writes
+Flush each write to disk, defaults to true.
+
+#### file_growth_rate
+Full database files increase by this percentage, defaults to 50.
+
+#### block_table_buckets
+Block hash table size, defaults to 650000.
+
+#### transaction_table_buckets
+Transaction hash table size, defaults to 110000000.
+
+#### spend_table_buckets
+Spend hash table size, defaults to 250000000.
+
+#### history_table_buckets
+History hash table size, defaults to 107000000.
+
+#### cache_capacity
+The maximum number of entries in the unspent outputs cache, defaults to 0.
