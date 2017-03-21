@@ -288,7 +288,7 @@ history_table_buckets = 107000000
 # Performance
 
 #### Q: Is there integrated performance reporting?
-> A: Yes, there is [configurable](Log-Settings#statistics_server) [statsd](https://github.com/etsy/statsd) integration, however it does not currently send any messages. There is also detailed block [validation performance]() information logged to the [console](Interpreting-Console-Out) and [debug log](Log-Settings#debug_file).
+> A: Yes, there is [configurable](Log-Settings#statistics_server) [statsd](https://github.com/etsy/statsd) integration, however it does not currently send any messages. There is also detailed [block validation performance](Big-Server-Performance) information logged to the [console](Interpreting-Console-Out) and [debug log](Log-Settings#debug_file).
 
 #### Q: Can the server run on a single thread?
 > A: Libbitcoin is both asynchronous and multi-threaded. The network stack can run on a single thread of execution, which can be configured using `network.threads`. The node can also operate on a single thread of execution, however it transfers execution from the network thread pool to the priority thread pool for validation. The priority thread pool can be configured using `blockchain.cores`. The server requires independent threads of execution for each endpoint and the number of configured query workers.
