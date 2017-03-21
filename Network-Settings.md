@@ -66,10 +66,10 @@ This section pertains to the bitcoin peer-to-peer network.
 The number of network threads is capped by the number of physical cores, however this setting allows that value to be reduced.
 
 #### protocol_maximum
-The node negotiates a common version with each peer, and always attempts to achieve this value. The negotiated version will be the lowest of this value and the a peer's advertised version. This value must neither exceed the supported maximum of 70013 nor be set below the configured minimum.
+The node [negotiates](https://en.bitcoin.it/wiki/Version_Handshake) a common version with each peer, and always attempts to achieve this value. The negotiated version will be the lowest of this value and the a peer's advertised version. This value must neither exceed the supported maximum of 70013 nor be set below the configured minimum.
 
 #### protocol_minimum
-The minimum acceptable negotiated version. If the peer advertises a version below this value the connection will be terminated. This value must neither exceed the configured maximum nor be set below the supported minimum of 31402.
+The minimum acceptable [negotiates](https://en.bitcoin.it/wiki/Version_Handshake) version. If the peer advertises a version below this value the connection will be terminated. This value must neither exceed the configured maximum nor be set below the supported minimum of 31402.
 
 #### services
 The services exposed by own network connections and expected of peers. This value is defined by the [version message](https://en.bitcoin.it/wiki/Protocol_documentation#version) and should generally be set to 1.
