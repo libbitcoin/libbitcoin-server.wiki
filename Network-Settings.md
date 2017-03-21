@@ -61,13 +61,13 @@ seed = seed.voskuil.org:8333
 #seed = testnet-seed.voskuil.org:18333
 ```
 #### threads
-The minimum number of threads in the network threadpool, defaults to 0 (physical cores).
+The number of network threads is capped by the number of physical cores, however this setting allows that value to be reduced.
 
 #### protocol_maximum
-The maximum network protocol version, defaults to 70013.
+The node negotiates a common version with each peer, and always attempts to achieve this value. The negotiated version will be the lowest of this value and the a peer's advertised version. This value must neither exceed the supported maximum of 70013 nor be set below the configured minimum.
 
 #### protocol_minimum
-The minimum network protocol version, defaults to 31402.
+The minimum acceptable negotiated version. If the peer advertises a version below this value the connection will be terminated. This value must neither exceed the configured maximum nor be set below the supported minimum of 31402.
 
 #### services
 The services exposed by network connections, defaults to 1 (full node).
@@ -78,7 +78,7 @@ The magic number for message headers, defaults to 3652501241 (use 118034699 for 
 #### validate_checksum
 Validate the checksum of network messages, defaults to false.
 
-#### inbound_port =
+#### inbound_port
 The port for incoming connections, defaults to 8333 (use 18333 for testnet).
 
 #### inbound_connections
