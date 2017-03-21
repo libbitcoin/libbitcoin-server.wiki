@@ -60,3 +60,65 @@ seed = seed.voskuil.org:8333
 #seed = testnet-seed.bitcoin.schildbach.de:18333
 #seed = testnet-seed.voskuil.org:18333
 ```
+#### threads
+The minimum number of threads in the network threadpool, defaults to 0 (physical cores).
+
+#### protocol_maximum
+The maximum network protocol version, defaults to 70013.
+
+#### protocol_minimum
+The minimum network protocol version, defaults to 31402.
+
+#### services
+The services exposed by network connections, defaults to 1 (full node).
+
+#### identifier 
+The magic number for message headers, defaults to 3652501241 (use 118034699 for testnet).
+
+#### validate_checksum
+Validate the checksum of network messages, defaults to false.
+
+#### inbound_port =
+The port for incoming connections, defaults to 8333 (use 18333 for testnet).
+
+#### inbound_connections
+The target number of incoming network connections, defaults to 8.
+
+#### outbound_connections
+The target number of outgoing network connections, defaults to 8.
+
+#### manual_attempt_limit
+The attempt limit for manual connection establishment, defaults to 0 (forever).
+
+#### connect_batch_size
+he number of concurrent attempts to establish one connection, defaults to 5.
+
+#### connect_timeout_seconds
+The time limit for connection establishment, defaults to 5.
+
+#### channel_handshake_seconds
+The time limit to complete the connection handshake, defaults to 30.
+
+#### channel_heartbeat_minutes
+The time between ping messages, defaults to 5.
+
+#### channel_inactivity_minutes
+The inactivity time limit for any connection, defaults to 30.
+
+#### channel_expiration_minutes
+The age limit for any connection, defaults to 1440.
+
+#### channel_germination_seconds
+The time limit for obtaining seed addresses, defaults to 30.
+# The maximum number of peer hosts in the pool, defaults to 1000.
+#### host_pool_capacity = 1000
+# The peer hosts cache file path, defaults to 'hosts.cache'.
+#### hosts_file = hosts.cache
+# The advertised public address of this node, defaults to none.
+#### self = 0.0.0.0:0
+# IP address to disallow as a peer, multiple entries allowed.
+#### blacklist = 127.0.0.1
+# A persistent peer node, multiple entries allowed.
+#### peer = mainnet.libbitcoin.net:8333
+# A seed node for initializing the host pool, multiple entries allowed, defaults shown.
+#### seed = seed.bitcoin.sipa.be:8333
