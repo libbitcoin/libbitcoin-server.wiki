@@ -10,3 +10,15 @@ relay_transactions = true
 # Request transactions on each channel start, defaults to true.
 refresh_transactions = true
 ```
+
+#### block_poll_seconds
+The time period for block polling after initial block download, defaults to 1 (0 disables).
+
+#### minimum_byte_fee_satoshis
+The minimum fee per byte required for transaction acceptance, defaults to 1.
+
+# 
+#### relay_transactions
+Request that peers relay transactions, defaults to true.
+# Request transactions on each channel start, defaults to true.
+#### refresh_transactions = true
