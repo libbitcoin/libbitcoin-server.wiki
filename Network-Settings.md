@@ -110,14 +110,18 @@ The age limit for any connection, defaults to 1440.
 
 #### channel_germination_seconds
 The time limit for obtaining seed addresses, defaults to 30.
-# The maximum number of peer hosts in the pool, defaults to 1000.
-#### host_pool_capacity = 1000
-# The peer hosts cache file path, defaults to 'hosts.cache'.
-#### hosts_file = hosts.cache
-# The advertised public address of this node, defaults to none.
-#### self = 0.0.0.0:0
-# IP address to disallow as a peer, multiple entries allowed.
-#### blacklist = 127.0.0.1
+
+#### host_pool_capacity
+The maximum number of peer hosts in the pool, defaults to 1000.
+
+#### hosts_file
+The peer hosts cache file path, defaults to 'hosts.cache'.
+
+#### self
+The advertised public address of this node, defaults to none.
+
+# 
+#### blacklist
 # A persistent peer node, multiple entries allowed.
 #### peer = mainnet.libbitcoin.net:8333
 # A seed node for initializing the host pool, multiple entries allowed, defaults shown.
