@@ -120,9 +120,11 @@ The peer hosts cache file path, defaults to 'hosts.cache'.
 #### self
 The advertised public address of this node, defaults to none.
 
-# 
 #### blacklist
-# A persistent peer node, multiple entries allowed.
-#### peer = mainnet.libbitcoin.net:8333
-# A seed node for initializing the host pool, multiple entries allowed, defaults shown.
-#### seed = seed.bitcoin.sipa.be:8333
+IP address to disallow as a peer, multiple entries allowed.
+
+#### peer
+A persistent peer node, multiple entries allowed.
+
+#### seed
+A seed node for initializing the host pool, multiple entries allowed, defaults shown.
