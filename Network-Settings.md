@@ -123,10 +123,10 @@ Since the file is only read and written at startup and shutdown respectively, th
 If set this value is returned in the version [negotiation](https://en.bitcoin.it/wiki/Version_Handshake), unsolicited at connect in the `addr` message, and in response to `getaddr` requests.
 
 #### blacklist
-IP address to disallow as a peer, multiple entries allowed.
+The node automatically drops connections to itself based on [version nonce](https://en.bitcoin.it/wiki/Protocol_documentation#version) correlation. Blocking localhost is however necessary to block connection from another local node. Blocking a host addresses is not a security measure, as given sufficient network access IP addresses can be spoofed. However it can be useful.
 
 #### peer
-A persistent peer node, multiple entries allowed.
+Each of these addresses will be reconnected at any time they are dropped. Sequential connection attempts can be limited by setting `manual_attempt_limit`.
 
 #### seed
-A seed node for initializing the host pool, multiple entries allowed, defaults shown.
+Seeding is skipped if any addresses are populated in the host cache at startup.
