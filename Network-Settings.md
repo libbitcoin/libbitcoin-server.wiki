@@ -96,10 +96,10 @@ Peers configured using the `peer` setting are called "manual". When a manual pee
 Typically the host pool is populated with a significant number of unreachable peers. Batch connection attempts to concurrently connect to a set of peers for each configured outbound connection. So with `outbound_connections = 8` and `connect_batch_size = 5` the node will gather `8 * 5 = 40` host addresses and simultaneously attempt connection to each. The first peer from each set to connect is retained and the others in the set are dropped. If a set does not connect before `connect_timeout_seconds`, or if a connection is dropped, the process is reset for that connection. This significantly reduces connection time and tends to result in faster peers and/or lower latency connections (since these are the first to connect). When setting a large number of outbound connections this value should be reduced.
 
 #### connect_timeout_seconds
-The time limit for connection establishment, defaults to 5.
+This value controls expiration of individual outbound and manual connection attempts.
 
 #### channel_handshake_seconds
-The time limit to complete the connection handshake, defaults to 30.
+This value controls expiration of version [negotiation](https://en.bitcoin.it/wiki/Version_Handshake). The prevents the node from waiting indefinitely on a peer that fails to send a `version` message, or to respond with a `verack` message, in a timely manner.
 
 #### channel_heartbeat_minutes
 The time between ping messages, defaults to 5.
