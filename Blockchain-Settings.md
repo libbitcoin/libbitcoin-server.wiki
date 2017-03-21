@@ -39,3 +39,21 @@ checkpoint = 00000000000000004d9b4ef50f0f9d686fd69db2e03af35a100370c64632a983:29
 #checkpoint = 000000000001a7c0aaa2630fbb2c0e476aafffc60f82177375b2aaa22209f606:500000
 #checkpoint = 000000000000624f06c69d3a9fe8d25e0a9030569128d63ad1b704bbb3059a16:600000
 ```
+
+#### cores
+The number of cores dedicated to block validation, defaults to 0 (physical cores).
+
+#### priority
+This defaults to false for server and true for node.
+
+#### use_libconsensus
+Use libconsensus for script validation if integrated, defaults to false.
+
+#### reorganization_limit
+The maximum reorganization depth, defaults to 256 (0 for unlimited).
+
+#### block_version
+The block version for block creation and transaction pool validation, defaults to 4.
+
+#### checkpoint
+A hash:height checkpoint, multiple entries allowed, defaults shown.
