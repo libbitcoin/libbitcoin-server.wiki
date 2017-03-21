@@ -84,13 +84,13 @@ Validate the checksum number for message headers. The checksum is defined by [me
 If set to 0 no incoming connections are allowed.
 
 #### inbound_connections
-The target number of incoming network connections, defaults to 8.
+This is a target value, however due to asynchronous operation it is possible that this value can be exceeded temporarily. The port configuration must be nonzero for incoming connections to be accepted. The host address must be configured in `self` for the host to be advertised to peers. When using ensure that firewalls are configured to allow/relay incoming connections as necessary.
 
 #### outbound_connections
-The target number of outgoing network connections, defaults to 8.
+This requires an address pool, either seeded after startup or populated before startup.
 
 #### manual_attempt_limit
-The attempt limit for manual connection establishment, defaults to 0 (forever).
+Peers configured using the `peer` setting are called "manual". When a manual peer is not connected the node will continue to attempt to connect (or reconnect) indefinitely. Set this value to limit the number of of attempts. The attempt count is reset upon connection.
 
 #### connect_batch_size
 he number of concurrent attempts to establish one connection, defaults to 5.
