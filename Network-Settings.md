@@ -102,25 +102,25 @@ This value controls expiration of individual outbound and manual connection atte
 This value controls expiration of version [negotiation](https://en.bitcoin.it/wiki/Version_Handshake). The prevents the node from waiting indefinitely on a peer that fails to send a `version` message, or to respond with a `verack` message, in a timely manner.
 
 #### channel_heartbeat_minutes
-The time between ping messages, defaults to 5.
+A `ping` message is sent on this interval. If the interval passes without receiving a `pong` message (as applicable to the protocol level) the channel is dropped.
 
 #### channel_inactivity_minutes
-The inactivity time limit for any connection, defaults to 30.
+If the time between incoming messages exceeds this value the channel is dropped. This is useful in the case of protocol versions prior to 60001, which lack the pong message.
 
 #### channel_expiration_minutes
-The age limit for any connection, defaults to 1440.
+Each channel is terminated no later than this period after connection. This can be useful in ensuring that no very slow or poorly-connected peer is able to hold on to a port indefinitely. This includes manual connections, which are automatically reestablished after being dropped.
 
 #### channel_germination_seconds
-The time limit for obtaining seed addresses, defaults to 30.
+This value controls expiration of the seeding process for each configured seed node. The prevents the node from waiting indefinitely on a seed node that fails to send an `addr` message in a timely manner.
 
 #### host_pool_capacity
-The maximum number of peer hosts in the pool, defaults to 1000.
+This value can be increased significantly though this can have a minor impact on performance.
 
 #### hosts_file
-The peer hosts cache file path, defaults to 'hosts.cache'.
+Since the file is only read and written at startup and shutdown respectively, this file does not require a high performance drive and can reside in any file system location. The file is a simple list of standard format host addresses. The values can be manually populated before starting, one per line of the text file. If there are **any** addresses in the file the seeding processes is bypassed. Each connection may contributes addresses to the list, though these are not written to the file until shutdown.
 
 #### self
-The advertised public address of this node, defaults to none.
+If set this value is returned in the version [negotiation](https://en.bitcoin.it/wiki/Version_Handshake), unsolicited at connect in the `addr` message, and in response to `getaddr` requests.
 
 #### blacklist
 IP address to disallow as a peer, multiple entries allowed.
