@@ -68,22 +68,38 @@ Enable the block publishing service, defaults to true.
 # 
 #### transaction_service_enabled
 Enable the transaction publishing service, defaults to true.
-# The public query endpoint, defaults to 'tcp://*:9091'.
+
+# 
 #### public_query_endpoint = tcp://*:9091
-# The public heartbeat endpoint, defaults to 'tcp://*:9092'.
+The public query endpoint, defaults to 'tcp://*:9091'.
+
+# 
 #### public_heartbeat_endpoint = tcp://*:9092
-# The public block publishing endpoint, defaults to 'tcp://*:9093'.
+The public heartbeat endpoint, defaults to 'tcp://*:9092'.
+
+# 
 #### public_block_endpoint = tcp://*:9093
-# The public transaction publishing endpoint, defaults to 'tcp://*:9094'.
+The public block publishing endpoint, defaults to 'tcp://*:9093'.
+
+# 
 #### public_transaction_endpoint = tcp://*:9094
-# The secure query endpoint, defaults to 'tcp://*:9081'.
+The public transaction publishing endpoint, defaults to 'tcp://*:9094'.
+
+# 
 #### secure_query_endpoint = tcp://*:9081
-# The secure heartbeat endpoint, defaults to 'tcp://*:9082'.
+The secure query endpoint, defaults to 'tcp://*:9081'.
+
+# 
 #### secure_heartbeat_endpoint = tcp://*:9082
-# The secure block publishing endpoint, defaults to 'tcp://*:9083'.
+The secure heartbeat endpoint, defaults to 'tcp://*:9082'.
+
+# 
 #### secure_block_endpoint = tcp://*:9083
-# The secure transaction publishing endpoint, defaults to 'tcp://*:9084'.
+The secure block publishing endpoint, defaults to 'tcp://*:9083'.
+
+# 
 #### secure_transaction_endpoint = tcp://*:9084
+
 # The Z85-encoded private key of the server, enables secure endpoints.
 #### server_private_key =
 # Allowed Z85-encoded public key of the client, multiple entries allowed.
