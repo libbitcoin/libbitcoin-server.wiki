@@ -60,6 +60,8 @@ seed = seed.voskuil.org:8333
 #seed = testnet-seed.bitcoin.schildbach.de:18333
 #seed = testnet-seed.voskuil.org:18333
 ```
+This section pertains to the bitcoin peer-to-peer network.
+
 #### threads
 The number of network threads is capped by the number of physical cores, however this setting allows that value to be reduced.
 
@@ -70,16 +72,16 @@ The node negotiates a common version with each peer, and always attempts to achi
 The minimum acceptable negotiated version. If the peer advertises a version below this value the connection will be terminated. This value must neither exceed the configured maximum nor be set below the supported minimum of 31402.
 
 #### services
-The services exposed by network connections, defaults to 1 (full node).
+The services exposed by own network connections and expected of peers. This value is defined by the [version message](https://en.bitcoin.it/wiki/Protocol_documentation#version) and should generally be set to 1.
 
 #### identifier 
-The magic number for message headers, defaults to 3652501241 (use 118034699 for testnet).
+The magic number for message headers. This value is defined by [message structure](https://en.bitcoin.it/wiki/Protocol_documentation#Message_structure) and must match the intended network.
 
 #### validate_checksum
-Validate the checksum of network messages, defaults to false.
+Validate the checksum number for message headers. The checksum is defined by [message structure](https://en.bitcoin.it/wiki/Protocol_documentation#Message_structure). For compatibility message checksum values are always written but validation is costly and entirely unnecessary.
 
 #### inbound_port
-The port for incoming connections, defaults to 8333 (use 18333 for testnet).
+If set to 0 no incoming connections are allowed.
 
 #### inbound_connections
 The target number of incoming network connections, defaults to 8.
