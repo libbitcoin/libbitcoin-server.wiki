@@ -23,7 +23,7 @@ cache_capacity = 0
 The blockchain database directory, defaults to 'blockchain'.
 
 #### flush_writes
-Flush each write to disk, defaults to true.
+This defaults to true for server and false for node.
 
 #### file_growth_rate
 Full database files increase by this percentage, defaults to 50.
