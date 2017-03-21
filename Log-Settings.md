@@ -42,7 +42,7 @@ This file is small. Entries overlap with the debug log, summarizing potential pr
 ```
 
 #### archive_directory
-Ideally this should not be on the same drive as the blockchain or the debug log.
+Ideally this should not be on the same drive as the blockchain or the debug log. It is not important to use an SSD drive for archives.
 
 #### rotation_size
 This is the byte size at which a log file is rotated. A value of zero disabled log rotation. When enabled logs (of any size) are rotated on each shutdown.
@@ -60,4 +60,4 @@ Oldest logs are discarded in order to not exceed this number of archived log fil
 This is a statsd UDP sink for statistics logging. This is initialized if configured, but no messages are currently written.
 
 #### verbose
-Log send and receive of all network messages and BS queries to the debug log. It is not important to use an SSD drive for archives.
+Log send and receive of all network messages and BS queries to the debug log.
