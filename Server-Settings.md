@@ -48,22 +48,22 @@ If this is set to 0 (default) all payment addresses in standard inputs and outpu
 Disable public endpoints, defaults to false.
 
 #### query_workers
-The number of query worker threads per endpoint, defaults to 1 (0 disables service).
+A single query worker (default) can handle a large number of requests. Enable multiple workers to to allow for concurrent query execution as desired.
 
 #### subscription_limit
-See the [subscription](Client-Server-Interface#addresssubscribe2) interface.
+See the [subscription](Client-Server-Interface#addresssubscribe2) interface. This setting has no effect if there are no query workers.
 
 #### subscription_expiration_minutes
-After this amount of time has passed after registering a [subscription](Client-Server-Interface#addresssubscribe2) the registration may be purged unless renewed. Clients may also explicitly [unsubscribe](Client-Server-Interface#addressunsubscribe2).
+After this amount of time has passed after registering a [subscription](Client-Server-Interface#addresssubscribe2) the registration may be purged unless renewed. Clients may also explicitly [unsubscribe](Client-Server-Interface#addressunsubscribe2). This setting has no effect if there are no query workers.
 
 #### heartbeat_interval_seconds 
-The heartbeat interval, defaults to 5 (0 disables service).
+The heartbeat endpoint publishing interval.
 
 #### block_service_enabled
-Enable the block publishing service, defaults to true.
+Enable the block publishing service.
 
 #### transaction_service_enabled
-Enable the transaction publishing service, defaults to true.
+Enable the transaction publishing service.
 
 #### public_query_endpoint
 [Bind](http://api.zeromq.org/4-2:zmq-bind) the public [query](Client-Server-Interface) socket to this endpoint.
