@@ -41,4 +41,4 @@ Spend hash table size, defaults to 250000000.
 History hash table size, defaults to 107000000.
 
 #### cache_capacity
-The maximum number of entries in the unspent outputs cache, defaults to 0.
+The implementation maintains no unspent output (UTXO) database apart from transactions. However a configurable unspent output cache is implemented internal to the database. By default there is no allocation for cache, which is optimal for machines with high levels of RAM. Other machines should configure this value. The number represents a count of transactions, where the unspent outputs of these transactions are maintained in a circular buffer, ordered by age, until they are either spent or the transaction is pushed out of the buffer by new transactions. Since full blocks are on the order of 5,000 transactions, a value of 10,000 represents about two such blocks worth of unspent outputs.
