@@ -78,7 +78,7 @@ The public block publishing endpoint, defaults to 'tcp://*:9093'.
 The public transaction publishing endpoint, defaults to 'tcp://*:9094'.
 
 #### secure_query_endpoint = tcp://*:9081
-[Bind](http://api.zeromq.org/4-2:zmq-bind) the secure query socket to this endpoint.
+[Bind](http://api.zeromq.org/4-2:zmq-bind) the secure [query](Client-Server-Interface) socket to this endpoint.
 
 #### secure_heartbeat_endpoint = tcp://*:9082
 [Bind](http://api.zeromq.org/4-2:zmq-bind) the secure heartbeat socket to this endpoint.
@@ -90,10 +90,10 @@ The public transaction publishing endpoint, defaults to 'tcp://*:9094'.
 [Bind](http://api.zeromq.org/4-2:zmq-bind) the secure transaction publishing socket to this endpoint.
 
 #### server_private_key
-See [secure server setup](https://github.com/libbitcoin/libbitcoin-server/wiki/Secure-Server-Setup).
+See [secure server setup](Secure-Server-Setup).
 
 #### client_public_key
-See [restricted clients setup](https://github.com/libbitcoin/libbitcoin-server/wiki/Restricted-Clients-Setup).
+See [restricted clients setup](Restricted-Clients-Setup).
 
 #### client_address
-See [filtered  clients setup](https://github.com/libbitcoin/libbitcoin-server/wiki/Filtered-Clients-Setup).
+See [filtered  clients setup](Filtered-Clients-Setup).
