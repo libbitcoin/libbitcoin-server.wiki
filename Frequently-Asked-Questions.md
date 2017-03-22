@@ -1,6 +1,9 @@
 #### Q: What is Libbitcoin?
 > A: Libbitcoin is a Bitcoin development toolkit in C++. Included with the toolkit are three console applications: Bitcoin Server (BS), Bitcoin Node (BN) and Bitcoin Explorer (BX).
 
+#### Q: Is Libbitcoin a fork of another implementation?
+> A: No. Libbitcoin is the oldest implementation of Bitcoin that is not a fork of the Satoshi code. The implementation is dramatically different and contains no Satoshi source.
+
 #### Q: What is Bitcoin Server?
 > A: BS is a Bitcoin full node and query server, built on [libbitcoin-node](https://github.com/libbitcoin/libbitcoin-node) and [libbitcoin-protocol](https://github.com/libbitcoin/libbitcoin-protocol). It is conceptually similar to [Electrum Server](https://github.com/spesmilo/electrum-server) except that its [query interface](https://github.com/libbitcoin/libbitcoin-server/wiki/Client-Server-Interface) is more generalized and it incorporates its own full node (in contrast to Electrum's use of bitcoind). By default BS indexes every payment address (and stealth payment) in the entire blockchain. BS is a console application implemented as a thin command line and configuration settings wrapper around the [libbitcoin-server](https://github.com/libbitcoin/libbitcoin-server) development library. As such it provides developers with a complete implementation example.
 
