@@ -42,7 +42,7 @@ secure_transaction_endpoint = tcp://*:9084
 ```
 
 #### index_start_height
-The lower limit of address and spend indexing, defaults to 0.
+If this is set to 0 (default) all payment addresses in standard inputs and outputs, as well as all stealth metadata, is indexed. This is a [large amount](https://github.com/libbitcoin/libbitcoin-server/wiki/Hardware#storage-space) of information. To limit this indexing to more recent heights set this value to the desired starting height. This value can be safely changed at any time however the resulting index gaps will affect query results.
 
 #### secure_only
 Disable public endpoints, defaults to false.
@@ -78,22 +78,22 @@ The public block publishing endpoint, defaults to 'tcp://*:9093'.
 The public transaction publishing endpoint, defaults to 'tcp://*:9094'.
 
 #### secure_query_endpoint = tcp://*:9081
-The secure query endpoint, defaults to 'tcp://*:9081'.
+[Bind](http://api.zeromq.org/4-2:zmq-bind) the secure query socket to this endpoint.
 
 #### secure_heartbeat_endpoint = tcp://*:9082
-The secure heartbeat endpoint, defaults to 'tcp://*:9082'.
+[Bind](http://api.zeromq.org/4-2:zmq-bind) the secure heartbeat socket to this endpoint.
 
 #### secure_block_endpoint = tcp://*:9083
-The secure block publishing endpoint, defaults to 'tcp://*:9083'.
+[Bind](http://api.zeromq.org/4-2:zmq-bind) the secure block publishing socket to this endpoint.
 
 #### secure_transaction_endpoint = tcp://*:9084
-The secure transaction publishing endpoint, defaults to 'tcp://*:9084'.
+[Bind](http://api.zeromq.org/4-2:zmq-bind) the secure transaction publishing socket to this endpoint.
 
 #### server_private_key
-The Z85-encoded private key of the server, enables secure endpoints.
+See [secure server setup](https://github.com/libbitcoin/libbitcoin-server/wiki/Secure-Server-Setup).
 
 #### client_public_key
-Allowed Z85-encoded public key of the client, multiple entries allowed.
+See [restricted clients setup](https://github.com/libbitcoin/libbitcoin-server/wiki/Restricted-Clients-Setup).
 
 #### client_address
-Allowed client IP address, multiple entries allowed.
+See [filtered  clients setup](https://github.com/libbitcoin/libbitcoin-server/wiki/Filtered-Clients-Setup).
