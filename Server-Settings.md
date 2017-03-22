@@ -51,10 +51,10 @@ Disable public endpoints, defaults to false.
 The number of query worker threads per endpoint, defaults to 1 (0 disables service).
 
 #### subscription_limit
-The maximum number of subscriptions, defaults to 0 (disabled).
+See the [subscription](Client-Server-Interface#addresssubscribe2) interface.
 
 #### subscription_expiration_minutes
-The subscription expiration time, defaults to 10.
+After this amount of time has passed after registering a [subscription](Client-Server-Interface#addresssubscribe2) the registration may be purged unless renewed. Clients may also explicitly [unsubscribe](Client-Server-Interface#addressunsubscribe2).
 
 #### heartbeat_interval_seconds 
 The heartbeat interval, defaults to 5 (0 disables service).
