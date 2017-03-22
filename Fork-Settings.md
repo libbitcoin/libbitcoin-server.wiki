@@ -18,22 +18,22 @@ bip90 = true
 ```
 
 #### easy_blocks
-Allow minimum difficulty blocks, defaults to false (use true for testnet).
+See [testnet differences](https://en.bitcoin.it/wiki/Testnet#Differences).
 
 #### bip16
-Add pay-to-script-hash processing, defaults to true (soft fork).
+See [BIP16](https://github.com/bitcoin/bips/blob/master/bip-0016.mediawiki).
 
 #### bip30
-Disallow collision of unspent transaction hashes, defaults to true (hard fork).
+See [BIP30](https://github.com/bitcoin/bips/blob/master/bip-0030.mediawiki).
 
 #### bip34
-Coinbase input must include block height, defaults to true (soft fork).
+See [BIP34](https://github.com/bitcoin/bips/blob/master/bip-0034.mediawiki).
 
 #### bip66
-Require strict signature encoding, defaults to true (soft fork).
+See [BIP66](https://github.com/bitcoin/bips/blob/master/bip-0066.mediawiki).
 
 #### bip65
-Add check locktime verify op code, defaults to true (soft fork).
+See [BIP65](https://github.com/bitcoin/bips/blob/master/bip-0065.mediawiki).
 
 #### bip90
-Assume bip34, bip65, and bip66 activation if enabled, defaults to true (hard fork).
+See [BIP90](https://github.com/bitcoin/bips/blob/master/bip-0090.mediawiki).
