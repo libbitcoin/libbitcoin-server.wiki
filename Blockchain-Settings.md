@@ -41,19 +41,19 @@ checkpoint = 00000000000000004d9b4ef50f0f9d686fd69db2e03af35a100370c64632a983:29
 ```
 
 #### cores
-The number of cores dedicated to block validation, defaults to 0 (physical cores).
+This value can have a significant effect on block and transaction validation performance and does not affect other operations. It is typically best to leave it at zero (default). However with a large number of cores it may be worth experimenting with limiting parallelism, at least following chain validation.
 
 #### priority
-This defaults to false for server and true for node.
+This defaults to false for server and true for node. Setting this to true improves validation performance. If the node is consuming too much CPU (e.g. causing slow response in other applications) this can be set to false.
 
 #### use_libconsensus
-Use libconsensus for script validation if integrated, defaults to false.
+This requires that [libbitcoin-consensus](https://github.com/libbitcoin/libbitcoin-consensus) is linked in the build. This causes the satoshi client's consensus code to be used for script validation (only). Depending on compiler, optimizations and platform this can reduce performance or improve it. Linux performance is typically better with this set to false and Windows performance may be significantly better with it set to true.
 
 #### reorganization_limit
-The maximum reorganization depth, defaults to 256 (0 for unlimited).
+Valid blocks in a weak branch are held in memory (block pool). When the block that connects to the strong chain falls below this depth it is pruned, along with all of its descendants. This effectively limits the depth of possible reorganization. This value can be set to very high value though that causes increased memory consumption.
 
 #### block_version
 The block version for block creation and transaction pool validation, defaults to 4.
 
 #### checkpoint
-A hash:height checkpoint, multiple entries allowed, defaults shown.
+Blocks at or below the highest checkpoint are not fully validated. This can significantly increase initial block download. It is recommended that the chain be validated and checkpoints recorded for future use. Relying on checkpoints from third parties basically defers validation of the chain to those parties.
