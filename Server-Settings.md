@@ -65,28 +65,28 @@ Enable the block publishing service, defaults to true.
 #### transaction_service_enabled
 Enable the transaction publishing service, defaults to true.
 
-#### public_query_endpoint = tcp://*:9091
-The public query endpoint, defaults to 'tcp://*:9091'.
+#### public_query_endpoint
+[Bind](http://api.zeromq.org/4-2:zmq-bind) the public [query](Client-Server-Interface) socket to this endpoint.
 
-#### public_heartbeat_endpoint = tcp://*:9092
-The public heartbeat endpoint, defaults to 'tcp://*:9092'.
+#### public_heartbeat_endpoint
+[Bind](http://api.zeromq.org/4-2:zmq-bind) the public heartbeat socket to this endpoint.
 
-#### public_block_endpoint = tcp://*:9093
-The public block publishing endpoint, defaults to 'tcp://*:9093'.
+#### public_block_endpoint
+[Bind](http://api.zeromq.org/4-2:zmq-bind) the public block publishing socket to this endpoint.
 
-#### public_transaction_endpoint = tcp://*:9094
-The public transaction publishing endpoint, defaults to 'tcp://*:9094'.
+#### public_transaction_endpoint
+[Bind](http://api.zeromq.org/4-2:zmq-bind) the public transaction publishing socket to this endpoint.
 
-#### secure_query_endpoint = tcp://*:9081
+#### secure_query_endpoint
 [Bind](http://api.zeromq.org/4-2:zmq-bind) the secure [query](Client-Server-Interface) socket to this endpoint.
 
-#### secure_heartbeat_endpoint = tcp://*:9082
+#### secure_heartbeat_endpoint
 [Bind](http://api.zeromq.org/4-2:zmq-bind) the secure heartbeat socket to this endpoint.
 
-#### secure_block_endpoint = tcp://*:9083
+#### secure_block_endpoint
 [Bind](http://api.zeromq.org/4-2:zmq-bind) the secure block publishing socket to this endpoint.
 
-#### secure_transaction_endpoint = tcp://*:9084
+#### secure_transaction_endpoint
 [Bind](http://api.zeromq.org/4-2:zmq-bind) the secure transaction publishing socket to this endpoint.
 
 #### server_private_key
