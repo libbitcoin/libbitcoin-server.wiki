@@ -12,13 +12,13 @@ refresh_transactions = true
 ```
 
 #### block_poll_seconds
-The time period for block polling after initial block download, defaults to 1 (0 disables).
+See initial block download [efficiency](Frequently-Asked-Questions#q-how-efficient-is-initial-block-download) and [why](Frequently-Asked-Questions#q-why-does-the-node-not-use-a-more-advanced-block-download-design) and [configuring polling](Initial-Configuration#node).
 
 #### minimum_byte_fee_satoshis
-The minimum fee per byte required for transaction acceptance, defaults to 1.
+This controls both the limit accepted by the node and the relay level request of its peers. Any floating point value is valid. Setting this to 0 exposes the node to a low cost disk exhaustion attack.
  
 #### relay_transactions
-Request that peers relay transactions, defaults to true.
+This should be disabled during initial block download.
 
 #### refresh_transactions
-Request transactions on each channel start, defaults to true.
+This causes the node to request the mempool of each capable peer upon connection. This is automatically disabled when `relay_transactions` is false. This can help warm up the transaction pool quickly. Since the transaction pool is just the disk-based transaction store the node can be restarted with this setting disabled (immediately after warming up the pool), at which point the pool should remain primed.
