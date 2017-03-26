@@ -89,7 +89,7 @@ bitcoin p2p port:    18333
 ```
 
 # Server Status
-The current server status may be verified using the following set of commands. Note that the `fetch-height` PUBLIC_KEY argument is not supported in bx version3 as this feature was added post-version3 release, so the value must be entered in the configuration file.
+The current server status may be verified using the following set of commands. Note that the `fetch-height` PUBLIC_KEY argument is not supported in bx v3.0 as this feature was added after release, so the value must be entered in the configuration file. The current version3 (pending v3.1) and master (pending v4.0) branches do implement the additional argument.
 ```
 bx fetch-height tcp://mainnet1.libbitcoin.net:9091
 bx fetch-height tcp://mainnet2.libbitcoin.net:9091
