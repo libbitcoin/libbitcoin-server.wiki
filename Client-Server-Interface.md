@@ -197,7 +197,7 @@ RESPONSE
 # Version 3 (new)
 
 #### address.subscribe2
-This query subscribes to receive notifications of confirmed and unconfirmed transactions that pertain to a given prefix. The prefix is a bit field representing either a stealth payment (0 to 32 bits) or payment address (0 to 160 bits) as derived from a [standard](Standardness) input or output script. A prefix of 32 bits or less may match both stealth payments and payment addresses. A single subscription may cause the same transaction to be sent multiple times, including upon acceptance as unconfirmed and as confirmed. The query performs subscription renewal when it encounters a subscription for a client and prefix that is already subscribed. Subscriptions otherwise expire, as [configured](Configuration-Settings) at the server. If the notification code is nonzero (error) then the remainder of the message is not sent.
+This query subscribes to receive notifications of confirmed and unconfirmed transactions that pertain to a given prefix. The prefix is a bit field representing either a stealth payment (8 to 32 bits) or payment address (8 to 160 bits) as derived from a [standard](Standardness) input or output script. A prefix of 32 bits or less may match both stealth payments and payment addresses. A single subscription may cause the same transaction to be sent multiple times, including upon acceptance as unconfirmed and as confirmed. The query performs subscription renewal when it encounters a subscription for a client and prefix that is already subscribed. Subscriptions otherwise expire, as [configured](Configuration-Settings) at the server. If the notification code is nonzero (error) then the remainder of the message is not sent.
 
 REQUEST
 ```
@@ -206,7 +206,7 @@ REQUEST
 +-+-----------------------------------------|
 |b|                                         |
 |i|       address or stealth prefix         |
-|t|   [0..20 bytes as computed from bits]   |
+|t|   [1..20 bytes as computed from bits]   |
 |s|                                         |
 +-+-----------------------------------------|
 ```
@@ -238,7 +238,7 @@ REQUEST
 +-+-----------------------------------------|
 |b|                                         |
 |i|       address or stealth prefix         |
-|t|   [0..20 bytes as computed from bits]   |
+|t|   [1..20 bytes as computed from bits]   |
 |s|                                         |
 +-+-----------------------------------------|
 ```
@@ -306,7 +306,7 @@ RESPONSE
 ```
 
 #### blockchain.fetch_stealth2
-This query returns stealth payment metadata for use in discovering payments made to a stealth address and advertised via a stealth prefix saved to a transaction in the blockchain. The server identifies relevant transactions by parsing [standard](Standardness) stealth outputs for potential stealth payment metadata. The stealth prefix is limited to [0..4] bytes, as computed from the `bits` value (the maximum size is show below). The caller may set the start `height` of the request, in which case records that precede the height will be missing. The server may have a [height-limited](Configuration-Settings) index of stealth metadata, in which case records that precede the limit will be missing. It is not possible to determine from a response whether records are missing.
+This query returns stealth payment metadata for use in discovering payments made to a stealth address and advertised via a stealth prefix saved to a transaction in the blockchain. The server identifies relevant transactions by parsing [standard](Standardness) stealth outputs for potential stealth payment metadata. The stealth prefix is limited to [1..4] bytes, as computed from the `bits` value (the maximum size is show below). The caller may set the start `height` of the request, in which case records that precede the height will be missing. The server may have a [height-limited](Configuration-Settings) index of stealth metadata, in which case records that precede the limit will be missing. It is not possible to determine from a response whether records are missing.
 
 The response includes a set of stealth metadata that correspond to the prefix.
 
@@ -335,7 +335,7 @@ RESPONSE
 ```
 
 #### blockchain.fetch_stealth_transaction
-This query returns hashes of potential stealth transactions that correspond to a stealth prefix. The server identifies relevant transactions by parsing [standard](Standardness) stealth outputs for potential stealth payment metadata. The stealth prefix is limited to [0..4] bytes, as computed from the `bits` value (the maximum size is show below). The caller may set the start `height` of the request, in which case transactions that precede the height will be missing. The server may have a [height-limited](Configuration-Settings) index of stealth metadata, in which case transactions that precede the limit will be missing. It is not possible to determine from a response whether transactions are missing.
+This query returns hashes of potential stealth transactions that correspond to a stealth prefix. The server identifies relevant transactions by parsing [standard](Standardness) stealth outputs for potential stealth payment metadata. The stealth prefix is limited to [1..4] bytes, as computed from the `bits` value (the maximum size is show below). The caller may set the start `height` of the request, in which case transactions that precede the height will be missing. The server may have a [height-limited](Configuration-Settings) index of stealth metadata, in which case transactions that precede the limit will be missing. It is not possible to determine from a response whether transactions are missing.
 
 The response includes a set of hashes of transactions that that contain metadata that correspond to the prefix. The caller may fetch the transactions and then parse them using libbitcoin stealth utilities.
 
