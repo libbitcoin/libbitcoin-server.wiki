@@ -21,8 +21,8 @@ An envelope may contain addressing frames and an empty frame (delimiter) prior t
 [-----body-----]
 ```
 
-#### Libbitcoin Message
-A libbitcoin query message is a ZeroMQ message with a command frame and a payload frame.
+#### Libbitcoin Query Message
+A libbitcoin query message (request and response) is a ZeroMQ message with a command frame and a payload frame.
 ```
 [----route----]
 [-------------]
