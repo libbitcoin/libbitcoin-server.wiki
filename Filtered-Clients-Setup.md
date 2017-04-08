@@ -1,5 +1,7 @@
 Access to a server's endpoints can be limited to a list of IP addresses, as follows. This configuration limits both secure and public endpoints.
 
+> The client-server endpoints are currently limited to IPv4 addressing.
+
 ```ini
 [server]
 client_address = 127.0.0.1
