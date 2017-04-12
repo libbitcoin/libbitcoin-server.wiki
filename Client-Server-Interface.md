@@ -424,4 +424,4 @@ This query returns validation status for a given transaction. The query is obsol
 This query returns a result code after attempting to broadcast a given transaction. The query is obsoleted in v3 because it does not validate the transaction (always returns success) and is poorly categorized (as protocol). In v3 `transaction_pool.broadcast` may be used instead (with full validation of the transaction).
 
 #### protocol.total_connections
-This query returns the number of p2p network connections at the server's node The query is obsoleted in v3.1 because it leaks administrative information about the server.
+This query returns the number of peer-to-peer network connections at the server's node The query is obsoleted in v3.1 because it leaks administrative information about the server.
