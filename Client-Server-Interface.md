@@ -19,7 +19,7 @@ REQUEST (by hash)
  0                   1                   2                   3   
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
 +---------------------------------------------------------------+
-|                              hash                             |
+|                         block hash                            |
 +---------------------------------------------------------------+
 ```
 RESPONSE
@@ -39,7 +39,7 @@ REQUEST
  0                   1                   2                   3   
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
 +---------------------------------------------------------------+
-|                              hash                             |
+|                         block hash                            |
 +---------------------------------------------------------------+
 ```
 RESPONSE
@@ -64,7 +64,7 @@ REQUEST (by hash)
  0                   1                   2                   3   
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
 +---------------------------------------------------------------+
-|                              hash                             |
+|                         block hash                            |
 +---------------------------------------------------------------+
 ```
 RESPONSE
@@ -72,7 +72,7 @@ RESPONSE
  0                   1                   2                   3           
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 
 +-------+---------------------------------------------------------------+
-| code  |                              hash                             |
+| code  |                         block hash                            |
 +-------+---------------------------------------------------------------+
         |                                                               |
         +---------------------------------------------------------------+
@@ -104,7 +104,7 @@ REQUEST
  0                   1                   2                   3   
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
 +---------------------------------------------------------------+
-|                              hash                             |
+|                      transaction hash                         |
 +---------------------------------------------------------------+
 ```
 RESPONSE
@@ -126,7 +126,7 @@ REQUEST
  0                   1                   2                   3   
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
 +---------------------------------------------------------------+
-|                              hash                             |
+|                      transaction hash                         |
 +---------------------------------------------------------------+
 ```
 RESPONSE
@@ -167,7 +167,7 @@ REQUEST
  0                   1                   2                   3   
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
 +---------------------------------------------------------------+
-|                              hash                             |
+|                      transaction hash                         |
 +---------------------------------------------------------------+
 ```
 RESPONSE
@@ -179,38 +179,18 @@ RESPONSE
 +-------+-----------------
 ```
 
-#### protocol.total_connections
-This query returns the current number of peers connected to the server node.
-
-REQUEST
-```
-++
-||
-++
-```
-RESPONSE
-```
- 0 1 2 3 4 5 6 7 
-+-------+-------+
-| code  | count |
-+-------+-------+
-```
-
 # Version 3 (new)
 
-#### address.subscribe2
-This query subscribes to receive notifications of confirmed and unconfirmed transactions that pertain to a given prefix. The prefix is a bit field representing either a stealth payment (8 to 32 bits) or payment address (8 to 160 bits) as derived from a [standard](Standardness) input or output script. A prefix of 32 bits or less may match both stealth payments and payment addresses. A single subscription may cause the same transaction to be sent multiple times, including upon acceptance as unconfirmed and as confirmed. The query performs subscription renewal when it encounters a subscription for a client and prefix that is already subscribed. Subscriptions otherwise expire, as [configured](Configuration-Settings) at the server. If the notification code is nonzero (error) then the remainder of the message is not sent.
+#### subscribe.address
+This query subscribes to receive notifications of confirmed and unconfirmed transactions that pertain to a given payment address hash as derived from a [standard](Standardness) input or output script. A single subscription may cause the same transaction to be sent multiple times, including upon acceptance as unconfirmed and as confirmed. The query performs subscription renewal when it encounters a subscription for a client and prefix that is already subscribed. Subscriptions otherwise expire, as [configured](Configuration-Settings) at the server. If the notification code is nonzero (error) then the remainder of the message may not be sent.
 
 REQUEST
 ```
- 0                   1                   2   
- 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
-+-+-----------------------------------------|
-|b|                                         |
-|i|       address or stealth prefix         |
-|t|   [1..20 bytes as computed from bits]   |
-|s|                                         |
-+-+-----------------------------------------|
+ 0                   1                   2 
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 
++-----------------------------------------|
+|              address hash               |
++-----------------------------------------|
 ```
 RESPONSE
 ```
@@ -230,19 +210,19 @@ NOTIFICATION
 +-------+---+-------+---------------------------------------------------------------+-----------------
 ```
 
-#### address.unsubscribe2
+#### subscribe.stealth
+TODO:
+
+#### unsubscribe.address
 This query removes an existing subscription. This call is not required as the subscription will eventually be purged if not renewed. The response to this call is `error::success` even if the subscription did not exist. If a subscription existed this will cause a final notification to be sent with the error code `error::service_stopped`.
 
 REQUEST
 ```
- 0                   1                   2   
- 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
-+-+-----------------------------------------|
-|b|                                         |
-|i|       address or stealth prefix         |
-|t|   [1..20 bytes as computed from bits]   |
-|s|                                         |
-+-+-----------------------------------------|
+ 0                   1                   2 
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 
++-----------------------------------------|
+|              address hash               |
++-----------------------------------------|
 ```
 RESPONSE
 ```
@@ -251,6 +231,9 @@ RESPONSE
 | code  |
 +-------+
 ```
+
+#### unsubscribe.stealth
+TODO:
 
 #### blockchain.broadcast
 This query validates and stores a block, announcing it to peers when it builds on the strong chain. A nonzero response code indicates either validation failure or insufficient work to build on the strong chain.
@@ -271,7 +254,7 @@ RESPONSE
 +-------+
 ```
 
-#### blockchain.fetch_history2
+#### blockchain.fetch_history3
 This query returns input and output (point) history data for a payment address hash. The server identifies relevant points by parsing [standard](Standardness) input and output scripts for payment addresses hashes.
 
 The `version` value is not currently used to restrict these identifications. The caller may set the start `height` of the request, in which case points that precede the height will be missing. The server may have a [height-limited](Configuration-Settings) index of address history, in which case points that precede the limit will be missing. It is not possible to determine from a fully-correlated response whether points are missing.
@@ -280,17 +263,11 @@ The response includes a set of zero or more points. Each point includes a `kind`
 
 REQUEST
 ```
- 0                   1                   2           
- 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 
-+-+-----------------------------------------+-------+
-|v|                                         |       |
-|e|                                         |       |
-|r|                                         |       |
-|s|              address hash               |height |
-|i|                                         |       |
-|o|                                         |       |
-|n|                                         |       |
-+-+-----------------------------------------+-------+
+ 0                   1                   2         
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 
++-----------------------------------------+-------+
+|              address hash               |height |
++-----------------------------------------+-------+
 ```
 RESPONSE
 ```
@@ -312,7 +289,7 @@ This query returns stealth payment metadata for use in discovering payments made
 
 The response includes a set of stealth metadata that correspond to the prefix.
 
-> This query is unsafe if not all transactions corresponding to the response are subsequently requested from the server, as filter bits can be eliminated for every transaction not requested. As such it is recommended to use `blockchain.fetch_stealth_transaction`.
+> This query is unsafe if not all transactions corresponding to the response are subsequently requested from the server, as filter bits can be eliminated for every transaction not requested. As such it is recommended to use `blockchain.fetch_stealth_transaction_hashes`.
 
 REQUEST
 ```
@@ -320,7 +297,7 @@ REQUEST
 +-+-------+-------+
 |b|stealth|       |
 |i|prefix |height |
-|t|[0..4  |       |
+|t|[1..4  |       |
 |s| bytes]|       |
 +-+-------+-------+
 ```
@@ -336,7 +313,7 @@ RESPONSE
         |                              ...                              |                  ...                  |                              ...                              |
 ```
 
-#### blockchain.fetch_stealth_transaction
+#### blockchain.fetch_stealth_transaction_hashes
 This query returns hashes of potential stealth transactions that correspond to a stealth prefix. The server identifies relevant transactions by parsing [standard](Standardness) stealth outputs for potential stealth payment metadata. The stealth prefix is limited to [1..4] bytes, as computed from the `bits` value (the maximum size is show below). The caller may set the start `height` of the request, in which case transactions that precede the height will be missing. The server may have a [height-limited](Configuration-Settings) index of stealth metadata, in which case transactions that precede the limit will be missing. It is not possible to determine from a response whether transactions are missing.
 
 The response includes a set of hashes of transactions that that contain metadata that correspond to the prefix. The caller may fetch the transactions and then parse them using libbitcoin stealth utilities.
@@ -347,7 +324,7 @@ REQUEST
 +-+-------+-------+
 |b|stealth|       |
 |i|prefix |height |
-|t|[0..4  |       |
+|t|[1..4  |       |
 |s| bytes]|       |
 +-+-------+-------+
 ```
@@ -432,13 +409,19 @@ This query renews a v2 address subscription. The query is obsoleted in v3 in fav
 This query subscribes to receive notifications of confirmed and unconfirmed transactions that pertain to a given payment address hash. The query is obsoleted in v3 in favor of `address.subscribe2`. The primary obstacle to using `address.subscribe` is the race condition between subscription expiration and renewal.
 
 #### blockchain.fetch_history
-This query returns a set of payment address history data that correspond to a given payment address hash. The query is obsoleted in v3 due to its confusing reversal of the request payment address hash. In v3 `blockchain.fetch_stealth2` may be used instead.
+This query returns a set of payment address history data that correspond to a given payment address hash. The query is obsoleted in v3 due to its confusing reversal of the request payment address hash. In v3 `blockchain.fetch_history2` may be used instead.
+
+#### blockchain.fetch_history2
+This query returns a set of payment address history data that correspond to a given payment address hash. The query is obsoleted in v3.1 in favor of `blockchain.fetch_history3` due to its incorporation of an unused version byte parameter.
 
 #### blockchain.fetch_stealth
 This query returns a set of stealth payment metadata that correspond to a given prefix. The query is obsoleted in v3 due to its confusing reversal of the response payment address hash. In v3 `blockchain.fetch_stealth2` may be used instead.
 
+#### transaction_pool.validate
+This query returns validation status for a given transaction. The query is obsoleted in v3 because it sends a list of unconfirmed outputs and limited result codes. In v3 `transaction_pool.validate2` may be used instead (with greatly expanded result code detail).
+
 #### protocol.broadcast_transaction
 This query returns a result code after attempting to broadcast a given transaction. The query is obsoleted in v3 because it does not validate the transaction (always returns success) and is poorly categorized (as protocol). In v3 `transaction_pool.broadcast` may be used instead (with full validation of the transaction).
 
-#### transaction_pool.validate
-This query returns validation status for a given transaction. The query is obsoleted in v3 because it sends a list of unconfirmed outputs and limited result codes. In v3 `transaction_pool.validate2` may be used instead (with greatly expanded result code detail).
+#### protocol.total_connections
+This query returns the number of p2p network connections at the server's node The query is obsoleted in v3.1 because it leaks administrative information about the server.
