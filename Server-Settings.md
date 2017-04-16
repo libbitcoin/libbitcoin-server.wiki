@@ -13,24 +13,17 @@ handshake_seconds = 30
 secure_only = false
 # The number of query worker threads per endpoint, defaults to 1 (0 disables service).
 query_workers = 1
-# The maximum number of subscriptions, defaults to 0 (disabled).
+# The maximum number of query subscriptions, defaults to 0 (subscription disabled).
 subscription_limit = 0
-# The subscription expiration time, defaults to 10.
+# The query subscription expiration time, defaults to 10.
 subscription_expiration_minutes = 10
-# The heartbeat interval, defaults to 5 (0 disables service).
-heartbeat_interval_seconds = 5
-# Enable the block publishing service, defaults to true.
-block_service_enabled = true
-# Enable the transaction publishing service, defaults to true.
-transaction_service_enabled = true
-# The public query endpoint, defaults to 'tcp://*:9091'.
-public_query_endpoint = tcp://*:9091
-# The public heartbeat endpoint, defaults to 'tcp://*:9092'.
-public_heartbeat_endpoint = tcp://*:9092
-# The public block publishing endpoint, defaults to 'tcp://*:9093'.
-public_block_endpoint = tcp://*:9093
-# The public transaction publishing endpoint, defaults to 'tcp://*:9094'.
-public_transaction_endpoint = tcp://*:9094
+# The heartbeat service interval, defaults to 0 (service disabled).
+heartbeat_service_seconds = 0
+# Enable the block publishing service, defaults to false.
+block_service_enabled = false
+# Enable the transaction publishing service, defaults to false.
+transaction_service_enabled = false
+
 # The secure query endpoint, defaults to 'tcp://*:9081'.
 secure_query_endpoint = tcp://*:9081
 # The secure heartbeat endpoint, defaults to 'tcp://*:9082'.
@@ -39,12 +32,24 @@ secure_heartbeat_endpoint = tcp://*:9082
 secure_block_endpoint = tcp://*:9083
 # The secure transaction publishing endpoint, defaults to 'tcp://*:9084'.
 secure_transaction_endpoint = tcp://*:9084
+
+# The public query endpoint, defaults to 'tcp://*:9091'.
+public_query_endpoint = tcp://*:9091
+# The public heartbeat endpoint, defaults to 'tcp://*:9092'.
+public_heartbeat_endpoint = tcp://*:9092
+# The public block publishing endpoint, defaults to 'tcp://*:9093'.
+public_block_endpoint = tcp://*:9093
+# The public transaction publishing endpoint, defaults to 'tcp://*:9094'.
+public_transaction_endpoint = tcp://*:9094
+
 # The Z85-encoded private key of the server, enables secure endpoints.
 #server_private_key =
 # Allowed Z85-encoded public key of the client, multiple entries allowed.
 #client_public_key =
 # Allowed client IP address, multiple entries allowed.
 #client_address = 127.0.0.1
+# Blocked client IP address, multiple entries allowed.
+#blacklist = 127.0.0.1
 ```
 
 #### index_start_height
