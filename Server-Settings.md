@@ -3,6 +3,12 @@ The following server settings are implemented in the [libbitcoin-server](https:/
 [server]
 # The lower limit of address and spend indexing, defaults to 0.
 index_start_height = 0
+# Drop messages at this outgoing backlog level, defaults to 100.
+send_high_water = 100
+# Drop messages at this incoming backlog level, defaults to 100.
+receive_high_water = 100
+# The time limit to complete the connection handshake, defaults to 30.
+handshake_seconds = 30
 # Disable public endpoints, defaults to false.
 secure_only = false
 # The number of query worker threads per endpoint, defaults to 1 (0 disables service).
