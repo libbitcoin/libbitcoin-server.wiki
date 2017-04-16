@@ -59,7 +59,7 @@ If this is set to 0 (default) all payment addresses in standard inputs and outpu
 Disable public endpoints, defaults to false.
 
 #### query_workers
-A single query worker (default) can handle a large number of requests. Enable multiple workers to to allow for concurrent query execution as desired.
+A single query worker (default) can handle a large number of requests. Enable multiple workers to to allow for concurrent query execution as deemed necessary for high scale operations.
 
 #### subscription_limit
 See the [subscription](Client-Server-Interface#addresssubscribe2) interface. This setting has no effect if there are no query workers.
