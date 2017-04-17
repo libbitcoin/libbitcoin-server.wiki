@@ -5,8 +5,8 @@ The following node settings are implemented in the [libbitcoin-node](https://git
 block_poll_seconds = 1
 # The minimum fee per byte required for transaction acceptance, defaults to 1.
 minimum_byte_fee_satoshis = 1
-# Request that peers relay transactions, defaults to true.
-relay_transactions = true
+# Request that peers relay transactions, defaults to false.
+relay_transactions = false
 # Request transactions on each channel start, defaults to true.
 refresh_transactions = true
 ```
