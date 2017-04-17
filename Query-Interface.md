@@ -216,9 +216,6 @@ NOTIFICATION
 +-------+---+-------+---------------------------------------------------------------+-----------------
 ```
 
-#### subscribe.stealth
-TODO:
-
 #### unsubscribe.address
 This query removes an existing subscription. This call is not required as the subscription will eventually be purged if not renewed. The response to this call is `error::success` even if the subscription did not exist. If a subscription existed this will cause a final notification to be sent with the error code `error::service_stopped`.
 
@@ -237,6 +234,9 @@ RESPONSE
 | code  |
 +-------+
 ```
+
+#### subscribe.stealth
+TODO:
 
 #### unsubscribe.stealth
 TODO:
