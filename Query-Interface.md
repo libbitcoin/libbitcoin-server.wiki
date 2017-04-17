@@ -2,7 +2,7 @@ The libbitcoin-server secure and public **query** endpoints are implemented as `
 
 Unless otherwise specified a full payload may be returned in the response even if the result is nonzero (error). In the case of an error the remainder of the response may be missing and should be ignored. All integer and hash values are encoded in [little-endian](https://en.wikipedia.org/wiki/Endianness#Little-endian) byte order.
 
-A libbitcoin query message (request and response) body contains a `command` frame and a `payload` frame.
+A libbitcoin query [message](Message-Structure) (request and response) body contains a `command` frame and a `payload` frame.
 ```
 [---envelope---]
 [---command----]
