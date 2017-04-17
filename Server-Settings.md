@@ -108,3 +108,6 @@ See [restricted clients setup](Restricted-Clients-Setup).
 
 #### client_address
 See [filtered  clients setup](Filtered-Clients-Setup).
+
+#### blacklist
+See [filtered  clients setup](Filtered-Clients-Setup).
