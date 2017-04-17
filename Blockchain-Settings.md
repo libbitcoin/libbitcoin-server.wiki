@@ -3,8 +3,8 @@ The following blockchain settings are implemented in the [libbitcoin-blockchain]
 [blockchain]
 # The number of cores dedicated to block validation, defaults to 0 (physical cores).
 cores = 0
-# Use high thread priority for block validation, defaults to false.
-priority = false
+# Use high thread priority for block validation, defaults to true.
+priority = true
 # Use libconsensus for script validation if integrated, defaults to false.
 use_libconsensus = false
 # The maximum reorganization depth, defaults to 256 (0 for unlimited).
