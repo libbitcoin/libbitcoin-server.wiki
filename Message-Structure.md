@@ -21,7 +21,7 @@ An `envelope` may contain addressing frames (`route`) and an empty frame (`delim
 #### Body
 A message `body` may contain any number of frames and may combine any number of logical values into one frame.
 ```
-[----data1----]
-[----data2----]
-[----data3----]
+[----data1-----]
+[----data2-----]
+[----data3-----]
 ```
