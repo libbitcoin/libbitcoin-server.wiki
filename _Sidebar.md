@@ -11,7 +11,11 @@
   * [Big Server Performance](Big-Server-Performance)
   * [Small Server Performance](Small-Server-Performance)
 * **[Client Server Interface](Client-Server-Interface)**
-  * [Query Interface](Query-Interface)
+  * [Query Service](Query-Interface)
+  * [Heartbeat Service](Heartbeat-Service)
+  * [Block Service](Block-Service)
+  * [Transaction Service](Transaction-Service)
+  * [Message Sequencing](Message-Sequencing)
   * [Message Structure](Message-Structure)
 * **Tutorials**
   * [Quick Start](Quick-Start)
