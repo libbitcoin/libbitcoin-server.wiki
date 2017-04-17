@@ -12,7 +12,7 @@ A message is a set of frames that make up an `envelope` and `body`.
 [-----body-----]
 ```
 #### Envelope
-An `envelope` may contain addressing frames (`route`) and an empty frame (`delimiter`).
+An `envelope` may contain addressing frames (`route`) and an empty frame (`delimiter`). The envelope is generally hidden from the implementation by ZeroMQ.
 ```
 [----route1----]
 [----route2----]
