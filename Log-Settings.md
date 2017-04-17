@@ -7,8 +7,8 @@ debug_file = debug.log
 error_file = error.log
 # The log archive directory, defaults to 'archive'.
 archive_directory = archive
-# The size at which a log is archived, defaults to 0 (disabled).
-rotation_size = 0
+# The size at which a log is archived, defaults to 10000000 (0 disables).
+rotation_size = 10000000
 # The minimum free space required in the archive directory, defaults to 0.
 minimum_free_space = 0
 # The maximum combined size of archived logs, defaults to 0 (maximum).
