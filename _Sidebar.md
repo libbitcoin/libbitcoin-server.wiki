@@ -2,16 +2,17 @@
 * **[Home](Home)**
 * **[Build Server](Build-BS)**
 * **[Download Server](Download-BS)**
-* **[Client Server Interface](Client-Server-Interface)**
 * **[Frequently Asked Questions](Frequently-Asked-Questions)**
 * **General Information**
   * [Hardware](Hardware)
   * [Command Line](Command-Line)
   * [Version History](Version-History)
-  * [Message Structure](Message-Structure)
   * [Community Servers](Community-Servers)
   * [Big Server Performance](Big-Server-Performance)
   * [Small Server Performance](Small-Server-Performance)
+* **[Client Server Interface](Client-Server-Interface)**
+  * [Query Interface](Query-Interface)
+  * [Message Structure](Message-Structure)
 * **Tutorials**
   * [Quick Start](Quick-Start)
   * [Initial Configuration](Initial-Configuration)
