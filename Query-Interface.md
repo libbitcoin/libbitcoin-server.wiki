@@ -188,7 +188,7 @@ RESPONSE
 # Version 3 (new)
 
 #### subscribe.address
-This query subscribes to receive notifications of confirmed and unconfirmed transactions that pertain to a given payment address hash as derived from a [standard](Standardness) input or output script. A single subscription may cause the same transaction to be sent multiple times, including upon acceptance as unconfirmed and as confirmed. The query performs subscription renewal when it encounters a subscription for a client and prefix that is already subscribed. Subscriptions otherwise expire, as [configured](Configuration-Settings) at the server. If the notification code is nonzero (error) then the remainder of the message may not be sent.
+This query subscribes to receive notifications of confirmed and unconfirmed transactions that pertain to a given payment address hash as derived from a [standard](Standardness) input or output script. A single subscription may cause the same transaction to be sent multiple times, including upon acceptance as unconfirmed and as confirmed. The query performs subscription renewal when it encounters a subscription for a client and address that is already subscribed. Subscriptions otherwise expire, as [configured](Configuration-Settings) at the server. If the notification code is nonzero (error) then the remainder of the message may not be sent.
 
 REQUEST
 ```
@@ -217,7 +217,7 @@ NOTIFICATION
 ```
 
 #### unsubscribe.address
-This query removes an existing subscription. This call is not required as the subscription will eventually be purged if not renewed. The response to this call is `error::success` even if the subscription did not exist. If a subscription existed this will cause a final notification to be sent with the error code `error::service_stopped`.
+This query removes an existing address subscription. This call is not required as the subscription will eventually be purged if not renewed. The response to this call is `error::success` even if the subscription did not exist. If the subscription existed this will cause a final notification to be sent with the error code `error::service_stopped`.
 
 REQUEST
 ```
@@ -236,10 +236,48 @@ RESPONSE
 ```
 
 #### subscribe.stealth
-TODO:
+This query subscribes to receive notifications of confirmed and unconfirmed transactions that pertain to a given stealth prefix. A single subscription may cause the same transaction to be sent multiple times, including upon acceptance as unconfirmed and as confirmed. The query performs subscription renewal when it encounters a subscription for a client and prefix that is already subscribed. Subscriptions otherwise expire, as [configured](Configuration-Settings) at the server. If the notification code is nonzero (error) then the remainder of the message may not be sent.
+
+REQUEST
+```
+ 0         
+ 0 1 2 3 4 
++-+-------|
+|b|       |
+|i|stealth|
+|t|prefix |
+|s|       |
++-+-------|
+```
+RESPONSE
+```
+ 0 1 2 3 
++-------+
+| code  |
++-------+
+```
 
 #### unsubscribe.stealth
-TODO:
+This query removes an existing stealth subscription. This call is not required as the subscription will eventually be purged if not renewed. The response to this call is `error::success` even if the subscription did not exist. If the subscription existed this will cause a final notification to be sent with the error code `error::service_stopped`.
+
+REQUEST
+```
+ 0         
+ 0 1 2 3 4 
++-+-------|
+|b|       |
+|i|stealth|
+|t|prefix |
+|s|       |
++-+-------|
+```
+RESPONSE
+```
+ 0 1 2 3 
++-------+
+| code  |
++-------+
+```
 
 #### blockchain.broadcast
 This query validates and stores a block, announcing it to peers when it builds on the strong chain. A nonzero response code indicates either validation failure or insufficient work to build on the strong chain.
