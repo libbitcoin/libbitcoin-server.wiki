@@ -23,4 +23,5 @@ A message `body` may contain any number of frames and may combine any number of 
 ```
 [----data1----]
 [----data2----]
+[----data3----]
 ```
