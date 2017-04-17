@@ -29,5 +29,3 @@ A libbitcoin query message (request and response) is a ZeroMQ message with a com
 [---command---]
 [---payload---]
 ```
-
-The full set of query commands and corresponding payloads makes up the libbitcoin [client-server interface](Client-Server-Interface).
