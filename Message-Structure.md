@@ -1,31 +1,30 @@
 Libbitcoin messages conform to a uniform message structure implemented using [ZeroMQ](http://zeromq.org). ZeroMQ imposes its own [structure](http://zguide.zeromq.org/page:all#Working-with-Messages) on messages, described at a high level below.
 
 #### Frame
-The fundamental unit of a message is a frame. A frame is a length-specified block of data.
+The fundamental unit of a message is a `frame`. A frame is a length-specified set of bytes.
 ```
 [----frame-----]
 ```
 
 #### Message
-A message is a set of frames that make up an envelope and body.
+A message is a set of frames that make up an `envelope` and `body`.
 ```
 [---envelope---]
 [-----body-----]
 ```
 
 #### Envelope
-An envelope may contain addressing frames and an empty frame (delimiter) prior to the body.
+An `envelope` may contain addressing frames (`route`) and an empty frame (`delimiter`).
 ```
-[----route-----]
+[----route1----]
+[----route2----]
 [--------------]
-[-----body-----]
 ```
 
 #### Libbitcoin Query Message
-A libbitcoin query message (request and response) is a ZeroMQ message with a command frame and a payload frame.
+A libbitcoin query message (request and response) is a ZeroMQ `message` where the body contains a `command` frame and a `payload` frame. The 
 ```
-[----route----]
-[-------------]
-[---command---]
-[---payload---]
+[---envelope---]
+[---command----]
+[---payload----]
 ```
