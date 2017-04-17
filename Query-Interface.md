@@ -1,6 +1,6 @@
 The libbitcoin-server secure and public **query** endpoints are implemented as `ZMQ_ROUTER` [sockets](http://api.zeromq.org/4-2:zmq-socket). Clients may connect as `ZMQ_REQ` or `ZMQ_DEALER` sockets. There are [ZeroMQ bindings](http://zeromq.org/bindings:_start) for a large number of languages.
 
-Unless otherwise specified a full payload may be returned in the response even if the result is nonzero (error). In the case of an error the remainder of the response should be ignored. All integer and hash values are encoded in [little-endian](https://en.wikipedia.org/wiki/Endianness#Little-endian) byte order.
+Unless otherwise specified a full payload may be returned in the response even if the result is nonzero (error). In the case of an error the remainder of the response may be missing and should be ignored. All integer and hash values are encoded in [little-endian](https://en.wikipedia.org/wiki/Endianness#Little-endian) byte order.
 
 # Version 1/2/3
 
