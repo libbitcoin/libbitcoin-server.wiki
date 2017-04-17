@@ -3,8 +3,8 @@ The following database settings are implemented in the [libbitcoin-database](htt
 [database]
 # The blockchain database directory, defaults to 'blockchain'.
 directory = blockchain
-# Flush each write to disk, defaults to true.
-flush_writes = true
+# Flush each write to disk, defaults to false.
+flush_writes = false
 # Full database files increase by this percentage, defaults to 50.
 file_growth_rate = 50
 # Block hash table size, defaults to 650000.
