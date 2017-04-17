@@ -1,6 +1,6 @@
 Libbitcoin messages conform to a uniform [message structure](Message-Structure) implemented using [ZeroMQ](http://zeromq.org). The command and payload of each message is byte-aligned as described below. Unless otherwise specified a full payload may be returned in the response even if the result is nonzero (error). In the case of an error the remainder of the response should be ignored. All integer and hash values are encoded in [little-endian](https://en.wikipedia.org/wiki/Endianness#Little-endian) byte order. Bitcoin objects are returned in [canonical serialization](Canonical-Serialization).
 
-The libbitcoin-server secure and public query endpoints are implemented as `ZMQ_ROUTER` [sockets](http://api.zeromq.org/4-2:zmq-socket). Clients may connect as `ZMQ_REQ` or `ZMQ_DEALER` sockets. There are [ZeroMQ bindings](http://zeromq.org/bindings:_start) for a large number of languages.
+The libbitcoin-server secure and public **query** endpoints are implemented as `ZMQ_ROUTER` [sockets](http://api.zeromq.org/4-2:zmq-socket). Clients may connect as `ZMQ_REQ` or `ZMQ_DEALER` sockets. There are [ZeroMQ bindings](http://zeromq.org/bindings:_start) for a large number of languages.
 
 # Version 1/2/3
 
