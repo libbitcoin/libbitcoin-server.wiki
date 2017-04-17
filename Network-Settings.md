@@ -15,10 +15,10 @@ identifier = 3652501241
 validate_checksum = false
 # The port for incoming connections, defaults to 8333 (use 18333 for testnet).
 inbound_port = 8333
-# The target number of incoming network connections, defaults to 8.
-inbound_connections = 8
-# The target number of outgoing network connections, defaults to 8.
-outbound_connections = 8
+# The target number of incoming network connections, defaults to 0.
+inbound_connections = 0
+# The target number of outgoing network connections, defaults to 2.
+outbound_connections = 2
 # The attempt limit for manual connection establishment, defaults to 0 (forever).
 manual_attempt_limit = 0
 # The number of concurrent attempts to establish one connection, defaults to 5.
@@ -31,8 +31,8 @@ channel_handshake_seconds = 30
 channel_heartbeat_minutes = 5
 # The inactivity time limit for any connection, defaults to 30.
 channel_inactivity_minutes = 30
-# The age limit for any connection, defaults to 1440.
-channel_expiration_minutes = 1440
+# The age limit for any connection, defaults to 60.
+channel_expiration_minutes = 60
 # The time limit for obtaining seed addresses, defaults to 30.
 channel_germination_seconds = 30
 # The maximum number of peer hosts in the pool, defaults to 1000.
