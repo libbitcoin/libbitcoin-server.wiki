@@ -5,14 +5,12 @@ The fundamental unit of a message is a `frame`. A frame is a length-specified se
 ```
 [----frame-----]
 ```
-
 #### Message
 A message is a set of frames that make up an `envelope` and `body`.
 ```
 [---envelope---]
 [-----body-----]
 ```
-
 #### Envelope
 An `envelope` may contain addressing frames (`route`) and an empty frame (`delimiter`).
 ```
@@ -20,3 +18,5 @@ An `envelope` may contain addressing frames (`route`) and an empty frame (`delim
 [----route2----]
 [--------------]
 ```
+#### Body
+A message body may contain any number of frames.
