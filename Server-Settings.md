@@ -76,18 +76,6 @@ Enable the block publishing service.
 #### transaction_service_enabled
 Enable the transaction publishing service.
 
-#### public_query_endpoint
-[Bind](http://api.zeromq.org/4-2:zmq-bind) the public [query](Client-Server-Interface) socket to this endpoint.
-
-#### public_heartbeat_endpoint
-[Bind](http://api.zeromq.org/4-2:zmq-bind) the public heartbeat socket to this endpoint.
-
-#### public_block_endpoint
-[Bind](http://api.zeromq.org/4-2:zmq-bind) the public block publishing socket to this endpoint.
-
-#### public_transaction_endpoint
-[Bind](http://api.zeromq.org/4-2:zmq-bind) the public transaction publishing socket to this endpoint.
-
 #### secure_query_endpoint
 [Bind](http://api.zeromq.org/4-2:zmq-bind) the secure [query](Client-Server-Interface) socket to this endpoint.
 
@@ -99,6 +87,18 @@ Enable the transaction publishing service.
 
 #### secure_transaction_endpoint
 [Bind](http://api.zeromq.org/4-2:zmq-bind) the secure transaction publishing socket to this endpoint.
+
+#### public_query_endpoint
+[Bind](http://api.zeromq.org/4-2:zmq-bind) the public [query](Client-Server-Interface) socket to this endpoint.
+
+#### public_heartbeat_endpoint
+[Bind](http://api.zeromq.org/4-2:zmq-bind) the public heartbeat socket to this endpoint.
+
+#### public_block_endpoint
+[Bind](http://api.zeromq.org/4-2:zmq-bind) the public block publishing socket to this endpoint.
+
+#### public_transaction_endpoint
+[Bind](http://api.zeromq.org/4-2:zmq-bind) the public transaction publishing socket to this endpoint.
 
 #### server_private_key
 See [secure server setup](Secure-Server-Setup).
