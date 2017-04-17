@@ -20,11 +20,3 @@ An `envelope` may contain addressing frames (`route`) and an empty frame (`delim
 [----route2----]
 [--------------]
 ```
-
-#### Libbitcoin Query Message
-A libbitcoin query message (request and response) is a ZeroMQ `message` where the body contains a `command` frame and a `payload` frame. The envelope is generally hidden from the implementation by ZeroMQ.
-```
-[---envelope---]
-[---command----]
-[---payload----]
-```
