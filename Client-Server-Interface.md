@@ -1,4 +1,4 @@
-Libbitcoin messages conform to a uniform [message structure](Message-Structure) implemented using [ZeroMQ](http://zeromq.org). The command and payload of each message is byte-aligned as documented for each endpoint. Bitcoin objects (headers, blocks and transactions) are encoded in [canonical serialization](Canonical-Serialization).
+Libbitcoin messages conform to a uniform [message structure](Message-Structure). The command and payload of each message is byte-aligned as documented for each endpoint. Bitcoin objects (headers, blocks and transactions) are encoded in [canonical serialization](Canonical-Serialization).
 
 The full client-server interface consists of 4 services, each with a secure and public endpoint, for a total of 8. The server may be [configured](Configuration-Settings) to expose any combination of endpoints. The full set with default configuration is:
 
