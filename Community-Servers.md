@@ -8,7 +8,7 @@ Hosted by [thecodefactory](https://github.com/thecodefactory).
 ip address:          50.244.13.28
 dns address:         mainnet1.libbitcoin.net
 tor address:         sqax52n5enkw4dsj.onion
-public key:          >cV9Jor@9*QD3jXGA1f-XCTP9IBopFm.rY@<944E
+public key:          p*4PbFGsCkipZ]K}CI5$d>Fc=zF*q-5iWi5twl}.
 query ports:         9091/9081
 heartbeat ports:     9092/9082
 block publish ports: 9093/9083
