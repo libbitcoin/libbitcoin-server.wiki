@@ -146,7 +146,7 @@ RESPONSE
 ```
 
 #### blockchain.fetch_spend
-This query returns the input that has spent an output, or `error::not_found` if the output is unspent. The server may have a [height-limited](Configuration-Settings) index of spend history, in which case a spend that precedes the limit will be missing. It is not possible to determine from a response whether a spend is missing.
+This query returns the input that has spent an output, or `error::not_found` if the output is unspent. The server may have a [height-limited](Server-Settings) index of spend history, in which case a spend that precedes the limit will be missing. It is not possible to determine from a response whether a spend is missing.
 
 REQUEST
 ```
@@ -263,7 +263,7 @@ RESPONSE
 #### blockchain.fetch_history3
 This query returns input and output (point) history data for a payment address hash. The server identifies relevant points by parsing [standard](Standardness) input and output scripts for payment addresses hashes.
 
-The `version` value is not currently used to restrict these identifications. The caller may set the start `height` of the request, in which case points that precede the height will be missing. The server may have a [height-limited](Configuration-Settings) index of address history, in which case points that precede the limit will be missing. It is not possible to determine from a fully-correlated response whether points are missing.
+The `version` value is not currently used to restrict these identifications. The caller may set the start `height` of the request, in which case points that precede the height will be missing. The server may have a [height-limited](Server-Settings) index of address history, in which case points that precede the limit will be missing. It is not possible to determine from a fully-correlated response whether points are missing.
 
 The response includes a set of zero or more points. Each point includes a `kind` value to indicate whether the point is an output (0) or a spend (1), and whether to interpret the `value` field as a spend identifier. The `block height` of the point is included for convenience. If the spend identifier does not correlate to a checksum of an output in the set, the spend is uncorrelated due to a missing output. If two outputs have the same [history checksum](History-Checksum) value then the correlation is ambiguous. This is possible, though extremely unlikely, and may be necessary to handle as an error condition depending on the scenario.
 
@@ -291,7 +291,7 @@ RESPONSE
 ```
 
 #### blockchain.fetch_stealth2
-This query returns stealth payment metadata for use in discovering payments made to a stealth address and advertised via a stealth prefix saved to a transaction in the blockchain. The server identifies relevant transactions by parsing [standard](Standardness) stealth outputs for potential stealth payment metadata. The stealth prefix is limited to [1..4] bytes, as computed from the `bits` value (the maximum size is show below). The caller may set the start `height` of the request, in which case records that precede the height will be missing. The server may have a [height-limited](Configuration-Settings) index of stealth metadata, in which case records that precede the limit will be missing. It is not possible to determine from a response whether records are missing.
+This query returns stealth payment metadata for use in discovering payments made to a stealth address and advertised via a stealth prefix saved to a transaction in the blockchain. The server identifies relevant transactions by parsing [standard](Standardness) stealth outputs for potential stealth payment metadata. The stealth prefix is limited to [1..4] bytes, as computed from the `bits` value (the maximum size is show below). The caller may set the start `height` of the request, in which case records that precede the height will be missing. The server may have a [height-limited](Server-Settings) index of stealth metadata, in which case records that precede the limit will be missing. It is not possible to determine from a response whether records are missing.
 
 The response includes a set of stealth metadata that correspond to the prefix.
 
@@ -320,7 +320,7 @@ RESPONSE
 ```
 
 #### blockchain.fetch_stealth_transaction_hashes
-This query returns hashes of potential stealth transactions that correspond to a stealth prefix. The server identifies relevant transactions by parsing [standard](Standardness) stealth outputs for potential stealth payment metadata. The stealth prefix is limited to [1..4] bytes, as computed from the `bits` value (the maximum size is show below). The caller may set the start `height` of the request, in which case transactions that precede the height will be missing. The server may have a [height-limited](Configuration-Settings) index of stealth metadata, in which case transactions that precede the limit will be missing. It is not possible to determine from a response whether transactions are missing.
+This query returns hashes of potential stealth transactions that correspond to a stealth prefix. The server identifies relevant transactions by parsing [standard](Standardness) stealth outputs for potential stealth payment metadata. The stealth prefix is limited to [1..4] bytes, as computed from the `bits` value (the maximum size is show below). The caller may set the start `height` of the request, in which case transactions that precede the height will be missing. The server may have a [height-limited](Server-Settings) index of stealth metadata, in which case transactions that precede the limit will be missing. It is not possible to determine from a response whether transactions are missing.
 
 The response includes a set of hashes of transactions that that contain metadata that correspond to the prefix. The caller may fetch the transactions and then parse them using libbitcoin stealth utilities.
 
