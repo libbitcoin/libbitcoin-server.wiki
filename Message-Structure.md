@@ -6,13 +6,13 @@ The fundamental unit of a message is a `frame`. A frame is a length-specified se
 [----frame-----]
 ```
 #### Message
-A message is a set of frames that make up an `envelope` and `body`.
+A message is a set of frames that make up an `envelope` and `body`. The envelope is generally hidden from the implementation by ZeroMQ.
 ```
 [---envelope---]
 [-----body-----]
 ```
 #### Envelope
-An `envelope` may contain addressing frames (`route`) and an empty frame (`delimiter`). The envelope is generally hidden from the implementation by ZeroMQ.
+An `envelope` may contain addressing frames (`route`) and an empty frame (`delimiter`).
 ```
 [----route1----]
 [----route2----]
