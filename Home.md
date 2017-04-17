@@ -21,11 +21,7 @@ $ bs
 04:15:32.339683 INFO [network] Starting inbound session on port (8333).
 04:15:32.339683 INFO [network] Starting outbound session.
 04:15:32.386530 INFO [server] Bound secure query service to tcp://*:9081
-04:15:32.402155 INFO [server] Connected secure query worker to inproc://secure_query
-04:15:32.424348 INFO [server] Connected secure notification worker to inproc://secure_notify
 04:15:32.440000 INFO [server] Bound public query service to tcp://*:9091
-04:15:32.455623 INFO [server] Connected public query worker to inproc://public_query
-04:15:32.471250 INFO [server] Connected public notification worker to inproc://public_notify
 04:15:32.486873 INFO [server] Bound secure heartbeat service to tcp://*:9082
 04:15:32.486873 INFO [server] Bound public heartbeat service to tcp://*:9092
 04:15:32.521662 INFO [server] Bound secure block service to tcp://*:9083
