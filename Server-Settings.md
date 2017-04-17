@@ -55,6 +55,15 @@ public_transaction_endpoint = tcp://*:9094
 #### index_start_height
 If this is set to 0 (default) all payment addresses in standard inputs and outputs, as well as all stealth metadata, is indexed. This is a [large amount](https://github.com/libbitcoin/libbitcoin-server/wiki/Hardware#storage-space) of information. To limit this indexing to more recent heights set this value to the desired starting height. This value can be safely changed at any time however the resulting index gaps will affect query results.
 
+#### send_high_water
+When sending messages to clients the server will start dropping messages when the outgoing queue reaches this level, on a per socket basis. This prevents one or more slow clients from causing a low memory condition on the server. A value of zero drops all outgoing traffic.
+
+#### receive_high_water
+When receiving messages from clients the server will start dropping messages when the incoming queue reaches this level, on a per socket basis. This prevents one or more fast clients from causing a low memory condition on the server. A value of zero drops all incoming traffic.
+
+#### handshake_seconds
+This limit creates a limited lifetime for pending connections so that connections by faulty clients can be cleared.
+
 #### secure_only
 Disable public endpoints, defaults to false.
 
