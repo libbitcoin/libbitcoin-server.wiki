@@ -15,6 +15,7 @@
   * [Heartbeat Service](Heartbeat-Service)
   * [Block Service](Block-Service)
   * [Transaction Service](Transaction-Service)
+  * [History Correlation](History-Correlation)
   * [Message Sequencing](Message-Sequencing)
   * [Message Structure](Message-Structure)
 * **Tutorials**
