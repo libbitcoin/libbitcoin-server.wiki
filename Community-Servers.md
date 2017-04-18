@@ -5,15 +5,16 @@ Libbitcoin community servers are provided for private posting. Running your own 
 ### [mainnet1](https://bitnodes.21.co/nodes/50.244.13.28-8333)
 Hosted by [thecodefactory](https://github.com/thecodefactory).
 ```
-ip address:          50.244.13.28
-dns address:         mainnet1.libbitcoin.net
-tor address:         55k4e2eaeucf3omt.onion
-public key:          p*4PbFGsCkipZ]K}CI5$d>Fc=zF*q-5iWi5twl}.
-query ports:         9091/9081
-heartbeat ports:     9092/9082
-block publish ports: 9093/9083
-tx publish ports:    9094/9084
-bitcoin p2p port:    8333
+ip address:           50.244.13.28
+dns address:          mainnet1.libbitcoin.net
+tor address (public): 55k4e2eaeucf3omt.onion:9091
+tor address (secure): fvojrzqniq3b3oes.onion:9081
+public key:           p*4PbFGsCkipZ]K}CI5$d>Fc=zF*q-5iWi5twl}.
+query ports:          9091/9081 (public/secure)
+heartbeat ports:      9092/9082 (public/secure)
+block publish ports:  9093/9083 (public/secure)
+tx publish ports:     9094/9084 (public/secure)
+bitcoin p2p port:     8333
 ```
 
 ### [mainnet2](https://bitnodes.21.co/nodes/50.244.13.27-8333)
