@@ -21,7 +21,7 @@ uint64_t point::checksum() const
 }
 ```
 ### Checksum Collision
-It is not possible for any two outputs of the same transaction to have a checksum collision. Assuming randomly spread values for the middle 49 bits of *distinct* transaction hashes, the probability of a collision between any two outputs is 1 in 2^49. In the case of collision between two or more outputs in a query result it is not possible to correlate inputs with the conflicting outputs. Despite the unlikely occurrence, collision should be handled as an error state.
+It is not possible for any two outputs of the same transaction to have a checksum collision. Assuming randomly spread values for the middle 49 bits of *distinct* transaction hashes, the probability of a collision between any two outputs is 1 in 2^49. In the case of collision between two or more outputs in a query result it is not possible to correlate inputs with the conflicting outputs. Despite the unlikely occurrence, clients should handle collision as an error state.
 
 ### Unconfirmed Points
 Points of unconfirmed transactions, including those mined in blocks in a weak chain, are not indexed.
