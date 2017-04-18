@@ -27,7 +27,7 @@ It is not possible for any two outputs of the same transaction to have a checksu
 Points of unconfirmed transactions, including those mined in blocks in a weak chain, are not indexed. To obtain unconfirmed address information [subscribe](Query-Service#subscribeaddress) to the address.
 
 ### Partial Indexing
-If the server indexes the entire blockchain no points at or below the current top block will be missing. However the server may start address (and stealth) indexing at any height.
+If the server indexes the entire blockchain no points at or below the current top block will be missing. However the server may [start address indexing](Server-Settings) at any height.
 
 ### Unindexed Points
 It is possible for points to be missing in the case where the server does not index the entire blockchain. In this case is not possible to determine if any of the oldest points are missing without prior knowledge of their existence. It is also possible that an input can be indexed with no corresponding output, since the output can be at a lower height than the input. In this case an uncorrelated input would result. This can occur with any number of inputs and/or outputs, including one of each. Lack of correlation always indicates missing history due to nonzero server start height.
