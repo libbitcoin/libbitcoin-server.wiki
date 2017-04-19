@@ -95,7 +95,7 @@ The current server status may be verified using the following set of commands. N
 bx fetch-height tcp://mainnet1.libbitcoin.net:9091
 bx fetch-height tcp://mainnet2.libbitcoin.net:9091
 bx fetch-height tcp://mainnet3.libbitcoin.net:9091
-bx fetch-height tcp://mainnet1.libbitcoin.net:9081 ">cV9Jor@9*QD3jXGA1f-XCTP9IBopFm.rY@<944E"
+bx fetch-height tcp://mainnet1.libbitcoin.net:9081 "p*4PbFGsCkipZ]K}CI5$d>Fc=zF*q-5iWi5twl}."
 bx fetch-height tcp://mainnet2.libbitcoin.net:9081 "}[YQ:ks:iKd0F1!ycPgj:4CVzfV-=jsF}x&%ff=/"
 bx fetch-height tcp://mainnet3.libbitcoin.net:9081 "f!qCf4(YHm3rp/J15Q+!l>{jz>>eUkW9}6&pc0tB"
 
