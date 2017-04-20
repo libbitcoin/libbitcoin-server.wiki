@@ -10,7 +10,7 @@ Each download is a single executable file.
 |----|------|-------|
 |![linux](https://github.com/libbitcoin/libbitcoin-server/wiki/linux.png) | [`bs-linux-x64`](https://github.com/libbitcoin/libbitcoin-server/releases/download/v3.1.0/bs-linux-x64) | `4,341,448` |
 |![osx](https://github.com/libbitcoin/libbitcoin-server/wiki/osx.png) | [`bs-osx-x64`](https://github.com/libbitcoin/libbitcoin-server/releases/download/v3.1.0/bs-osx-x64) | `5,720,352` |
-|![windows](https://github.com/libbitcoin/libbitcoin-server/wiki/windows.png) | [`bs-windows-x64.exe`](https://github.com/libbitcoin/libbitcoin-server/releases/download/v3.1.0/bs-windows-x64.exe) | `55,207,040` |
+|![windows](https://github.com/libbitcoin/libbitcoin-server/wiki/windows.png) | [`bs-windows-x64.exe`](https://github.com/libbitcoin/libbitcoin-server/releases/download/v3.1.0/bs-windows-x64.exe) | `5,207,040` |
 
 ### Integrity Validation
 Validate the integrity of the download by calculating a SHA-256 hash of the file and comparing the result to that in the signed message below. If you do not have a previously verified version of [BX](https://github.com/libbitcoin/libbitcoin-explorer/wiki) you can use any local or online [hash computer](http://onlinemd5.com) to calculate the hash values.
