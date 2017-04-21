@@ -4,7 +4,7 @@ See also [Big Server Performance](Big-Server-Performance).
 The block data below was derived from the following platform.
 ```
 Ubuntu 14.04 LTS (64 bit)
-2.83 GHz (4 cores)
+2.83 GHz (2 cores, 4 with HT)
 250 GB SSD, 8 GB RAM
 300 Mb/s Internet
 Bitcoin Node v3.0.0
