@@ -4,7 +4,7 @@ See also [Small Server Performance](Small-Server-Performance).
 The block data below was derived from the following platform.
 ```
 Ubuntu 14.04 LTS (64 bit)
-2.10 GHz (64 cores)
+2.10 GHz (32 cores)
 512 GB SSD, 256 GB RAM
 300 Mb/s Internet
 Bitcoin Node v3.0.0
