@@ -1,4 +1,4 @@
-The following consensus fork settings are implemented in the [libbitcoin-blockchain](https://github.com/libbitcoin/libbitcoin-blockchain) and exposed in both Bitcoin Node (BN) and Bitcoin Server (BS).
+The following consensus fork settings are implemented in the [libbitcoin-blockchain](https://github.com/libbitcoin/libbitcoin-blockchain) and exposed in both Bitcoin Node (BN) and Bitcoin Server (BS). Enabling a fork causes the node to validate using the associated rule change once the fork has activated.
 ```ini
 [fork]
 # Allow minimum difficulty blocks, defaults to false (use true for testnet).
