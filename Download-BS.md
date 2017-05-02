@@ -1,4 +1,4 @@
-# Version 3.1.0
+# Version 3.2.0
 
 ### WARNING
 These binaries are provided for your convenience. We cannot and do not guarantee that they will not lose your money or compromise your privacy. You are free to inspect the source code and build it yourself. **By downloading a binary copy of BS you accept all responsibility for its use and behavior.**
@@ -8,9 +8,9 @@ Each download is a single executable file.
 
 | OS | File | Bytes |
 |----|------|-------|
-|![linux](https://github.com/libbitcoin/libbitcoin-server/wiki/linux.png) | [`bs-linux-x64`](https://github.com/libbitcoin/libbitcoin-server/releases/download/v3.1.0/bs-linux-x64) | `4,341,448` |
-|![osx](https://github.com/libbitcoin/libbitcoin-server/wiki/osx.png) | [`bs-osx-x64`](https://github.com/libbitcoin/libbitcoin-server/releases/download/v3.1.0/bs-osx-x64) | `5,720,352` |
-|![windows](https://github.com/libbitcoin/libbitcoin-server/wiki/windows.png) | [`bs-windows-x64.exe`](https://github.com/libbitcoin/libbitcoin-server/releases/download/v3.1.0/bs-windows-x64.exe) | `5,207,040` |
+|![linux](https://github.com/libbitcoin/libbitcoin-server/wiki/linux.png) | [`bs-linux-x64`](https://github.com/libbitcoin/libbitcoin-server/releases/download/v3.2.0/bs-linux-x64) | `4,341,448` |
+|![osx](https://github.com/libbitcoin/libbitcoin-server/wiki/osx.png) | [`bs-osx-x64`](https://github.com/libbitcoin/libbitcoin-server/releases/download/v3.2.0/bs-osx-x64) | `5,729,648` |
+|![windows](https://github.com/libbitcoin/libbitcoin-server/wiki/windows.png) | [`bs-windows-x64.exe`](https://github.com/libbitcoin/libbitcoin-server/releases/download/v3.2.0/bs-windows-x64.exe) | `5,189,120` |
 
 ### Integrity Validation
 Validate the integrity of the download by calculating a SHA-256 hash of the file and comparing the result to that in the signed message below. If you do not have a previously verified version of [BX](https://github.com/libbitcoin/libbitcoin-explorer/wiki) you can use any local or online [hash computer](http://onlinemd5.com) to calculate the hash values.
@@ -19,27 +19,27 @@ Validate the integrity of the download by calculating a SHA-256 hash of the file
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA256
 
-# Bitcoin Server v3.1.0
+# Bitcoin Server v3.2.0
 
 $ bx base16-encode < bs-linux-x64 | bx sha256
-75b0ab890b1fb2d837db132430403ec4c5284da3089f5da3165edf04f4411ee8
+2897f1201a08b873dcad0750ee209e6f8f33d1f7dbea11cfc19ca93274a32adf
 
 $ bx base16-encode < bs-osx-x64 | bx sha256
-538a212552f10ed70c91b3f792357d658aa84810854d326e0660627bce4e8210
+c4fe733dff31754d1ede97526fe35f05ada244cbfc1cc1e59fb92574062cb1c9
 
 $ bx base16-encode < bs-windows-x64.exe | bx sha256
-cdca33fd6007ac30bb88c08af5d184fa3bd8d07246aea1070a771236392d9d43
+dab036d220ee6169b7a50bfebd2a4b5d7ad7d3a0797190360d1e85c55da5fe43
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2.0.22 (GNU/Linux)
 
-iQEcBAEBCAAGBQJY+GZ7AAoJEDzYwH8LXOFO+XkH/jwUNWp4D869c/pTjFMgiVWc
-zuiLQ+6zhlt55iaOnWXxDm6AWLTARWyV/kvtub1ZsszXh4wMBEqiRPe82BMWNBpz
-rT4bQSfofcKT/v2T3zrEcbm7eMClkcmajUc5WhNxGbvLq7OHhLhuiBXb9vQCdVRO
-c1lUrx+uzdPniWoCnIpjmbIYhOHieazwIUJ0g3N15SJqayDmi5oxSSpYgZANWdtb
-xUf2Xh9iSrSsxXgwXIKnnSuT3245s5ABausCJn6shYdYZSbJw5fCOvw0nCIXLWna
-7gAiA/V/BlZc+tKTBoGIc6OCvHsMF7FKCcxVJwDOj+N6zrtlIxx+0aFpFxtnvB8=
-=5yBe
+iQEcBAEBCAAGBQJZCM0xAAoJEDzYwH8LXOFO7uEIAIM/DPTyDk+SN1BZkqw4IvXp
+9mu/4vmP8pEs3HblMkg9EqecvP+zQm0MVB55nLtIQ8+EDYCZD1HI5YAOUoi19WGs
+dARlzi/1/jlbl+n++UtlhchfDdVBSdCDx9tOCgEr7MXgFVEfM9AUZ2uL1smmErrz
+58WwnQ5vAXhMOkDY+6S+EhwRQrgaGVlz6IPqySfVNuXKbOceGu+0mCAR7XmXNB37
+KXd0ul/wqccE5K9DjFG4vCxTec69IXPUVgqa/hz+78A4gvmuG+KNp4z4XloBmDtY
+o6aNoSWVw8ALRBc51BHKD0m5DsSGGhGg5RbKhNtXtGIjMD+e02vhUa0cCU9vSVs=
+=/8kH
 -----END PGP SIGNATURE-----
 ```
 
