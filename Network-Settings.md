@@ -129,4 +129,4 @@ The node automatically drops connections to itself based on [version nonce](http
 Each of these addresses will be reconnected at any time they are dropped. Sequential connection attempts can be limited by setting `manual_attempt_limit`.
 
 #### seed
-Seeding is skipped if any addresses are populated in the host cache at startup.
+Seeding is skipped if any addresses are populated in the host cache at startup. However, in v3.2 and later seeding will fail if less than 100 seeds are generated.
