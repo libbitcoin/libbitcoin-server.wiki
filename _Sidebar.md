@@ -18,6 +18,14 @@
   * [History Correlation](History-Correlation)
   * [Message Sequencing](Message-Sequencing)
   * [Message Structure](Message-Structure)
+* **[Configuration Settings](Configuration-Settings)**
+  * [\[log\]](Log-Settings)
+  * [\[network\]](Network-Settings)
+  * [\[database\]](Database-Settings)
+  * [\[blockchain\]](Blockchain-Settings)
+  * [\[fork\]](Fork-Settings)
+  * [\[node\]](Node-Settings)
+  * [\[server\]](Server-Settings)
 * **Tutorials**
   * [Quick Start](Quick-Start)
   * [Initial Configuration](Initial-Configuration)
@@ -28,11 +36,3 @@
   * [Secure Server Setup](Secure-Server-Setup)
   * [Filtered Clients Setup](Filtered-Clients-Setup)
   * [Restricted Clients Setup](Restricted-Clients-Setup)
-* **[Configuration Settings](Configuration-Settings)**
-  * [\[log\]](Log-Settings)
-  * [\[network\]](Network-Settings)
-  * [\[database\]](Database-Settings)
-  * [\[blockchain\]](Blockchain-Settings)
-  * [\[fork\]](Fork-Settings)
-  * [\[node\]](Node-Settings)
-  * [\[server\]](Server-Settings)
