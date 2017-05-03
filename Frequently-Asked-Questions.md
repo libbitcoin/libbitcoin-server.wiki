@@ -311,8 +311,8 @@ history_table_buckets = 107000000
 #### Q: Does a heavy server query load slow down block validation?
 > A: No, all reads run concurrently when threads are available. Block and transaction validation uses an independent priority logical thread pool, giving it precedence over server queries.
 
-#### Q: Are queries impacted by block acceptance?
-> A: Yes, but not noticeably. Reads are not blocked for writes, but reads are invalidated (and re-executed) by the sequential lock if a write intervened. Updating the store for a full block takes about 30 ms, which occurs on average every 10 minutes. Transaction writes are more frequent but significantly faster.
+#### Q: Are queries impacted by block or transaction acceptance?
+> A: Not noticeably. Reads are not blocked for writes and writes are not blocked for reads. However, prioritization of validation threads implies some impact on a concurrently-executing query. That prioritization is optional and may be eliminated by configuration.
 
 #### Q: How many concurrent query requests can the server handle?
 > A: We have not tested to a limit. However even with just one worker configured this limit should be very high.
