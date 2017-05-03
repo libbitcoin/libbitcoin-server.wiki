@@ -15,8 +15,8 @@ transaction_table_buckets = 110000000
 spend_table_buckets = 250000000
 # History hash table size, defaults to 107000000.
 history_table_buckets = 107000000
-# The maximum number of entries in the unspent outputs cache, defaults to 0.
-cache_capacity = 0
+# The maximum number of entries in the unspent outputs cache, defaults to 10000.
+cache_capacity = 10000
 ```
 
 #### directory
@@ -41,4 +41,4 @@ This value is for tuning the spend hash table. Once the store is created this va
 This value is for tuning the history hash table. Once the store is created this value must not be changed (and must remain in the configuration file).
 
 #### cache_capacity
-The implementation maintains no unspent output (UTXO) database apart from transactions. However a configurable unspent output cache is implemented internal to the database. By default there is no allocation for cache, which is optimal for machines with high levels of RAM. Other machines should configure this value. The number represents a count of transactions, where the unspent outputs of these transactions are maintained in a circular buffer, ordered by age, until they are either spent or pushed out of the buffer by new transactions. Since full blocks contain on the order of 5,000 transactions, a value of 10,000 represents about two such blocks worth of unspent outputs.
+The implementation maintains no unspent output (UTXO) database apart from transactions. However a configurable unspent output cache is implemented internal to the database. Zero cache is optimal for machines with high levels of RAM. Other machines should configure this value. The number represents a count of transactions, where the unspent outputs of these transactions are maintained in a circular buffer, ordered by age, until they are either spent or pushed out of the buffer by new transactions. Since full blocks contain on the order of 2,500 transactions, a value of 10,000 represents about four such blocks worth of unspent outputs.
