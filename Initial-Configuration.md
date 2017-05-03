@@ -1,4 +1,4 @@
-The default settings are close to optimal for initial block download. Once complete settings should be changed to recommended [operational configuration](Operational-Configuration). See also [why manual configuration is required for initial block download](https://github.com/libbitcoin/libbitcoin-server/wiki/Frequently-Asked-Questions#q-why-does-the-node-not-use-a-more-advanced-block-download-design).
+The default settings are close to optimal for initial block download. Once complete settings should be changed to recommended [operational configuration](Operational-Configuration).
 
 ### Log
 The debug log can get large and impact performance if not managed. The most important setting is `log.rotation_size`, as a nonzero value enables log rotation. It is also helpful to maintain the debug log on an SSD and to rotate logs onto a disk other than that for the blockchain (SSD or HDD). Setting `log.verbose = true` is not recommended for initial block download.
