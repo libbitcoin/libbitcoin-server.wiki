@@ -23,9 +23,15 @@ The channel will be closed a peer that has indicated that it has a specific bloc
 #### notify_limit_hours
 This is used to determine whether the node is close to the top of the chain. When the difference between current time and top block time exceeds this value the chain is considered stale.
 
-#### minimum_byte_fee_satoshis
-This controls both the limit accepted by the node and the relay level requested of its peers, to the extent supported. Any floating point value is valid. Setting this to 0 exposes the node to a low cost disk exhaustion attack.
- 
+#### byte_fee_satoshis
+This controls both the limit accepted by the node and the relay level requested of its peers, to the extent supported. Any floating point value is valid. Setting this to 0 exposes the node to a low cost disk exhaustion attack. Any positive value ensures a fee of at least one satoshi.
+
+#### sigop_fee_satoshis
+This includes internal and previous output signature operations. The value is added to the byte fee in order to determine the total fee requirement for a transaction. Any floating point value is valid. This does not affect the requested peer relay level.
+
+#### minimum_output_satoshis
+This defines the dust level. Transactions with at least one output below this value are discarded and not relayed.
+
 #### relay_transactions
 Requests that peers relay unconfirmed transactions. This should be disabled during initial block download. This is not supported at protocol levels below 70001. Additionally this support varies somewhat due to an incorrect initial implementation by the satoshi client, which was poorly documented and cloned by various forks.
 
