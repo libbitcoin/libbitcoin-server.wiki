@@ -283,7 +283,7 @@ history_table_buckets = 107000000
 > A: Libbitcoin maintains no block orphan pool. Orphan blocks, or more specifically blocks for which the node has no parent, are discarded upon receipt. Subsequently intervening blocks are requested from the peer that supplied the orphan.
 
 #### Q: How are unconfirmed blocks handled?
-> A: Libbitcoin refers to blocks that are valid and connected to a weaker chain as unconfirmed, as they carry the same monetary weight as unconfirmed transactions. The node maintains an in-memory pool of unconfirmed blocks. With each confirmed block this block pool is pruned to the depth configured by the `blockchain.reorganization_limit` setting (256 by default, as this is the effective reorganization limit of common nodes). Elimination of the block pool is planned for a future release.
+> A: Libbitcoin refers to blocks that are valid and connected to a weaker chain as unconfirmed, as they carry the same monetary weight as unconfirmed transactions. The node maintains an in-memory pool of unconfirmed blocks. With each confirmed block this block pool is pruned to the depth configured by the `blockchain.reorganization_limit` setting (256 by default, as this is close to the effective reorganization limit of common nodes). Elimination of the block pool is planned for a future release.
 
 #### Q: Does the server support queries for unconfirmed blocks?
 > A: No, unconfirmed blocks are not visible via the client-server interface. When the block pool is eliminated in a future release all blocks will be queryable, just as are transactions.
