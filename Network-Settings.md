@@ -74,7 +74,7 @@ The node [negotiates](https://en.bitcoin.it/wiki/Version_Handshake) a common ver
 * 70001
 * 60002
 * 60001
-* 31800 (the minimum supported by recent satoshi clients)
+* 31800 (minimum supported by recent satoshi clients)
 * 31402
 
 #### protocol_minimum
