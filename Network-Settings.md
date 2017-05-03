@@ -68,13 +68,13 @@ The number of network threads is capped by the number of physical cores, however
 #### protocol_maximum
 The node [negotiates](https://en.bitcoin.it/wiki/Version_Handshake) a common version with each peer, and always attempts to achieve this value. The negotiated version will be the lowest of this value and the a peer's advertised version. This value must neither exceed the supported maximum of 70013 nor be set below the configured minimum. The discrete levels implemented are all those between 31402 and 70013, specifically:
 
-* 70012
-* 70013
-* 70002
-* 70001
-* 60002
-* 60001
-* 31800 (minimum supported by recent satoshi clients)
+* 70013 [`feefilter`]
+* 70012 [`sendheaders`]
+* 70002 [multiple `mempool` `inv` responses, `reject`]
+* 70001 [`notfound`, `version.relay`, `merkleblock` (unfiltered)]
+* 60002 [`mempool`]
+* 60001 [`ping` nonce, `pong`]
+* 31800 [`headers`, `getheaders`] (minimum recent satoshi client support)
 * 31402
 
 #### protocol_minimum
