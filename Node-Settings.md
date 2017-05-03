@@ -17,8 +17,11 @@ relay_transactions = true
 refresh_transactions = true
 ```
 
-#### block_poll_seconds
-See initial block download [efficiency](Frequently-Asked-Questions#q-how-efficient-is-initial-block-download) and [why this is used](Frequently-Asked-Questions#q-why-does-the-node-not-use-a-more-advanced-block-download-design) and [configuring polling](Initial-Configuration#node).
+#### block_latency_seconds
+The channel will be closed a peer that has indicated that it has a specific block but does not supply the block within this time of a request for it.
+
+#### notify_limit_hours
+This is used to determine whether the node is close to the top of the chain. When the difference between current time and top block time exceeds this value the chain is considered stale.
 
 #### minimum_byte_fee_satoshis
 This controls both the limit accepted by the node and the relay level requested of its peers, to the extent supported. Any floating point value is valid. Setting this to 0 exposes the node to a low cost disk exhaustion attack.
