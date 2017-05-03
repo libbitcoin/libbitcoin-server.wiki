@@ -66,13 +66,13 @@ This section pertains to the bitcoin peer-to-peer network.
 The number of network threads is capped by the number of physical cores, however this setting allows that value to be reduced.
 
 #### protocol_maximum
-The node [negotiates](https://en.bitcoin.it/wiki/Version_Handshake) a common version with each peer, and always attempts to achieve this value. The negotiated version will be the lowest of this value and the a peer's advertised version. This value must neither exceed the supported maximum of 70013 nor be set below the configured minimum. The discrete levels implemented are [all between 31402 and 70013](https://bitcoin.org/en/developer-reference#protocol-versions), specifically:
+The node [negotiates](https://en.bitcoin.it/wiki/Version_Handshake) a common version with each peer, and always attempts to achieve this value. The negotiated version will be the lowest of this value and the a peer's advertised version. This value must neither exceed the supported maximum of 70013 nor be set below the configured minimum. The discrete levels implemented are [all between 31402 and 70013](https://bitcoin.org/en/developer-reference#protocol-versions). Bloom filtering, an optional aspect of 70001, and `mempool` response are [not supported](https://github.com/libbitcoin/libbitcoin-server/wiki/Frequently-Asked-Questions#q-are-there-p2p-features-in-the-supported-protocol-levels-that-are-not-fully-supported):
 
 * 70013 [`feefilter`]
 * 70012 [`sendheaders`]
 * 70002 [multiple `mempool` `inv` responses, `reject`]
 * 70001 [`notfound`, `version.relay`, `merkleblock` (unfiltered)]
-* 60002 [`mempool`]
+* 60002 [`mempool` (request)]
 * 60001 [`ping` nonce, `pong`]
 * 31800 [`headers`, `getheaders`] (minimum recent satoshi client support)
 * 31402 [`addr.time`]
