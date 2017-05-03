@@ -9,8 +9,6 @@ priority = true
 use_libconsensus = false
 # The maximum reorganization depth, defaults to 256 (0 for unlimited).
 reorganization_limit = 256
-# The block version for block creation and transaction pool validation, defaults to 4.
-block_version = 4
 # A hash:height checkpoint, multiple entries allowed, defaults shown.
 checkpoint = 000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f:0
 checkpoint = 0000000069e244f73d78e8fd29ba2fd2ed618bd6fa2ee92559f542fdb26e7c1d:11111
@@ -51,9 +49,6 @@ This requires that [libbitcoin-consensus](https://github.com/libbitcoin/libbitco
 
 #### reorganization_limit
 Valid blocks in a weak branch are held in memory (block pool). When the block that connects to the strong chain falls below this depth it is pruned, along with all of its descendants. This effectively limits the depth of possible reorganization. This value can be set to very high value though that causes increased memory consumption.
-
-#### block_version
-This is not currently used for block creation (not implemented). When transactions are validated independent of a block they must be validated under the assumption that they will become populated into a block. Due to the implementation of rules (soft forks) that invalidate what otherwise would have been valid transactions, it is important to know under what rules unconfirmed transactions are to be validated. This value acts as the block version number for unconfirmed transaction validation. This should be set to the value of the block version anticipated by the configured forks.
 
 #### checkpoint
 Blocks at or below the highest checkpoint are not fully validated. This can significantly increase initial block download. It is recommended that the chain be validated and checkpoints recorded for future use. Relying on checkpoints from third parties basically defers validation of the chain to those parties.
