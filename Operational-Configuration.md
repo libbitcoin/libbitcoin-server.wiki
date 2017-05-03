@@ -9,4 +9,4 @@ channel_expiration_minutes = 1440
 ```
 
 ### Network
-These settings enable more channels, giving better visibility to blocks and transactions. Also setting `self` advertises the address to peers so that the node will start to receive incoming connections.
+These settings enable more channels, giving better visibility to blocks and transactions. Also setting `network.self` advertises the address to peers so that the node will start to receive incoming connections.
