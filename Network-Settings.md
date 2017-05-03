@@ -73,7 +73,7 @@ The node [negotiates](https://en.bitcoin.it/wiki/Version_Handshake) a common ver
 * 70002 [multiple `mempool` `inv` responses, `reject`]
 * 70001 [`notfound`, `version.relay`, `merkleblock` (unfiltered)]
 * 60002 [`mempool` (request)]
-* 60001 [`ping` nonce, `pong`]
+* 60001 [`ping.nonce`, `pong`]
 * 31800 [`headers`, `getheaders`] (minimum recent satoshi client support)
 * 31402 [`addr.time`]
 
