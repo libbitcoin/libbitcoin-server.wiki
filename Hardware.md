@@ -2,7 +2,7 @@
 BS uses [memory-mapped files](https://en.wikipedia.org/wiki/Memory-mapped_file) to achieve high performance disk I/O. This works with a hard disk drive ([HDD](https://en.wikipedia.org/wiki/Hard_disk_drive)) but is optimized for a solid state drive ([SSD](https://en.wikipedia.org/wiki/Solid-state_drive)), which is highly recommended.
 
 #### Storage Space
-As of March 2017 the mainnet blockchain requires 115 GB of disk space and full address indexing in the server requires an additional 125 GB.
+As of March 2017 the mainnet blockchain requires 115 GB of disk space. Absent consensus changes the blockchain will grow at a rate of about 4.4 GB per month. In other words blockchain storage grows at a rate of 53 GB per year. In 5 years the chain will be about 375 GB. With full address indexing the server requires a little more than double the storage space of the blockchain (full node). So in 5 years a fully-indexed server will require about 780 GB. The market price for SSD storage (HHD prices are about 35% lower) of the fully-indexed chain is about $100 and in 5 years will be about $7.00 despite chain growth.
 
 Space must must also be allowed for expansion while running, based on the configuration setting `file_growth_rate`. The configured growth rate can be reduced as the files get larger. So for example a fully indexed store of 240 GB configured with a 4% growth rate would require 250 GB. The store should not be allowed to hit the space limit as an expansion attempt will cause process termination with store corruption.
 
