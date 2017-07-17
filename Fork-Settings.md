@@ -1,4 +1,4 @@
-The following consensus fork settings are implemented in the [libbitcoin-blockchain](https://github.com/libbitcoin/libbitcoin-blockchain) and exposed in both Bitcoin Node (BN) and Bitcoin Server (BS). Enabling a fork causes the node to validate blocks and transactions using the associated rule change once the fork has activated.
+The following consensus fork settings are implemented in the [libbitcoin-blockchain](https://github.com/libbitcoin/libbitcoin-blockchain) and exposed in both Bitcoin Node (BN) and Bitcoin Server (BS). Enabling a fork causes the node to validate blocks and transactions using the associated rule change once the fork has activated. BIP68, BIP112 and BIP113 support added in version 3.3.
 ```ini
 [fork]
 # Allow minimum difficulty blocks, defaults to false (use true for testnet).
@@ -7,14 +7,20 @@ easy_blocks = false
 bip16 = true
 # Disallow collision of unspent transaction hashes, defaults to true (hard fork).
 bip30 = true
-# Coinbase input must include block height, defaults to true (soft fork).
+# Require coinbase input includes block height, defaults to true (soft fork).
 bip34 = true
 # Require strict signature encoding, defaults to true (soft fork).
 bip66 = true
-# Add check locktime verify op code, defaults to true (soft fork).
+# Add check-locktime-verify op code, defaults to true (soft fork).
 bip65 = true
 # Assume bip34, bip65, and bip66 activation if enabled, defaults to true (hard fork).
 bip90 = true
+# Add relative locktime enforcement, defaults to true (soft fork).
+bip68 = true
+# Add check-sequence-verify op code, defaults to true (soft fork).
+bip112 = true
+# Use median time past for locktime, defaults to true (soft fork).
+bip113 = true
 ```
 
 #### easy_blocks
@@ -37,3 +43,12 @@ See [BIP65](https://github.com/bitcoin/bips/blob/master/bip-0065.mediawiki).
 
 #### bip90
 See [BIP90](https://github.com/bitcoin/bips/blob/master/bip-0090.mediawiki).
+
+#### bip68
+See [BIP68](https://github.com/bitcoin/bips/blob/master/bip-0068.mediawiki).
+
+#### bip112
+See [BIP112](https://github.com/bitcoin/bips/blob/master/bip-0112.mediawiki).
+
+#### bip113
+See [BIP113](https://github.com/bitcoin/bips/blob/master/bip-0113.mediawiki).
