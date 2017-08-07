@@ -145,8 +145,10 @@ code block::accept(const chain_state& state) const
     code ec;
     const auto bip16 = state.is_enabled(rule_fork::bip16_rule);
     const auto bip34 = state.is_enabled(rule_fork::bip34_rule);
-    const auto block_time = state.is_enabled(rule_fork::bip113_rule) ?
-        state.median_time_past() : header_.timestamp();
+    const auto bip113 = state.is_enabled(rule_fork::bip113_rule);
+
+    const auto block_time = bip113 ? state.median_time_past() :
+        header_.timestamp();
 
     if ((ec = header_.accept(state)))
         return ec;
