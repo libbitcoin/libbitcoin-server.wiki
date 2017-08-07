@@ -145,18 +145,20 @@ code block::accept(const chain_state& state) const
     code ec;
     const auto bip16 = state.is_enabled(rule_fork::bip16_rule);
     const auto bip34 = state.is_enabled(rule_fork::bip34_rule);
+    const auto block_time = state.is_enabled(rule_fork::bip113_rule) ?
+        state.median_time_past() : header_.timestamp();
 
     if ((ec = header_.accept(state)))
         return ec;
-
-    else if (!is_final(state.height()))
-        return error::non_final_transaction;
 
     else if (bip34 && !is_valid_coinbase_script(state.height()))
         return error::coinbase_height_mismatch;
 
     else if (!is_valid_coinbase_claim(state.height()))
         return error::coinbase_value_limit;
+
+    else if (!is_final(state.height(), block_time))
+        return error::block_non_final;
 
     else if (signature_operations(bip16) > max_block_sigops)
         return error::block_embedded_sigop_limit;
@@ -167,6 +169,7 @@ code block::accept(const chain_state& state) const
 code transaction::accept(const chain_state& state) const
 {
     const auto bip30 = state.is_enabled(rule_fork::bip30_rule);
+    const auto bip68 = state.is_enabled(rule_fork::bip68_rule);
 
     if (bip30 && validation.duplicate)
         return error::unspent_duplicate;
@@ -174,14 +177,17 @@ code transaction::accept(const chain_state& state) const
     else if (is_missing_previous_outputs())
         return error::missing_previous_output;
 
-    else if (is_double_spend())
+    else if (is_confirmed_double_spend())
         return error::double_spend;
 
-    else if (is_immature(state.height()))
+    else if (!is_mature(state.height()))
         return error::coinbase_maturity;
 
     else if (is_overspent())
         return error::spend_exceeds_value;
+
+    else if (bip68 && is_locked(state.height(), state.median_time_past()))
+        return error::sequence_locked;
 
     return error::success;
 }
