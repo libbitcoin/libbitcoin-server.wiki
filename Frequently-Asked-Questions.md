@@ -111,7 +111,7 @@
 > A: It is currently the policy of the development team to implement support for forks that are active on the Bitcoin mainnet branch with the most work. This is primarily an issue of development priorities. This policy is likely to change as libbitcoin nodes start to make up a material portion of the economy and/or hash power, as it will become desirable to deploy forks well before they activate (i.e. in order for users to activate them).
 
 #### Q: What forks are implemented?
-> A: Libbitcoin implements bip16, bip30, bip34, bip66, bip65, bip90 and all are enabled by default.
+> A: Libbitcoin implements bip16, bip30, bip34, bip66, bip65, bip68, bip112, bip113, bip90 and all are enabled by default.
 
 #### Q: Can forks be independently disabled?
 > A: Yes, any combination of implemented forks my be disabled via `[fork]` configuration settings. This flexibility allows development to add features while leaving consensus to the community.
