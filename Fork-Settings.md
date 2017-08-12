@@ -5,7 +5,7 @@ The following consensus fork settings are implemented in the [libbitcoin-blockch
 easy_blocks = false
 # Add pay-to-script-hash processing, defaults to true (soft fork).
 bip16 = true
-# Disallow collision of unspent transaction hashes, defaults to true (hard fork).
+# Disallow collision of unspent transaction hashes, defaults to true (soft fork).
 bip30 = true
 # Require coinbase input includes block height, defaults to true (soft fork).
 bip34 = true
