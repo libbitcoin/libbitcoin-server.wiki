@@ -73,7 +73,7 @@
 # P2P Network Protocol
 
 #### Q: What Bitcoin peer-to-peer (P2P) network protocol level does the node operate at?
-> A: BS is built on BN, which in turn is built on the [libbitcoin-network](https://github.com/libbitcoin/libbitcoin-network) configurable protocol library. Version3 supports P2P protocols in the version range 31402-70013. The node supports all intervening levels and though simple configuration of these values can target a narrower range (always negotiating the highest level supported by a given peer).
+> A: BS is built on BN, which in turn is built on the [libbitcoin-network](https://github.com/libbitcoin/libbitcoin-network) configurable protocol library. Version3 supports P2P protocols in the version range 31402-70013. The node supports all intervening levels and through simple configuration of these values can target a narrower range (always negotiating the highest level supported by a given peer).
 
 #### Q: Are there P2P features in the supported protocol levels that are not fully supported?
 > A: Obsolete messages are not supported (`checkorder`, `reply`, `submitorder`, `alert`), which has no impact on network operation. Bloom filter messages (`filterload`, `filteradd`, `filterclear`) are not handled, though these services are excluded by not setting the [NODE_BLOOM](https://github.com/bitcoin/bips/blob/master/bip-0111.mediawiki) service bit in the `version` message. The `addr` message is supported but response is limited to returning the node's configured address, on the first request. Because version3 does not implement transaction pool indexing there is no response to a `mempool` message.
