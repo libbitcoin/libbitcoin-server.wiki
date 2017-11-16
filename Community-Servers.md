@@ -34,7 +34,7 @@ bitcoin p2p port:    8333
 ### [mainnet3](https://bitnodes.21.co/nodes/149.56.243.169-8333)
 Hosted by [bitprim](https://github.com/bitprim).
 ```
-ip address:          149.56.243.169
+ip address:          144.217.233.218
 dns address:         mainnet3.libbitcoin.net
 tor address:         N/A
 public key:          f!qCf4(YHm3rp/J15Q+!l>{jz>>eUkW9}6&pc0tB
@@ -78,7 +78,7 @@ bitcoin p2p port:    18333
 ### testnet3
 Hosted by [bitprim](https://github.com/bitprim).
 ```
-ip address:          149.56.243.187
+ip address:          144.217.233.218
 dns address:         testnet3.libbitcoin.net
 tor address:         N/A
 public key:          ZW4K2g{E>*a@n>NqZ<VeI^2ANqw.7Ub<?>UgSiNq
