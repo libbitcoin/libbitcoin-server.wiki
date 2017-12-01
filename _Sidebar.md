@@ -36,3 +36,4 @@
   * [Secure Server Setup](Secure-Server-Setup)
   * [Filtered Clients Setup](Filtered-Clients-Setup)
   * [Restricted Clients Setup](Restricted-Clients-Setup)
+  * [Regtest Configuration](Regtest-Configuration)
