@@ -6,7 +6,7 @@ The regression testing network is a local network which reduces mining difficult
 identifier = 3669344250
 
 # The port for incoming connections.
-inbound_port = 8444
+inbound_port = 18444
 
 # Disable seeding, otherwise manually populate hosts.cache file.
 host_pool_capacity = 0
