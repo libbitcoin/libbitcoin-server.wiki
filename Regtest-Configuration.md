@@ -1,4 +1,4 @@
-The regression testing network is a local network which reduces mining difficulty to the lowest possible value. This allows for rapid creation of blockchains for automated testing. The following [configuration settings](Configuration-Settings) are unique in this environment.
+The regression testing network is a local network which reduces mining difficulty to the lowest possible value. This allows for rapid creation of blockchains for automated testing. The following [configuration settings](Configuration-Settings) are unique in this environment. **The `flags.retarget` setting requires at least version 3.4.**
 
 ```ini
 [network]
