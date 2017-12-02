@@ -103,7 +103,7 @@ RESPONSE
 ```
 
 #### blockchain.fetch_transaction
-This query returns a confirmed transaction by its hash.
+This query returns a confirmed transaction (without witness) by its hash.
 
 REQUEST
 ```
@@ -166,7 +166,51 @@ RESPONSE
 ```
 
 #### transaction_pool.fetch_transaction
-This query returns a confirmed or unconfirmed transaction by its hash. In previous versions this query returned a transaction if and only if it was unconfirmed.
+This query returns a confirmed or unconfirmed transaction (without witness) by its hash. In previous versions this query returned a transaction if and only if it was unconfirmed.
+
+REQUEST
+```
+ 0                   1                   2                   3   
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
++---------------------------------------------------------------+
+|                      transaction hash                         |
++---------------------------------------------------------------+
+```
+RESPONSE
+```
+ 0                   1    
+ 0 1 2 3 4 5 6 7 8 9 0 1 2
++-------+-----------------
+| code  |  transaction... 
++-------+-----------------
+```
+
+# Version 3.4 (new)
+
+#### blockchain.fetch_transaction2
+This query returns a confirmed transaction (with witness as applicable) by its hash.
+
+REQUEST
+```
+ 0                   1                   2                   3   
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 
++---------------------------------------------------------------+
+|                      transaction hash                         |
++---------------------------------------------------------------+
+```
+RESPONSE
+```
+ 0                   1    
+ 0 1 2 3 4 5 6 7 8 9 0 1 2
++-------+-----------------
+|       |                 
+| code  |  transaction... 
+|       |                 
++-------+-----------------
+```
+
+#### transaction_pool.fetch_transaction2
+This query returns a confirmed or unconfirmed transaction (with witness as applicable) by its hash.
 
 REQUEST
 ```
