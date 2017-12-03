@@ -37,4 +37,4 @@ The following are unique considerations for regtest.
 * `bip34`, `bip66` and `bip65` are activated according to specification if `bip90` is disabled.
 * `bip16` is always activated after header time stamp `0x4f779a80` (February 15, 2012).
 * `bip30` is always active until the assumed activation of `bip34` by `bip90` (due to an undocumented satoshi client hard fork of November 2015). Because this assumed height is 0, if `bip90` is disabled then a duplicate coinbase hash is possible until `bip34` activates.
-* `bip68`, `bip112` and `bip113` (check-signature-verify) and `bip141`, `bip143` and `bip147` (segregated-witness) activate at genesis if enabled. However, on the satoshi client these follow a bip9-style activation which will activate them at height 432 if signaled on blocks 1 through 432.
+* `bip68`, `bip112` and `bip113` (check-signature-verify) and `bip141`, `bip143` and `bip147` (segregated-witness) activate at genesis if enabled. However, on the satoshi client these follow a bip9-style activation which will activate them at height 432 if signaled accordingly.
