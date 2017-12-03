@@ -1,7 +1,7 @@
 The following server settings are implemented in the [libbitcoin-server](https://github.com/libbitcoin/libbitcoin-server) and exposed in Bitcoin Server (BS).
 ```ini
 [server]
-# The lower limit of address and spend indexing, defaults to 0.
+# The lower limit of address and spend indexing, defaults to 0 (deprecated).
 index_start_height = 0
 # Drop messages at this outgoing backlog level, defaults to 100.
 send_high_water = 100
