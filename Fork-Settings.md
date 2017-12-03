@@ -1,8 +1,10 @@
-The following consensus fork settings are implemented in the [libbitcoin-blockchain](https://github.com/libbitcoin/libbitcoin-blockchain) and exposed in both Bitcoin Node (BN) and Bitcoin Server (BS). Enabling a fork causes the node to validate blocks and transactions using the associated rule change once the fork has activated. BIP68, BIP112 and BIP113 support added in version 3.3.
+The following consensus fork settings are implemented in the [libbitcoin-blockchain](https://github.com/libbitcoin/libbitcoin-blockchain) and exposed in both Bitcoin Node (BN) and Bitcoin Server (BS). Enabling a fork causes the node to validate blocks and transactions using the associated rule change once the fork has activated. BIP68, BIP112 and BIP113 support added in version 3.3. BIP141, BIP143 and BIP147 support added in version 3.4.
 ```ini
 [fork]
 # Allow minimum difficulty blocks, defaults to false (use true for testnet).
 easy_blocks = false
+# Retarget difficulty, defaults to true (use false for regtest).
+retarget = true
 # Add pay-to-script-hash processing, defaults to true (soft fork).
 bip16 = true
 # Disallow collision of unspent transaction hashes, defaults to true (soft fork).
@@ -11,7 +13,7 @@ bip30 = true
 bip34 = true
 # Require strict signature encoding, defaults to true (soft fork).
 bip66 = true
-# Add check-locktime-verify op code, defaults to true (soft fork).
+# Add check locktime verify op code, defaults to true (soft fork).
 bip65 = true
 # Assume bip34, bip65, and bip66 activation if enabled, defaults to true (hard fork).
 bip90 = true
@@ -21,6 +23,12 @@ bip68 = true
 bip112 = true
 # Use median time past for locktime, defaults to true (soft fork).
 bip113 = true
+# Segregated witness consensus layer, defaults to true (soft fork).
+bip141 = true
+# Version 0 transaction digest, defaults to true (soft fork).
+bip143 = true
+# Prevent dummy value malleability, defaults to true (soft fork).
+bip147 = true
 ```
 
 #### easy_blocks
