@@ -32,5 +32,7 @@ bip34 = false
 The following are unique considerations for regtest. 
 
 * `flags.retarget = false` **requires at least version 3.4** (required for regtest).
-* `flags.bip34 = false` matches satoshi client regtest behavior but follows bip34 activation if enabled.
-* `flags.bip68`, `flags.bip112` and `flags.bip113` (check-signature-verify) and `flags.bip141`, `flags.bip143` and `flags.bip147` (segregated-witness) activate at genesis if enabled. However, on the satoshi client these follow a bip9-style activation which will activate them at height 432 if signaled on blocks 1 through 432.
+* `bip90` assumes fixed activation heights for `bip34`, `bip66` and `bip65` and these are set to 0, 1251 and 1351 respectively.
+* `flags.bip34 = false` simulates satoshi client `bip90` behavior (until height 100,000,000).
+* `bip34`, `bip66` and `bip65` are activated according to specification if `bip90` is disabled.
+* `bip68`, `bip112` and `bip113` (check-signature-verify) and `bip141`, `bip143` and `bip147` (segregated-witness) activate at genesis if enabled. However, on the satoshi client these follow a bip9-style activation which will activate them at height 432 if signaled on blocks 1 through 432.
