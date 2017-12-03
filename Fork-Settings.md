@@ -34,6 +34,9 @@ bip147 = true
 #### easy_blocks
 See [testnet differences](https://en.bitcoin.it/wiki/Testnet#Differences).
 
+#### retarget
+See [regression test mode](https://en.bitcoin.it/wiki/Regression_test_mode).
+
 #### bip16
 See [BIP16](https://github.com/bitcoin/bips/blob/master/bip-0016.mediawiki).
 
@@ -60,3 +63,12 @@ See [BIP112](https://github.com/bitcoin/bips/blob/master/bip-0112.mediawiki).
 
 #### bip113
 See [BIP113](https://github.com/bitcoin/bips/blob/master/bip-0113.mediawiki).
+
+#### bip141
+See [BIP141](https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki).
+
+#### bip143
+See [BIP143](https://github.com/bitcoin/bips/blob/master/bip-0143.mediawiki).
+
+#### bip147
+See [BIP147](https://github.com/bitcoin/bips/blob/master/bip-0147.mediawiki).
