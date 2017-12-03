@@ -1,4 +1,6 @@
-The regression testing network is a local network which reduces mining difficulty to the lowest possible value. This allows for rapid creation of blockchains for automated testing. The following [configuration settings](Configuration-Settings) are unique in this environment. **The `flags.retarget` setting requires at least version 3.4.**
+The regression testing network is a local network which reduces mining difficulty to the lowest possible value. This allows for rapid creation of blockchains for automated testing.
+
+ The following [configuration settings](Configuration-Settings) are used to configure regtest.
 
 ```ini
 [network]
@@ -26,3 +28,9 @@ retarget = false
 # Require coinbase input includes block height (disabled on satoshi client).
 bip34 = false
 ```
+
+The following are unique considerations for regtest. 
+
+* `flags.retarget = false` **requires at least version 3.4** (required for regtest).
+* `flags.bip34 = false` matches satoshi client regtest behavior but follows bip34 activation if enabled.
+* `flags.bip68`, `flags.bip112` and `flags.bip113` (check-signature-verify) and `flags.bip141`, `flags.bip143` and `flags.bip147` (segregated-witness) activate at genesis if enabled. However, on the satoshi client these follow a bip9-style activation which will activate them at height 432 if signaled on blocks 1 through 432.
