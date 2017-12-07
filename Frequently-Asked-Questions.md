@@ -201,7 +201,7 @@ code transaction::accept(const chain_state& state) const
 > A: To run a node on [testnet](https://bitcoin.org/en/developer-examples#testnet) edit the [configuration](https://github.com/libbitcoin/libbitcoin-server/wiki/Configuration-Settings) file and then [initialize](https://github.com/libbitcoin/libbitcoin-server/wiki/How-to-Initialize) the store. All necessary values are documented in the sample configuration. By modifying the [command line](https://github.com/libbitcoin/libbitcoin-server/wiki/Command-Line) to point to a configuration file you can run multiple instances from the same binary.
 
 #### Q: Is regtest supported?
-> A: The [regtest](https://bitcoin.org/en/developer-examples#regtest-mode) network is not currently supported. Minor changes are required and are anticipated for a future release.
+> A: The [regtest](Regtest-Configuration) network is fully supported via configuration in a manner similar to testnet.
 
 #### Q: Are altcoins supported?
 > A: Libbitcoin is a development toolkit for Bitcoin development. Apart from test coins for Bitcoin, the libraries does not incorporate specific support for altcoins. To the extent that an altcoin operates within a generalized implementation of Bitcoin, support is available. For example, many client stack features [support most altcoins](https://github.com/libbitcoin/libbitcoin/wiki/Altcoin-Version-Mappings). But due to consensus and/or network protocol differences altcoins are not supported by the server stack.
