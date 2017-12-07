@@ -206,11 +206,11 @@ code transaction::accept(const chain_state& state) const
 #### Q: Are altcoins supported?
 > A: Libbitcoin is a development toolkit for Bitcoin development. Apart from test coins for Bitcoin, the libraries does not incorporate specific support for altcoins. To the extent that an altcoin operates within a generalized implementation of Bitcoin, support is available. For example, many client stack features [support most altcoins](https://github.com/libbitcoin/libbitcoin/wiki/Altcoin-Version-Mappings). But due to consensus and/or network protocol differences altcoins are not supported by the server stack.
 
-#### Q: How hard would it be to support Litecoin?
-> A: We are aware that libbitcoin has been forked with the minor modifications necessary to support a Litecoin node/server, however this work has not yet not been published.
+#### Q: Will Bitcoin Cash, Bitcoin Classic or Bitcoin Unlimited be supported?
+> A : There is no current plan to support split coins, however insofar as one can be reasonably accommodated by adding configurable fork rules (such as with existing soft forks and testnet/regtest), one or more may be added.
 
-#### Q: Will Bitcoin Classic or Bitcoin Unlimited be supported?
-> A : There is no plan to support altcoins, whether these are spawned from a unique genesis block or are forked from Bitcoin.
+#### Q: How hard would it be to support Litecoin?
+> A: We are aware that libbitcoin has been forked with the minor modifications necessary to support a Litecoin node/server, however this work has not yet not been published. It may be possible to support this via configuration of additional fork rules.
 
 # Blockchain Storage
 
