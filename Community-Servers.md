@@ -1,5 +1,7 @@
 Libbitcoin community servers are provided for private posting. Running your own server is otherwise preferred. However feel free to use the community servers for development, test or even in production. The hosts provide no assurance regarding the stability or privacy of these free services.
 
+Default server aliases `mainnet.libbitcoin.net` and `testnet.libbitcoin.net` are maintained for general use. An attempt is made to redirect these as necessary to minimize down time. The mainnet alias is configured as the [Bitcoin Explorer](https://github.com/libbitcoin/libbitcoin-explorer/wiki) (BX) default.
+
 # mainnet
 
 ### [mainnet1](https://bitnodes.21.co/nodes/50.244.13.28-8333)
