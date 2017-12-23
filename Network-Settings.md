@@ -83,7 +83,7 @@ The node [negotiates](https://en.bitcoin.it/wiki/Version_Handshake) a common ver
 The minimum acceptable [negotiates](https://en.bitcoin.it/wiki/Version_Handshake) version. If the peer advertises a version below this value the connection will be terminated. This value must neither exceed the configured maximum nor be set below the supported minimum of 31402.
 
 #### services
-The services exposed by own network connections and expected of peers. This value is defined by the [version message](https://en.bitcoin.it/wiki/Protocol_documentation#version) and should generally be set to 1.
+The services exposed by own network connections and expected of peers. This value is defined by the [version message](https://en.bitcoin.it/wiki/Protocol_documentation#version) and should generally be set to 9, which indicates a full node (1) with witness data (8).
 
 #### identifier 
 The magic number for message headers. This value is defined by [message structure](https://en.bitcoin.it/wiki/Protocol_documentation#Message_structure) and must match the intended network.
