@@ -65,10 +65,10 @@ See [BIP112](https://github.com/bitcoin/bips/blob/master/bip-0112.mediawiki).
 See [BIP113](https://github.com/bitcoin/bips/blob/master/bip-0113.mediawiki).
 
 #### bip141
-See [BIP141](https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki).
+See [BIP141](https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki), must also set `[network].services = 9`.
 
 #### bip143
-See [BIP143](https://github.com/bitcoin/bips/blob/master/bip-0143.mediawiki).
+See [BIP143](https://github.com/bitcoin/bips/blob/master/bip-0143.mediawiki), must also set `[network].services = 9`.
 
 #### bip147
-See [BIP147](https://github.com/bitcoin/bips/blob/master/bip-0147.mediawiki).
+See [BIP147](https://github.com/bitcoin/bips/blob/master/bip-0147.mediawiki), must also set `[network].services = 9`.
