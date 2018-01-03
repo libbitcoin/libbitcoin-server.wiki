@@ -48,7 +48,7 @@ if ec == 3:
     print("Transaction not found on server.")
 elif ec != 0:
     # In the case of an error the remainder of the response may be missing and should be ignored.
-    print("Error getting transaction from server: " + str(ec))    
+    print("Error getting transaction from server: " + str(ec))
 else:
     # Bitcoin objects (headers, blocks and transactions) are encoded in canonical serialization.
     assert call(["bx", "tx-decode", tx]) == 0
