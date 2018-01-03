@@ -1,4 +1,32 @@
-In the interest of simplicity this example does not handle [ZeroMQ](http://zeromq.org) exceptions. The example also assumes that [BX](https://github.com/libbitcoin/libbitcoin-explorer/wiki) is installed.
+Short version:
+```py
+import zmq
+import struct
+from binascii import hexlify, unhexlify
+
+# Connect to the server.
+context = zmq.Context()
+socket = context.socket(zmq.DEALER)
+socket.connect("tcp://mainnet.libbitcoin.net:9091")
+    
+# Make the request in parts.
+socket.send(b'blockchain.fetch_transaction2', zmq.SNDMORE)
+socket.send(struct.pack('I', 42), zmq.SNDMORE)
+socket.send(unhexlify('60e030aba2f593caf913a7d96880ff227143bfc370d03dbaee37d582801ebd83')[::-1])
+
+# Collect the response in parts.
+response_command = socket.recv()
+response_id = socket.recv()
+response_body = socket.recv()
+
+# Decode message payload.
+ec = struct.unpack('<I', response_body[0:4])[0]
+tx = hexlify(response_body[4:]).decode('ascii')
+
+print(tx)
+
+```
+Longer version:
 ```py
 import zmq
 import struct
@@ -54,6 +82,9 @@ else:
     assert call(["bx", "tx-decode", tx]) == 0
 
 ```
+In the interest of simplicity the above example does not handle [ZeroMQ](http://zeromq.org) exceptions, and assumes that [BX](https://github.com/libbitcoin/libbitcoin-explorer/wiki) is installed.
+
+Output:
 ```
 transaction
 {
