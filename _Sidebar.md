@@ -11,6 +11,7 @@
   * [Big Server Performance](Big-Server-Performance)
   * [Small Server Performance](Small-Server-Performance)
 * **[Client Server Interface](Client-Server-Interface)**
+  * [Python Query Example](Python-Query-Example)
   * [Query Service](Query-Service)
   * [Heartbeat Service](Heartbeat-Service)
   * [Block Service](Block-Service)
