@@ -9,9 +9,9 @@ from binascii import hexlify, unhexlify
 # https://github.com/libbitcoin/libbitcoin-server/wiki/Community-Servers
 server_url = "tcp://mainnet.libbitcoin.net:9091"
 
-# This query returns a confirmed transaction (without witness) by its hash.
-# https://github.com/libbitcoin/libbitcoin-server/wiki/Query-Service#blockchainfetch_transaction
-request_command = b'blockchain.fetch_transaction'
+# This query returns a confirmed transaction (with witness encoding) by its hash.
+# https://github.com/libbitcoin/libbitcoin-server/wiki/Query-Service#blockchainfetch_transaction2
+request_command = b'blockchain.fetch_transaction2'
 
 # The arbitrary message id is for client response correlation.
 request_id = struct.pack('I', 42)
