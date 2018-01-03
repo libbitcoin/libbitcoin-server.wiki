@@ -19,9 +19,8 @@ response_command = socket.recv()
 response_id = socket.recv()
 response_body = socket.recv()
 
-# Decode and print message payload.
-tx = hexlify(response_body[4:]).decode('ascii')
-print(tx)
+# Decode and print transaction from message payload.
+print(hexlify(response_body[4:]).decode('ascii'))
 
 ```
 Output:
