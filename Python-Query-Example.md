@@ -20,7 +20,6 @@ response_id = socket.recv()
 response_body = socket.recv()
 
 # Decode message payload.
-ec = struct.unpack('<I', response_body[0:4])[0]
 tx = hexlify(response_body[4:]).decode('ascii')
 
 print(tx)
