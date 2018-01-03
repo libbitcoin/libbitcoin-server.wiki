@@ -10,7 +10,7 @@ from binascii import hexlify, unhexlify
 server_url = "tcp://mainnet.libbitcoin.net:9091"
 
 # This query returns a confirmed transaction (with witness encoding) by its hash.
-# https://github.com/libbitcoin/libbitcoin-server/wiki/Query-Service#blockchainfetch_transaction2
+# https://github.com/libbitcoin/libbitcoin-server/wiki/Query-Service#blockchainfetch_transaction
 request_command = b'blockchain.fetch_transaction2'
 
 # The arbitrary message id is for client response correlation.
@@ -37,7 +37,7 @@ response_id = socket.recv()
 response_body = socket.recv()
 
 # These values allow the response to be correlated to the request.
-# print(response_command.decode('ascii') + ":" + str(struct.unpack('<I', response_id)[0]))
+# print(response_command.decode('ascii') + ":" + str(struct.unpack('I', response_id)[0]))
 
 # Decode message payload according to blockchain.fetch_transaction specification.
 ec = struct.unpack('<I', response_body[0:4])[0]
