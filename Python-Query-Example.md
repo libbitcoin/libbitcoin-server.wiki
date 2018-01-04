@@ -1,5 +1,6 @@
 ### Short version:
 ```py
+#!python3
 import zmq
 import struct
 from binascii import hexlify, unhexlify
@@ -29,6 +30,7 @@ Output:
 ```
 ### Longer version:
 ```py
+#!python3
 import zmq
 import struct
 from subprocess import call
