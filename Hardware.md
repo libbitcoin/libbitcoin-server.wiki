@@ -12,7 +12,7 @@ Log files require additional storage space. Growth can be rapid with verbose log
 A significant amount of testing has been performed at 8 GB RAM on all supported operating systems, with good results. Best performance is achieved with RAM sufficient to store the entire database, as paging costs approach zero. At 8 GB RAM configuring `database.cache_capacity = 10000` is recommended. At 128 GB RAM or more a cache capacity of zero is optimal.
 
 #### File Handles
-We have encountered failures on some Linux and OSX platforms due to default or configured limitations on file handles. If this is encountered the problem can generally be resolved by increasing the operating system limit. Improvements in v3.1 and v3.2 have resolved this issue.
+There are no expected problems resulting from default operating system file handle limits.
 
 #### Processors
 A significant amount of testing has been performed with 4 cores on all supported operating systems, with good results. The node is designed to fully utilize all cores to the extent possible. The number of cores can have a significant impact on block and transaction validation performance. Excellent performance is achieved with 16 cores, while best performance is typically achieved in the neighborhood of 32 cores, although with certain blocks we have seen 64 cores fully utilized.
