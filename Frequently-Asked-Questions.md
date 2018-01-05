@@ -119,6 +119,9 @@
 #### Q: Will segregated witness (segwit) soft fork support be added?
 > A: Yes, this is complete in v3.4.
 
+#### Q: Does the server provide witness data for transaction queries?
+> A: Yes, this is implemented in v3.4. Because bip144 (witness) encoding of transactions is incompatible with original transaction encoding, there is a [new query command](Query-Service#blockchainfetch_transaction2) to expose witness-serialized transactions.
+
 #### Q: Is the [libbitcoinconsensus](https://github.com/bitcoin/bitcoin/blob/master/libbitcoinconsensus.pc.in) script validation library integrated?
 > A: Yes, the [libbitcoin-consensus](https://github.com/libbitcoin/libbitcoin-consensus) library encapsulates the 33 files considered to be bitcoin script consensus-critical. This optional library is linked into BS/BN builds by default. Use of the library can be enabled by setting `blockchain.use_libconsensus = true`. Otherwise [native script](https://github.com/libbitcoin/libbitcoin/blob/master/include/bitcoin/bitcoin/impl/machine/interpreter.ipp) consensus validation is used.
 
