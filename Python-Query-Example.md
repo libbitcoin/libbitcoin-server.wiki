@@ -9,7 +9,7 @@ from binascii import hexlify, unhexlify
 context = zmq.Context()
 socket = context.socket(zmq.DEALER)
 socket.connect("tcp://mainnet.libbitcoin.net:9091")
-    
+
 # Make the request in parts.
 socket.send(b'blockchain.fetch_transaction2', zmq.SNDMORE)
 socket.send(struct.pack('I', 42), zmq.SNDMORE)
