@@ -11,11 +11,11 @@ Log files require additional storage space. Growth can be rapid with verbose log
 #### Memory
 A significant amount of testing has been performed at 8 GB RAM on all supported operating systems, with good results. Best performance is achieved with RAM sufficient to store the entire database, as paging costs approach zero. At 8 GB RAM configuring `database.cache_capacity = 10000` is recommended. At 128 GB RAM or more a cache capacity of zero is optimal.
 
-#### File Handles
-There are no expected problems resulting from default operating system file handle limits.
-
 #### Processors
 A significant amount of testing has been performed with 4 cores on all supported operating systems, with good results. The node is designed to fully utilize all cores to the extent possible. The number of cores can have a significant impact on block and transaction validation performance. Excellent performance is achieved with 16 cores, while best performance is typically achieved in the neighborhood of 32 cores, although with certain blocks we have seen 64 cores fully utilized.
 
 #### Bandwidth
 With a high end machine bandwidth will become the limiting factor in performance of initial block download. A gigabit connection should be able to download the blockchain in 15 minutes once parallel initial block download is enabled.
+
+#### File Handles
+There are no expected problems resulting from default operating system file handle limits.
