@@ -117,7 +117,7 @@
 > A: Yes, any combination of implemented forks my be disabled via `[fork]` configuration settings. This flexibility allows development to add features while leaving consensus to the community.
 
 #### Q: Will segregated witness (segwit) soft fork support be added?
-> A: Yes, this will be complete in v3.4.
+> A: Yes, this is complete in v3.4.
 
 #### Q: Is the [libbitcoinconsensus](https://github.com/bitcoin/bitcoin/blob/master/libbitcoinconsensus.pc.in) script validation library integrated?
 > A: Yes, the [libbitcoin-consensus](https://github.com/libbitcoin/libbitcoin-consensus) library encapsulates the 33 files considered to be bitcoin script consensus-critical. This optional library is linked into BS/BN builds by default. Use of the library can be enabled by setting `blockchain.use_libconsensus = true`. Otherwise [native script](https://github.com/libbitcoin/libbitcoin/blob/master/include/bitcoin/bitcoin/impl/machine/interpreter.ipp) consensus validation is used.
