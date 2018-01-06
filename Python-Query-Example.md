@@ -7,7 +7,7 @@ from binascii import hexlify, unhexlify
 
 # Connect to the server.
 context = zmq.Context()
-socket = context.socket(zmq.DEALER)
+socket = context.socket(zmq.REQ)
 socket.connect("tcp://mainnet.libbitcoin.net:9091")
 
 # Make the request in parts.
@@ -52,7 +52,7 @@ request_hash = unhexlify('60e030aba2f593caf913a7d96880ff227143bfc370d03dbaee37d5
 
 # Connect to the server with 5 second timeouts.
 context = zmq.Context()
-socket = context.socket(zmq.DEALER)
+socket = context.socket(zmq.REQ)
 socket.setsockopt(zmq.RCVTIMEO, 5000)
 socket.setsockopt(zmq.SNDTIMEO, 5000)
 socket.connect(server_url)
