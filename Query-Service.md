@@ -1,4 +1,4 @@
-The libbitcoin-server secure and public **query** endpoints are implemented as `ZMQ_ROUTER` [sockets](http://api.zeromq.org/4-2:zmq-socket). Clients should connect as `ZMQ_DEALER` sockets. There are [ZeroMQ bindings](http://zeromq.org/bindings:_start) for a large number of languages.
+The libbitcoin-server secure and public **query** endpoints are implemented as `ZMQ_ROUTER` [sockets](http://api.zeromq.org/4-2:zmq-socket). Clients may connect as `ZMQ_REQ` or `ZMQ_DEALER` sockets. There are [ZeroMQ bindings](http://zeromq.org/bindings:_start) for a large number of languages.
 
 A libbitcoin query [message](Message-Structure) (request and response) body contains a `command` frame, `identifier` frame and a `payload` frame. The command frame is a text string that identifies the type of query, such as "blockchain.fetch_block_header". The command frame should NOT be null terminated. The identifier frame is an arbitrary 4 byte value that is returned to the caller for message correlation.
 ```
