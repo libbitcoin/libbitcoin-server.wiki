@@ -12,7 +12,6 @@ Bitcoin Node v3.0.0
 ### Configuration
 Default configuration was used with the exception of the following settings.
 ```
-database.flush_writes = false
 blockchain.use_libconsensus = true
 node.byte_fee_satoshis = 10
 ```
