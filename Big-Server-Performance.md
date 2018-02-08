@@ -14,7 +14,7 @@ Default configuration was used with the exception of the following settings.
 ```
 database.flush_writes = false
 blockchain.use_libconsensus = true
-node.minimum_byte_fee_satoshis = 10
+node.byte_fee_satoshis = 10
 ```
 ### Block Data
 From the console (preambles removed), see [interpretation](Interpreting-Console-Out).
