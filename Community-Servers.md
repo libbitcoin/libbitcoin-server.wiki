@@ -4,10 +4,10 @@ Default server aliases `mainnet.libbitcoin.net` and `testnet.libbitcoin.net` are
 
 # mainnet
 
-### [mainnet1](https://bitnodes.21.co/nodes/50.244.13.28-8333)
+### [mainnet1](https://bitnodes.earn.com/nodes/72.65.246.83-8333/)
 Hosted by [thecodefactory](https://github.com/thecodefactory).
 ```
-ip address:           50.244.13.28
+ip address:           72.65.246.83
 dns address:          mainnet1.libbitcoin.net
 tor address (public): 55k4e2eaeucf3omt.onion:9091
 tor address (secure): fvojrzqniq3b3oes.onion:9081
@@ -17,20 +17,22 @@ heartbeat ports:      9092/9082 (public/secure)
 block publish ports:  9093/9083 (public/secure)
 tx publish ports:     9094/9084 (public/secure)
 bitcoin p2p port:     8333
+donation address:     3By2DrBEpPSsntFbHzjJiZYwqeb6ovxc8A
 ```
 
-### [mainnet2](https://bitnodes.21.co/nodes/50.244.13.27-8333)
+### [mainnet2](https://bitnodes.21.co/nodes/72.65.246.84-8333)
 Hosted by [thecodefactory](https://github.com/thecodefactory).
 ```
-ip address:          50.244.13.27
-dns address:         mainnet2.libbitcoin.net
-tor address:         55k4e2eaeucf3omt.onion
-public key:          }[YQ:ks:iKd0F1!ycPgj:4CVzfV-=jsF}x&%ff=/
-query ports:         9091/9081
-heartbeat ports:     9092/9082
-block publish ports: 9093/9083
-tx publish ports:    9094/9084
-bitcoin p2p port:    8333
+ip address:           72.65.246.84
+dns address:          mainnet2.libbitcoin.net
+tor address (public): sqax52n5enkw4dsj.onion:9091
+public key:           }[YQ:ks:iKd0F1!ycPgj:4CVzfV-=jsF}x&%ff=/
+query ports:          9091/9081
+heartbeat ports:      9092/9082
+block publish ports:  9093/9083
+tx publish ports:     9094/9084
+bitcoin p2p port:     8333
+donation address:     3By2DrBEpPSsntFbHzjJiZYwqeb6ovxc8A
 ```
 
 ### [mainnet3](https://bitnodes.21.co/nodes/149.56.243.169-8333)
@@ -52,29 +54,31 @@ bitcoin p2p port:    8333
 ### testnet1
 Hosted by [thecodefactory](https://github.com/thecodefactory).
 ```
-ip address:          50.244.13.28
-dns address:         testnet1.libbitcoin.net
-tor address:         rmrai2ifbed2bf55.onion
-public key:          )nNv4Ji=CU:}@<LOu-<QvB)b-PIh%PX[)?mH>XAl
-query ports:         19091/19081
-heartbeat ports:     19092/19082
-block publish ports: 19093/19083
-tx publish ports:    19094/19084
-bitcoin p2p port:    18333
+ip address:           72.65.246.83
+dns address:          testnet1.libbitcoin.net
+tor address:          4zubdzxdpxrss5rv.onion
+public key:           )nNv4Ji=CU:}@<LOu-<QvB)b-PIh%PX[)?mH>XAl
+query ports:          19091/19081
+heartbeat ports:      19092/19082
+block publish ports:  19093/19083
+tx publish ports:     19094/19084
+bitcoin p2p port:     18333
+donation address:     3By2DrBEpPSsntFbHzjJiZYwqeb6ovxc8A
 ```
 
 ### testnet2
 Hosted by [thecodefactory](https://github.com/thecodefactory).
 ```
-ip address:          50.244.13.27
-dns address:         testnet2.libbitcoin.net
-tor address:         4zubdzxdpxrss5rv.onion
-public key:          M>dfC.16SBU&O9hA@rUWP:k]>DF=xTJ73Iw}HE0g
-query ports:         19091/19081
-heartbeat ports:     19092/19082
-block publish ports: 19093/19083
-tx publish ports:    19094/19084
-bitcoin p2p port:    18333
+ip address:           72.65.246.84
+dns address:          testnet2.libbitcoin.net
+tor address:          rmrai2ifbed2bf55.onion
+public key:           M>dfC.16SBU&O9hA@rUWP:k]>DF=xTJ73Iw}HE0g
+query ports:          19091/19081
+heartbeat ports:      19092/19082
+block publish ports:  19093/19083
+tx publish ports:     19094/19084
+bitcoin p2p port:     18333
+donation address:     3By2DrBEpPSsntFbHzjJiZYwqeb6ovxc8A
 ```
 
 ### testnet3
