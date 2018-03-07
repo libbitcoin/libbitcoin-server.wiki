@@ -11,7 +11,7 @@ ip address:           72.65.246.83
 dns address:          mainnet1.libbitcoin.net
 tor address (public): 55k4e2eaeucf3omt.onion:9091
 tor address (secure): fvojrzqniq3b3oes.onion:9081
-public key:           p*4PbFGsCkipZ]K}CI5$d>Fc=zF*q-5iWi5twl}.
+public key:           0HxgF^7dEzWu)$R^YE/q7mm0=t@o7RDUT}K.@oY@
 query ports:          9091/9081 (public/secure)
 heartbeat ports:      9092/9082 (public/secure)
 block publish ports:  9093/9083 (public/secure)
@@ -101,16 +101,16 @@ The current server status may be verified using the following set of commands.
 bx fetch-height tcp://mainnet1.libbitcoin.net:9091
 bx fetch-height tcp://mainnet2.libbitcoin.net:9091
 bx fetch-height tcp://mainnet3.libbitcoin.net:9091
-bx fetch-height tcp://mainnet1.libbitcoin.net:9081 "p*4PbFGsCkipZ]K}CI5$d>Fc=zF*q-5iWi5twl}."
-bx fetch-height tcp://mainnet2.libbitcoin.net:9081 "}[YQ:ks:iKd0F1!ycPgj:4CVzfV-=jsF}x&%ff=/"
-bx fetch-height tcp://mainnet3.libbitcoin.net:9081 "f!qCf4(YHm3rp/J15Q+!l>{jz>>eUkW9}6&pc0tB"
+bx fetch-height tcp://mainnet1.libbitcoin.net:9081 '0HxgF^7dEzWu)$R^YE/q7mm0=t@o7RDUT}K.@oY@'
+bx fetch-height tcp://mainnet2.libbitcoin.net:9081 '}[YQ:ks:iKd0F1!ycPgj:4CVzfV-=jsF}x&%ff=/'
+bx fetch-height tcp://mainnet3.libbitcoin.net:9081 'f!qCf4(YHm3rp/J15Q+!l>{jz>>eUkW9}6&pc0tB'
 
 bx fetch-height tcp://testnet1.libbitcoin.net:19091
 bx fetch-height tcp://testnet2.libbitcoin.net:19091
 bx fetch-height tcp://testnet3.libbitcoin.net:19091
-bx fetch-height tcp://testnet1.libbitcoin.net:19081 ")nNv4Ji=CU:}@<LOu-<QvB)b-PIh%PX[)?mH>XAl"
-bx fetch-height tcp://testnet2.libbitcoin.net:19081 "M>dfC.16SBU&O9hA@rUWP:k]>DF=xTJ73Iw}HE0g"
-bx fetch-height tcp://testnet3.libbitcoin.net:19081 "ZW4K2g{E>*a@n>NqZ<VeI^2ANqw.7Ub<?>UgSiNq"
+bx fetch-height tcp://testnet1.libbitcoin.net:19081 ')nNv4Ji=CU:}@<LOu-<QvB)b-PIh%PX[)?mH>XAl'
+bx fetch-height tcp://testnet2.libbitcoin.net:19081 'M>dfC.16SBU&O9hA@rUWP:k]>DF=xTJ73Iw}HE0g'
+bx fetch-height tcp://testnet3.libbitcoin.net:19081 'ZW4K2g{E>*a@n>NqZ<VeI^2ANqw.7Ub<?>UgSiNq'
 ```
 
 # Privacy
