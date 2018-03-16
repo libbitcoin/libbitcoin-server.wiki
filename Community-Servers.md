@@ -49,6 +49,20 @@ tx publish ports:    9094/9084
 bitcoin p2p port:    8333
 ```
 
+### [mainnet4](https://bitnodes.21.co/nodes/159.100.246.114-8333)
+Hosted by [FIXME](FIXME).
+```
+ip address:          159.100.246.114
+dns address:         mainnet4.libbitcoin.net
+tor address:         N/A
+public key:          N/A
+query ports:         9091/9081
+heartbeat ports:     9092/9082
+block publish ports: 9093/9083
+tx publish ports:    9094/9084
+bitcoin p2p port:    8333
+```
+
 # testnet
 
 ### testnet1
@@ -88,6 +102,20 @@ ip address:          144.217.233.218
 dns address:         testnet3.libbitcoin.net
 tor address:         N/A
 public key:          ZW4K2g{E>*a@n>NqZ<VeI^2ANqw.7Ub<?>UgSiNq
+query ports:         19091/19081
+heartbeat ports:     19092/19082
+block publish ports: 19093/19083
+tx publish ports:    19094/19084
+bitcoin p2p port:    18333
+```
+
+### testnet4
+Hosted by [FIXME](FIXME).
+```
+ip address:          159.100.246.114
+dns address:         testnet4.libbitcoin.net
+tor address:         N/A
+public key:          N/A
 query ports:         19091/19081
 heartbeat ports:     19092/19082
 block publish ports: 19093/19083
