@@ -50,12 +50,12 @@ bitcoin p2p port:    8333
 ```
 
 ### [mainnet4](https://bitnodes.21.co/nodes/159.100.246.114-8333)
-Hosted by [FIXME](FIXME).
+Hosted by [Lucas](https://feathercoin.foundation/).
 ```
 ip address:          159.100.246.114
 dns address:         mainnet4.libbitcoin.net
 tor address:         N/A
-public key:          N/A
+public key:          8=mvk8!F=+>$k&-.65NCPp}4e4j)<N3wk{+N!*hM
 query ports:         9091/9081
 heartbeat ports:     9092/9082
 block publish ports: 9093/9083
@@ -110,12 +110,12 @@ bitcoin p2p port:    18333
 ```
 
 ### testnet4
-Hosted by [FIXME](FIXME).
+Hosted by [Lucas](https://feathercoin.foundation/).
 ```
 ip address:          159.100.246.114
 dns address:         testnet4.libbitcoin.net
 tor address:         N/A
-public key:          N/A
+public key:          8=mvk8!F=+>$k&-.65NCPp}4e4j)<N3wk{+N!*hM
 query ports:         19091/19081
 heartbeat ports:     19092/19082
 block publish ports: 19093/19083
@@ -129,16 +129,20 @@ The current server status may be verified using the following set of commands.
 bx fetch-height tcp://mainnet1.libbitcoin.net:9091
 bx fetch-height tcp://mainnet2.libbitcoin.net:9091
 bx fetch-height tcp://mainnet3.libbitcoin.net:9091
+bx fetch-height tcp://mainnet4.libbitcoin.net:9091
 bx fetch-height tcp://mainnet1.libbitcoin.net:9081 '0HxgF^7dEzWu)$R^YE/q7mm0=t@o7RDUT}K.@oY@'
 bx fetch-height tcp://mainnet2.libbitcoin.net:9081 '}[YQ:ks:iKd0F1!ycPgj:4CVzfV-=jsF}x&%ff=/'
 bx fetch-height tcp://mainnet3.libbitcoin.net:9081 'f!qCf4(YHm3rp/J15Q+!l>{jz>>eUkW9}6&pc0tB'
+bx fetch-height tcp://mainnet4.libbitcoin.net:9081 '8=mvk8!F=+>$k&-.65NCPp}4e4j)<N3wk{+N!*hM'
 
 bx fetch-height tcp://testnet1.libbitcoin.net:19091
 bx fetch-height tcp://testnet2.libbitcoin.net:19091
 bx fetch-height tcp://testnet3.libbitcoin.net:19091
+bx fetch-height tcp://testnet4.libbitcoin.net:19091
 bx fetch-height tcp://testnet1.libbitcoin.net:19081 ')nNv4Ji=CU:}@<LOu-<QvB)b-PIh%PX[)?mH>XAl'
 bx fetch-height tcp://testnet2.libbitcoin.net:19081 'M>dfC.16SBU&O9hA@rUWP:k]>DF=xTJ73Iw}HE0g'
 bx fetch-height tcp://testnet3.libbitcoin.net:19081 'ZW4K2g{E>*a@n>NqZ<VeI^2ANqw.7Ub<?>UgSiNq'
+bx fetch-height tcp://testnet4.libbitcoin.net:19081 '8=mvk8!F=+>$k&-.65NCPp}4e4j)<N3wk{+N!*hM'
 ```
 
 # Privacy
