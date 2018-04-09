@@ -1,4 +1,4 @@
-The following raw data is logged to the console for blocks that are accepted to the strong chain. For early blocks the console skips lines in order to not slow down the synchronization. However all entries are written to the debug log. For specific examples see [Small Server Performance](Small-Server-Performance) and [Big Server Performance](Big-Server-Performance).
+The following raw data is logged to the v3 console for blocks that are accepted to the strong chain. For early blocks the console skips lines in order to not slow down the synchronization. However all entries are written to the debug log. For specific examples see [Small Server Performance](Small-Server-Performance) and [Big Server Performance](Big-Server-Performance).
 
 ### Fields
 
