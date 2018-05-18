@@ -4,7 +4,7 @@ In this introductory query example, we will first consider querying the Libbitco
 
 >In this example, we use the Libbitcoin `bc::protocol::zmq` library, which provides a convenient c++ interface to the ZMQ framework, so make sure to install this dependency before compiling the examples below. We also use the libbitcoin library for handling the reply payloads with stream readers.
 
-###Creating a REQ socket to query a Router
+### Creating a REQ socket to query a Router
 
 The first thing our client application needs to do when querying the BC server is to create a ZMQ context and  REQ socket. We use the `bc::protocol::zmq::context` and `bc::protocol::zmq::socket`classes from the libbitcoin-protocol library.
 
@@ -99,7 +99,7 @@ We are now ready to compose and send our query message. A ZMQ message consists o
 ```
 The ZMQ documentation provides more details on possible message send [errors](http://api.zeromq.org/2-1:zmq-send).
 
-###Polling for a reply
+### Polling for a reply
 Now that we have sent our request to our service, we can ask our requester socket to receive a message, which will block the application until a received message is ready to be dequeued. It is a good idea therefore, to first poll the socket (whilst setting a polling time-out) for available messages before calling the receive method on the socket.
 
 ```c++
@@ -175,11 +175,11 @@ The istream_reader provides the filters we need to read the error code and 4-byt
 }
 ```
 
-###Limitations of the REQ Socket
+### Limitations of the REQ Socket
 The REQ socket is strictly synchronous and must adhere to the request-reply pattern. It cannot perform any subscriptions with the Libbitcoin BS server, nor can it a single REQ socket connect to multiple server endpoints.
 
-####Subscriptions
+#### Subscriptions
 See [here](https://github.com/libbitcoin/libbitcoin-server/wiki/Subscriptions-from-DEALER-sockets) for subscribing to notifications from the Libbitcoin BS server with a ZMQ dealer socket.
 
-####Connecting to multiple endpoints
+#### Connecting to multiple endpoints
 See [here](https://github.com/libbitcoin/libbitcoin-server/wiki/Round-Robin-Queries) for querying multiple server endpoints with a single ZMQ dealer socket.
