@@ -27,7 +27,7 @@ int main() {
 ```
 >Note that we can only instantiate exactly one ZMQ context in our process. A single ZMQ context object, however, can be used to instantiate multiple ZMQ sockets, or be passed on to separate threads, which can each instantiate their own independent child sockets. The context object therefore is thread-safe, but the sockets are not. In our introductory example, we will stick to a single context and a single socket in a single process thread.
 
-###Curve Authentification in ZMQ
+### Curve Authentification in ZMQ
 
 It is possible to initiate a secure query connection with the BC server using the CURVE mechanism specified in detail [over here](https://rfc.zeromq.org/spec:25/ZMTP-CURVE/). For the purposes of this example, it suffices to understand that the BC Server is configured as the curve server, so as the curve client, we must set the server key and our own private/public key pair (certificate). We can generate a local curve key pair by initialising a `bc::protocol::zmq::certificate` object.
 
@@ -64,7 +64,7 @@ We can now connect to the server endpoint after initialising the ZMQ context, cr
 ```
 >It is worthwhile to note that zmq connect does not return an error if the connection was not successful. In fact, as long as the endpoint is well-formed and valid, ZMQ will remain silent. For example, if a false zmq certificate is provided, the curve authentication will fail silently. Read more about specific connect errors [here](http://api.zeromq.org/3-2:zmq-connect).
 
-###Compose & Send the Query Message
+### Compose & Send the Query Message
 We are now ready to compose and send our query message. A ZMQ message consists of a frame stack, which must adhere to the Libbitcoin Bitcoin Server API message [protocol](https://github.com/libbitcoin/libbitcoin-server/wiki/Query-Service).
 
 ![requester-request-response](files/Simple-Query-with-REQ-Sockets/requester_request_response.jpg)
@@ -122,7 +122,7 @@ Now that we have sent our request to our service, we can ask our requester socke
 ```
 Notice we can add multiple sockets to our poller and poll them simultaneously. The poller will return a `zmq::indentifier` list of all sockets which have messages that are ready to be dequeued.
 
-###Parsing the Reply (with Streams)
+### Parsing the Reply (with Streams)
 We can now simply dequeue each frame from our received message as shown below. When parsing the payload, the `bc::istream_reader` can be useful in filtering the payloads, which can include error codes, hashes `uint` types and other byte sequences. In order to instantiate an istream reader, we need to provide it with a byte stream object. So we define such a class at the beginning of our example program.
 ```c++
 // Enables creation of stream objects from data chunks.
