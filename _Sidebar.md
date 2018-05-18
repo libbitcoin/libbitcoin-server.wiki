@@ -11,6 +11,9 @@
   * [Big Server Performance](Big-Server-Performance)
   * [Small Server Performance](Small-Server-Performance)
 * **[Client Server Interface](Client-Server-Interface)**
+  * [Simple Query (REQ Socket)](Simple-Query-from-REQ-sockets)
+  * [Subscriptions (DEALER Socket)](Subscriptions-from-DEALER-sockets)
+  * [Round Robin Queries](Round-Robin-Queries)
   * [Python Query Example](Python-Query-Example)
   * [Query Service](Query-Service)
   * [Heartbeat Service](Heartbeat-Service)
