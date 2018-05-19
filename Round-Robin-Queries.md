@@ -34,10 +34,6 @@ The script code in its entirety:
 #include <bitcoin/protocol.hpp>
 #include <bitcoin/bitcoin.hpp>
 
-// Enables creation of stream objects from data chunks.
-// Streams are used later for reading message payloads.
-typedef boost::iostreams::stream<bc::byte_source<bc::data_chunk>>
-    byte_stream;
 
 int main() {
 
@@ -120,14 +116,17 @@ int main() {
     // Note: Lost messages do not trigger resend, but result endless loop.
     // Note: No reply ordering guarantees (async).
 
-    while (pending_requests.size() > 0)
-        {
+    // Setup poller for our socket
+    bc::protocol::zmq::poller my_poller;
+    my_poller.add(my_dealer);
+    bc::protocol::zmq::identifier my_dealer_id = my_dealer.id();
+    bc::protocol::zmq::identifiers socket_ids;
 
-        // Poller for our socket
-        bc::protocol::zmq::poller my_poller;
-        my_poller.add(my_dealer);
-        bc::protocol::zmq::identifier my_dealer_id = my_dealer.id();
-        bc::protocol::zmq::identifiers socket_ids = my_poller.wait(100);
+    // Main Polling Loop.
+    while (pending_requests.size() > 0)
+    {
+
+        socket_ids = my_poller.wait(200);
 
         if (socket_ids.contains(my_dealer_id))
         {
@@ -153,7 +152,7 @@ int main() {
                 server_response.dequeue(reply_payload);
 
                 // Use stream to format response data chunk.
-                byte_stream reply_byte_stream(reply_payload);
+                bc::data_source reply_byte_stream(reply_payload);
                 bc::istream_reader reply_byte_stream_reader(reply_byte_stream);
 
                 // istream class stream filter methods, eg error code reading.
@@ -164,13 +163,13 @@ int main() {
                               << ": "
                               << ec.message()
                               << std::endl;
+                }
 
                 // Read transaction
                 auto transaction_bytes =
                     reply_byte_stream_reader.read_bytes();
 
                 std::cout << "Serialised Transaction: "
-                          // << bc::encode_base16()
                           << bc::encode_base16(transaction_bytes)
                           << "\n"
                           << std::endl;
@@ -178,12 +177,9 @@ int main() {
                 // Remove pending request from queue.
                 pending_requests.erase(received_request_id);
 
-                }
-
             }
-
         }
-    } // Loop while pending requests.
+    }
 
     // Close socket.
     my_dealer.stop();

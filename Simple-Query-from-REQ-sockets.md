@@ -123,13 +123,7 @@ Now that we have sent our request to our service, we can ask our requester socke
 Notice we can add multiple sockets to our poller and poll them simultaneously. The poller will return a `zmq::indentifier` list of all sockets which have messages that are ready to be dequeued.
 
 ### Parsing the Reply (with Streams)
-We can now simply dequeue each frame from our received message as shown below. When parsing the payload, the `bc::istream_reader` can be useful in filtering the payloads, which can include error codes, hashes `uint` types and other byte sequences. In order to instantiate an istream reader, we need to provide it with a byte stream object. So we define such a class at the beginning of our example program.
-```c++
-// Enables creation of stream objects from data chunks.
-// Streams are used later for reading message payloads.
-typedef boost::iostreams::stream<bc::byte_source<bc::data_chunk>> byte_stream;
-```
->The `bc::byte_source` class wraps the data_chunk so that it is considered an acceptable stream device (with the "read" method), and as such can be used as a construction parameter for the `boost::iostreams::stream` class template.
+We can now simply dequeue each frame from our received message as shown below. When parsing the payload, the `bc::istream_reader` can be useful in filtering the payloads, which can include error codes, hashes `uint` types and other byte sequences. In order to instantiate an istream reader, we need to provide it with a byte stream object. Libbitcoin provides such a stream source class called `bc::data_source`, which can be instantiated with a data chunk parameter.
 
 The istream_reader provides the filters we need to read the error code and 4-byte height from the response payload.
 
@@ -144,7 +138,7 @@ The istream_reader provides the filters we need to read the error code and 4-byt
         server_response.dequeue(reply_payload);
 
         // Use stream to format response data chunk.
-        byte_stream reply_byte_stream(reply_payload);
+        bc::data_source reply_byte_stream(reply_payload);
         bc::istream_reader reply_byte_stream_reader(reply_byte_stream);
 
         // Use istream class error read method.

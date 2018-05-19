@@ -24,11 +24,6 @@ This is implemented in the script below.
 #include <bitcoin/protocol.hpp>
 #include <bitcoin/bitcoin.hpp>
 
-// Enables creation of stream objects from data chunks.
-// Streams are used later for reading message payloads.
-typedef boost::iostreams::stream<bc::byte_source<bc::data_chunk>>
-    byte_stream;
-
 
 int main() {
 
@@ -141,7 +136,7 @@ We run a endless loop below since the updates can be occur anytime after our sub
             server_response.dequeue(reply_payload);
 
             // Payload[:4]: Read out error code
-            byte_stream reply_byte_stream(reply_payload);
+            bc::data_source reply_byte_stream(reply_payload);
             bc::istream_reader reply_byte_stream_reader(reply_byte_stream);
             bc::code message_ec = reply_byte_stream_reader.read_error_code();
 
@@ -178,7 +173,7 @@ We run a endless loop below since the updates can be occur anytime after our sub
                 // We use istream reader to reverse byte order.
                 auto tx_hash_little_endian =
                     reply_byte_stream_reader.read_bytes();
-                byte_stream tx_hash_byte_stream(tx_hash_little_endian);
+                bc::data_source tx_hash_byte_stream(tx_hash_little_endian);
                 bc::istream_reader tx_hash_stream_reader(tx_hash_byte_stream);
 
                 auto tx_hash =
