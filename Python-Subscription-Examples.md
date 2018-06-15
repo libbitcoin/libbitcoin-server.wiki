@@ -84,7 +84,7 @@ import struct
 from binascii import hexlify, unhexlify
 
 # Connect to the public transaction service.
-url = 'tcp://mainnet1.libbitcoin.net:9094'
+url = 'tcp://mainnet.libbitcoin.net:9094'
 if len(sys.argv) > 1:
     url = sys.argv[1]
 
