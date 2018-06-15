@@ -15,7 +15,7 @@
   * [Subscriptions (DEALER)](Subscriptions-from-DEALER-sockets)
   * [Round Robin Queries](Round-Robin-Queries)
   * [Python Query Example](Python-Query-Example)
-  * [Python Subscription Examples](Python-Subscription-Examples)
+  * [Python Subscriptions](Python-Subscription-Examples)
   * [Query Service](Query-Service)
   * [Heartbeat Service](Heartbeat-Service)
   * [Block Service](Block-Service)
