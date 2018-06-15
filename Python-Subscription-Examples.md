@@ -1,5 +1,3 @@
-# Python Subscription Examples
-
 Libbitcoin server currently allows subscriptions for service Heartbeats, Blocks, and Transactions.  An example python listener client is shown below for each, with sample output.
 
 ## Heartbeat Subscriptions
