@@ -1,4 +1,4 @@
-The Libbitcoin Server provides a dedicated service which publishes new transactions accepted in the transaction pool of the Bitcoin node.
+The Libbitcoin Server provides a dedicated service which publishes new transactions accepted in the transaction pool of the Bitcoin node. Once the same transaction is confirmed in a strong chain block, it is broadcast again.
 
 The ZMQ socket connection setup for subscribing to this service follows that of the [heartbeat service](https://github.com/libbitcoin/libbitcoin-server/wiki/Heartbeat-Service).
 
