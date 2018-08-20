@@ -14,18 +14,18 @@ Published block service messages consist of 3 message frames. The sequence and b
 ### Example: Parsing Newly Received Blocks
 In the following example, we will subscribe to newly received blocks, and extract the miner coin base text data.
 
-We subscribe with a ZMQ SUB socket **&#9332;**, which in the `bc::protocol::zmq` library is initialised with an [empty filter](https://github.com/libbitcoin/libbitcoin-protocol/blob/version3/src/zmq/socket.cpp#L169) and will not filter any messages sent by the publisher.
+We subscribe with a ZMQ SUB socket &#9332;, which in the `bc::protocol::zmq` library is initialised with an [empty filter](https://github.com/libbitcoin/libbitcoin-protocol/blob/version3/src/zmq/socket.cpp#L169) and will not filter any messages sent by the publisher.
 
-The subscribing socket is connected to the publishing endpoint **&#9333;**, and subsequently can begin receiving **&#9334;** messages. Dropped messages on either publisher or subscriber side can be observed in gaps between received sequence **&#9335;** values. Given the slow rate of new block messages, dropped messages are likely due to the underlying network.
+The subscribing socket is connected to the publishing endpoint &#9333;, and subsequently can begin receiving &#9334; messages. Dropped messages on either publisher or subscriber side can be observed in gaps between received sequence &#9335; values. Given the slow rate of new block messages, dropped messages are likely due to the underlying network.
 
-The block subscription message payloads include a 4-byte height message frame **&#9336;** and a message frame containing the block data **&#9337;** serialised in the Bitcoin over-the-wire format. The Libbitcoin-system [`bc::chain::block`](https://github.com/libbitcoin/libbitcoin/blob/version3/include/bitcoin/bitcoin/chain/block.hpp#L44) type provides methods to parse the block data, with which we can then extract the coinbase input script **&#9338;** from each newly received block.
+The block subscription message payloads include a 4-byte height message frame &#9336; and a message frame containing the block data &#9337; serialised in the Bitcoin over-the-wire format. The Libbitcoin-system [`bc::chain::block`](https://github.com/libbitcoin/libbitcoin/blob/version3/include/bitcoin/bitcoin/chain/block.hpp#L44) type provides methods to parse the block data, with which we can then extract the coinbase input script &#9338; from each newly received block.
 
 The coinbase input script is structured as follows:
 
 ```
 [1-byte prefix][4-byte blockheight datapush][miner data...]
 ```
-Extracting the miner data **&#9339;** is simply a question of extracting data beginning with the fifth byte from the coinbase script, and parsing it for printable ascii characters.
+Extracting the miner data &#9339; is simply a question of extracting data beginning with the fifth byte from the coinbase script, and parsing it for printable ascii characters.
 
 ```c++
 #include <iostream>
