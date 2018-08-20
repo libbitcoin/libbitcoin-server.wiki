@@ -12,7 +12,7 @@
   * [Small Server Performance](Small-Server-Performance)
 * **[Client Server Interface](Client-Server-Interface)**
   * [Simple Query (REQ)](Simple-Query-from-REQ-sockets)
-  * [Subscriptions (DEALER)](Subscriptions-from-DEALER-sockets)
+  * [Subscription Query](Subscriptions-from-DEALER-sockets)
   * [Round Robin Queries](Round-Robin-Queries)
   * [Python Query Example](Python-Query-Example)
   * [Python Subscriptions](Python-Subscription-Examples)
