@@ -4,23 +4,23 @@ Default server aliases `mainnet.libbitcoin.net` and `testnet.libbitcoin.net` are
 
 # mainnet
 
-### [mainnet1](https://bitnodes.earn.com/nodes/72.65.246.83-8333/)
+### [mainnet1]
 Hosted by [thecodefactory](https://github.com/thecodefactory).
 ```
 ip address:           72.65.246.83
 dns address:          mainnet1.libbitcoin.net
-tor address (public): 55k4e2eaeucf3omt.onion:9091
-tor address (secure): fvojrzqniq3b3oes.onion:9081
-public key:           0HxgF^7dEzWu)$R^YE/q7mm0=t@o7RDUT}K.@oY@
+tor address (public): wqj6xgmjvd3ffxbtpfi2ovvn4wvxgm45sp2aqmir6zhggnvegbdorjid.onion:9091
+tor address (secure): zu2v5kd4ekkrobid6kaga6bfly4yziqoa4o3bo4wpysrnxbf2iclwlqd.onion:9081
+public key:           }[YQ:ks:iKd0F1!ycPgj:4CVzfV-=jsF}x&%ff=/
 query ports:          9091/9081 (public/secure)
 heartbeat ports:      9092/9082 (public/secure)
 block publish ports:  9093/9083 (public/secure)
 tx publish ports:     9094/9084 (public/secure)
 bitcoin p2p port:     8333
-donation address:     3By2DrBEpPSsntFbHzjJiZYwqeb6ovxc8A
+donation address:     bc1qvl687lnspdeqpnc4fp8jgjjgdwgczd95n7f322
 ```
 
-### [mainnet2](https://bitnodes.21.co/nodes/72.65.246.84-8333)
+### [mainnet2]
 Hosted by [thecodefactory](https://github.com/thecodefactory).
 ```
 ip address:           72.65.246.84
@@ -32,7 +32,7 @@ heartbeat ports:      9092/9082
 block publish ports:  9093/9083
 tx publish ports:     9094/9084
 bitcoin p2p port:     8333
-donation address:     3By2DrBEpPSsntFbHzjJiZYwqeb6ovxc8A
+donation address:     bc1qvl687lnspdeqpnc4fp8jgjjgdwgczd95n7f322
 ```
 
 # testnet
@@ -49,7 +49,7 @@ heartbeat ports:      19092/19082
 block publish ports:  19093/19083
 tx publish ports:     19094/19084
 bitcoin p2p port:     18333
-donation address:     3By2DrBEpPSsntFbHzjJiZYwqeb6ovxc8A
+donation address:     bc1qvl687lnspdeqpnc4fp8jgjjgdwgczd95n7f322
 ```
 
 ### testnet2
@@ -64,7 +64,7 @@ heartbeat ports:      19092/19082
 block publish ports:  19093/19083
 tx publish ports:     19094/19084
 bitcoin p2p port:     18333
-donation address:     3By2DrBEpPSsntFbHzjJiZYwqeb6ovxc8A
+donation address:     bc1qvl687lnspdeqpnc4fp8jgjjgdwgczd95n7f322
 ```
 
 # Server Status
@@ -72,7 +72,7 @@ The current server status may be verified using the following set of commands.
 ```
 bx fetch-height tcp://mainnet1.libbitcoin.net:9091
 bx fetch-height tcp://mainnet2.libbitcoin.net:9091
-bx fetch-height tcp://mainnet1.libbitcoin.net:9081 '0HxgF^7dEzWu)$R^YE/q7mm0=t@o7RDUT}K.@oY@'
+bx fetch-height tcp://mainnet1.libbitcoin.net:9081 'WrOzx:DPxBh)R$vL9JEUuclRVx5swjN+v^Xak3VM'
 bx fetch-height tcp://mainnet2.libbitcoin.net:9081 '}[YQ:ks:iKd0F1!ycPgj:4CVzfV-=jsF}x&%ff=/'
 
 bx fetch-height tcp://testnet1.libbitcoin.net:19091
