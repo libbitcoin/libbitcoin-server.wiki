@@ -11,7 +11,7 @@ ip address:           72.65.246.83
 dns address:          mainnet1.libbitcoin.net
 tor address (public): wqj6xgmjvd3ffxbtpfi2ovvn4wvxgm45sp2aqmir6zhggnvegbdorjid.onion:9091
 tor address (secure): zu2v5kd4ekkrobid6kaga6bfly4yziqoa4o3bo4wpysrnxbf2iclwlqd.onion:9081
-public key:           }[YQ:ks:iKd0F1!ycPgj:4CVzfV-=jsF}x&%ff=/
+public key:           WrOzx:DPxBh)R$vL9JEUuclRVx5swjN+v^Xak3VM
 query ports:          9091/9081 (public/secure)
 heartbeat ports:      9092/9082 (public/secure)
 block publish ports:  9093/9083 (public/secure)
