@@ -43,7 +43,7 @@ Hosted by [thecodefactory](https://github.com/thecodefactory).
 ip address:           72.65.246.83
 dns address:          testnet1.libbitcoin.net
 tor address:          4zubdzxdpxrss5rv.onion
-public key:           )nNv4Ji=CU:}@<LOu-<QvB)b-PIh%PX[)?mH>XAl
+public key:           WrOzx:DPxBh)R$vL9JEUuclRVx5swjN+v^Xak3VM
 query ports:          19091/19081
 heartbeat ports:      19092/19082
 block publish ports:  19093/19083
@@ -77,7 +77,7 @@ bx fetch-height tcp://mainnet2.libbitcoin.net:9081 '}[YQ:ks:iKd0F1!ycPgj:4CVzfV-
 
 bx fetch-height tcp://testnet1.libbitcoin.net:19091
 bx fetch-height tcp://testnet2.libbitcoin.net:19091
-bx fetch-height tcp://testnet1.libbitcoin.net:19081 ')nNv4Ji=CU:}@<LOu-<QvB)b-PIh%PX[)?mH>XAl'
+bx fetch-height tcp://testnet1.libbitcoin.net:19081 'WrOzx:DPxBh)R$vL9JEUuclRVx5swjN+v^Xak3VM'
 bx fetch-height tcp://testnet2.libbitcoin.net:19081 'M>dfC.16SBU&O9hA@rUWP:k]>DF=xTJ73Iw}HE0g'
 ```
 
